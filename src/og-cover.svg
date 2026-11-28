@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f4ede0"/>
+  <circle cx="1040" cy="90" r="260" fill="#c8442e" opacity=".08"/>
+  <circle cx="120" cy="590" r="300" fill="#c08a2e" opacity=".10"/>
+  <rect x="86" y="82" width="88" height="88" rx="20" fill="#c8442e" transform="rotate(-4 130 126)"/>
+  <text x="130" y="145" text-anchor="middle" font-size="54" fill="#fdf8ee" font-family="serif">词</text>
+  <text x="205" y="125" font-size="44" fill="#241f1a" font-family="sans-serif" font-weight="700">丢词夺理</text>
+  <text x="205" y="164" font-size="18" fill="#8a7f72" font-family="sans-serif" letter-spacing="6">DIUCI</text>
+  <text x="86" y="300" font-size="76" fill="#241f1a" font-family="serif" font-weight="700">学古诗，找好句，玩中文</text>
+  <text x="90" y="374" font-size="30" fill="#5b5147" font-family="sans-serif">313 篇古诗文 · 11,392 条好词好句 · 七站联动</text>
+  <rect x="86" y="454" width="1028" height="2" fill="#d8cbb4"/>
+  <text x="90" y="526" font-size="24" fill="#c8442e" font-family="sans-serif">diuci.com ｜ k12 · ciju · jiagu · lian · zimi · handle</text>
+</svg>

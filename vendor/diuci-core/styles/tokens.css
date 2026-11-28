@@ -1,9 +1,8 @@
 /* ---------------------------------------------------------------------------
    丢词夺理全站共用的设计令牌（唯一事实源）
-   主站 diuci.com · 学古诗 k12.diuci.com · 连词 lian.diuci.com · 汉兜 handle.diuci.com · 画甲骨 jiagu.diuci.com · 猜谜 zimi.diuci.com
+   主站、学古诗、好词好句、画甲骨、连词、猜谜、汉兜。
 
-   这份文件在六个仓里各存一份，字节必须完全一样（闸门 tools/check-ui.mjs 当场比）。
-   主站 ui/tokens.css 是正本；其余五站是副本。改令牌只改正本，六站一起改。
+   各站消费 diuci-core 的同一版本；vendor 副本由 sync 工具生成并用 SHA-256 锁定。
 
    规矩：
    1) 本站 CSS 只许引用这些名字，不许再定义一遍同名令牌；
@@ -84,8 +83,7 @@ html.dark{
   color-scheme:dark;
 }
 
-/* 顶栏两枚圆钮的统一尺寸（繁/简 在前，明暗在后）。
-   四站同一份数字：桌面 38px，窄屏 34px。改这里就改四站。 */
+/* 顶栏明暗圆钮的统一尺寸：桌面 38px，窄屏 34px。 */
 :root{
   --btn-round:38px;
   --btn-round-sm:34px;

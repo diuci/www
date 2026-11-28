@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "files": [
+    "components/MobileTabBar.vue",
+    "components/SiteFooter.vue",
+    "components/SiteHeader.vue",
+    "components/SiteMenu.vue",
+    "components/ThemeToggle.vue",
+    "components/index.d.mts",
+    "components/index.mjs",
+    "config/icons.d.mts",
+    "config/icons.mjs",
+    "config/sites.json",
+    "render/seo.mjs",
+    "render/static.mjs",
+    "runtime/navigation.d.mts",
+    "runtime/navigation.mjs",
+    "runtime/theme.d.mts",
+    "runtime/theme.mjs",
+    "styles/chrome.css",
+    "styles/tokens.css",
+    "version.json"
+  ]
+}

@@ -1,5 +1,6 @@
 # 本地验收截图，不属于线上内容
 _shots/
+.build/
 
 .DS_Store
 

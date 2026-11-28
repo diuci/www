@@ -1,35 +1,11 @@
-/* core/chrome.css —— 全站 chrome 单源（PLAN-全站统一-v3 §二）。
- *
- * 顶栏 / 页脚 / 底部标签栏 / 站间切换手感的唯一来源。
- * 六站经 tools/sync-core.mjs 分发，check-core R1 钉 sha256——改这里，sync 后全站生效。
- * 值基准 = 主站 diuci.com 现行实现（A 族：1160 网格 / 66px 栏高 / 40px 印章）。
- *
- * 顶栏 DOM 契约（六站一致，站内功能可插在牌子之后）：
- *   <nav class="dc-nav"><div class="dc-nav-in">
- *     <a class="dc-brand" href="本站根">
- *       <span class="dc-seal">站字</span>
- *       <span class="dc-brand-tx"><span class="dc-brand-t">站名</span><span class="dc-brand-s">DIUCI</span></span>
- *     </a>
- *   [站内功能]（lian 视图 tab、handle 工具钮……摆牌子后）
- *   <div class="dc-nav-links">八项乐园（整组靠右，当前站 .on）</div>
- *   <button class="dc-menu-btn" aria-expanded="false" aria-label="全部乐园">（≤768px 显示）</button>
- *   <button class="dc-theme-btn">日/月 svg（.i-sun / .i-moon）</button>
- *   <nav class="dc-menu" hidden>八站面板（≤768px；含月冕/大作战——底栏不摆它们）</nav>
- *   </div></nav>
- *
- * 页脚 DOM 契约：
- *   <footer class="dc-foot"><div class="dc-foot-in">
- *     <div class="dc-foot-l">牌子 / 来源 / 许可</div>
- *     <nav>八项乐园 + 说明页 + 邮箱</nav>
- *   </div></footer>
- *
- * k12 与 zimi 谜书（VitePress）用覆盖层把 VPNavBar 调到同一组值（见各自
- * custom.css），不引入本文件；本文件值一改，须同步复核那两处覆盖层。
+/* core/chrome.css —— 七个普通站点的外壳单源。
+ * 顶栏、页脚、七项移动底栏、菜单和站间切换统一由 diuci-core 发布。
+ * 月冕与大作战不使用这套导航外壳。
  */
 
 /* ── 1. 顶栏 ─────────────────────────────────────────────────────────
    满宽的条 + 1160 网格的内层两层结构：背景与毛玻璃铺满视口，
-   内容落在 1160 网格、左右 24px——六站同一排链接的位置由此对齐。 */
+   内容落在 1160 网格、左右 24px——七个站点同一排链接的位置由此对齐。 */
 /* --dc-nav-h：顶栏总高（66px 栏 + 1px 边框；窄屏 56+1）。
    全屏弹层（汉兜的规则/设置 sheet）拿它做 padding-top，内容不再被顶栏拦腰盖住。 */
 :root{--dc-nav-h:67px}
@@ -95,13 +71,9 @@ html.dark .dc-theme-btn .i-sun{display:none}
 :root[data-theme="dark"] .dc-theme-btn .i-moon,
 html.dark .dc-theme-btn .i-moon{display:block}
 
-/* 菜单钮 + 面板（v4.1）：小屏（≤768px）顶栏右侧一枚圆钮，点开滑出全部八站。
-   桌面 dc-nav-links 八项齐整，菜单钮/面板不出现——同一份 DOM，CSS 分场合。
-   契约：<button class="dc-menu-btn" aria-expanded="false" aria-label="全部乐园">
-   <svg class="i-bars">三横</svg><svg class="i-x">✕</svg></button>
-   <nav class="dc-menu" hidden><a>×8（当前站 .on）</a></nav>
-   两者都放在 .dc-nav 内（dc-nav-in 之后）；开关 JS 各站三行，行为契约：
-   点钮开合、点外/Escape 收起。月冕/大作战只从这里进（底栏不摆，全屏游戏不占拇指栏）。 */
+/* 菜单钮 + 面板：小屏（≤768px）顶栏右侧一枚圆钮，点开滑出全部七站。
+   桌面 dc-nav-links 七项齐整，菜单钮/面板不出现——同一份 DOM，CSS 分场合。
+   行为契约：点钮开合、点外/Escape 收起。 */
 .dc-menu-btn,.dc-menu{display:none}
 .dc-menu-btn .i-x{display:none}
 .dc-menu-btn[aria-expanded="true"] .i-bars{display:none}
@@ -164,7 +136,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
 }
 
 /* ── 2. 页脚（v4：单行精简）──────────────────────────────────────────
-   一行两块：左「牌子 · 必要来源 · 许可」，右「八项乐园 + 联系邮箱」。
+   一行两块：左「牌子 · 必要来源 · 许可」，右「七项站点 + 联系邮箱」。
    详细台账只在 legal 页里展开——页脚是路标，不是档案柜。 */
 .dc-foot{
   border-top:1px solid var(--line);margin-top:34px;padding:18px 0;
