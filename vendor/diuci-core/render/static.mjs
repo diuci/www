@@ -34,8 +34,8 @@ export function renderHeader({ currentSite = 'home', tools = '' } = {}) {
       <span class="dc-seal">${current.seal}</span>
       <span class="dc-brand-tx"><span class="dc-brand-t">${current.brandName}</span><span class="dc-brand-s">${current.brandSub}</span></span>
     </a>
-    ${tools}
     <div class="dc-nav-links" aria-label="全部站点">${links}</div>
+    ${tools}
     <button class="dc-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="全部站点"><svg class="i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.8h16M4 12h16M4 17.2h16"/></svg><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button class="dc-theme-btn" id="themeBtn" type="button" aria-label="切换深色模式" title="切换深色模式">${themeIcon()}</button>
   </div>
@@ -48,7 +48,7 @@ export function renderFooter({ currentSite = 'home', leftHtml = '' } = {}) {
   return `<footer class="dc-foot">
   <div class="dc-foot-in">
     <div class="dc-foot-l">${leftHtml}</div>
-    <nav aria-label="全部站点">${links}<a href="https://k12.diuci.com/legal">版权与免责</a><a href="mailto:${SITES.email}">${SITES.email}</a></nav>
+    <nav aria-label="全部站点">${links}<a href="https://k12.diuci.com/legal">版权与免责</a></nav>
   </div>
 </footer>`
 }

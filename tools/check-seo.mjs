@@ -14,7 +14,7 @@ const required = [
   'name="twitter:card"',
   'application/ld+json',
   '313 篇古诗文',
-  '11,392 条好词好句',
+  '11,340 条好词好句',
   'https://ciju.diuci.com/',
   'class="dc-tabbar"',
   '>词句</span>'

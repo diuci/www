@@ -56,12 +56,16 @@
 .dc-nav-links a.on::after{width:100%}
 /* 圆钮：明暗钮一枚，尺寸吃正本令牌（38px，≤768px 令牌自动降 34px）。 */
 .dc-theme-btn{
+  position:relative;
   width:var(--btn-round);height:var(--btn-round);flex:0 0 var(--btn-round);border-radius:50%;cursor:pointer;
   background:var(--surface);border:1px solid var(--line);
   color:var(--ink);display:grid;place-items:center;padding:0;
   transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,border-color .25s,color .25s;
 }
 .dc-theme-btn:hover{transform:rotate(18deg) scale(1.08);border-color:var(--cinnabar)}
+.dc-theme-btn::before,.dc-menu-btn::before,.dc-tool-btn::before{
+  content:'';position:absolute;inset:-4px;border-radius:inherit;
+}
 .dc-theme-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dc-theme-btn .i-sun{display:block}
 .dc-theme-btn .i-moon{display:none}
@@ -71,16 +75,18 @@ html.dark .dc-theme-btn .i-sun{display:none}
 :root[data-theme="dark"] .dc-theme-btn .i-moon,
 html.dark .dc-theme-btn .i-moon{display:block}
 
-/* 菜单钮 + 面板：小屏（≤768px）顶栏右侧一枚圆钮，点开滑出全部七站。
+/* 菜单钮 + 面板：平板与手机（≤1080px）顶栏右侧一枚圆钮，点开滑出全部七站。
    桌面 dc-nav-links 七项齐整，菜单钮/面板不出现——同一份 DOM，CSS 分场合。
    行为契约：点钮开合、点外/Escape 收起。 */
 .dc-menu-btn,.dc-menu{display:none}
 .dc-menu-btn .i-x{display:none}
 .dc-menu-btn[aria-expanded="true"] .i-bars{display:none}
 .dc-menu-btn[aria-expanded="true"] .i-x{display:block}
-@media (max-width:768px){
+@media (max-width:1080px){
+  .dc-nav-links{display:none}
+  .dc-nav-tools{margin-left:auto}
   .dc-menu-btn{
-    display:grid;place-items:center;
+    position:relative;display:grid;place-items:center;
     width:var(--btn-round-sm);height:var(--btn-round-sm);flex:0 0 var(--btn-round-sm);
     border-radius:50%;cursor:pointer;padding:0;
     background:var(--surface);border:1px solid var(--line);color:var(--ink);
@@ -89,7 +95,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
   .dc-menu-btn:hover{border-color:var(--cinnabar)}
   .dc-menu-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
   .dc-menu{
-    display:block;position:fixed;left:0;right:0;top:56px;z-index:65;
+    display:block;position:fixed;left:0;right:0;top:var(--dc-nav-h);z-index:65;
     background:var(--nav-bg);
     backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
     border-bottom:1px solid var(--line);
@@ -127,19 +133,17 @@ html.dark .dc-theme-btn .i-moon{display:block}
 }
 /* 窄屏：App 标题栏化，56px、贴边 16px；乐园让位给底部标签栏 */
 @media (max-width:768px){
-  .dc-nav-links{display:none}
-  .dc-nav-in{height:56px;padding:0 16px;gap:12px}
+  .dc-nav-in{height:56px;padding:0 16px;gap:10px}
   .dc-seal{width:34px;height:34px;flex:0 0 34px;font-size:20px;border-radius:8px}
   .dc-brand-t{font-size:18px}
   .dc-brand-s{font-size:9px;letter-spacing:.2em}
   .dc-theme-btn svg{width:17px;height:17px}
 }
 
-/* ── 2. 页脚（v4：单行精简）──────────────────────────────────────────
-   一行两块：左「牌子 · 必要来源 · 许可」，右「七项站点 + 联系邮箱」。
-   详细台账只在 legal 页里展开——页脚是路标，不是档案柜。 */
+/* ── 2. 页脚 ───────────────────────────────────────────────────────────
+   七站共用的紧凑路标：左侧来源与许可，右侧站点入口，不展示明文邮箱。 */
 .dc-foot{
-  border-top:1px solid var(--line);margin-top:34px;padding:18px 0;
+  border-top:1px solid var(--line);margin-top:24px;padding:14px 0;
   background:var(--surface-3);
   transition:background-color .45s ease,border-color .45s ease;
 }
@@ -200,7 +204,43 @@ html.dark .dc-theme-btn .i-moon{display:block}
   body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 }
 
-/* ── 4. 站间切换手感 ────────────────────────────────────────────────
+/* ── 4. 共用内容组件 ─────────────────────────────────────────────────
+   童趣来自圆角、印章和轻反馈；紧凑来自统一容器、间距与控件高度。 */
+.dc-container{width:min(calc(100% - var(--dc-gutter) * 2),var(--dc-container));margin-inline:auto}
+.dc-section{padding-block:var(--dc-section-y)}
+.dc-card{
+  background:var(--card-grad);border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:var(--dc-card-pad);
+}
+.dc-card--play{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.dc-card--play:hover{transform:translateY(-3px) rotate(-.25deg);border-color:var(--gold);box-shadow:0 5px 0 var(--line),var(--shadow)}
+.dc-button{
+  min-height:var(--dc-control-h);display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:8px 18px;border:1px solid var(--cinnabar-deep);border-radius:999px;
+  background:var(--cinnabar);color:var(--on-accent);font-family:var(--round);font-weight:700;
+  box-shadow:0 3px 0 var(--cinnabar-deep);cursor:pointer;text-decoration:none;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.dc-button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.dc-button:active{transform:translateY(2px);box-shadow:none}
+.dc-chip{
+  min-height:32px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  color:var(--ink-soft);font-family:var(--round);font-size:13px;text-decoration:none;
+}
+.dc-chip:hover,.dc-chip.on{border-color:var(--cinnabar);color:var(--cinnabar);background:var(--wash-2)}
+.dc-tool-btn{
+  position:relative;width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);
+  cursor:pointer;transition:transform .2s ease,border-color .2s ease,color .2s ease;
+}
+.dc-tool-btn:hover{transform:rotate(-8deg);border-color:var(--cinnabar);color:var(--cinnabar)}
+.dc-tool-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dc-nav-tools{display:flex;align-items:center;gap:8px;margin-left:0}
+.dc-page-title{font-family:var(--round);font-size:var(--dc-title-size);line-height:1.2;letter-spacing:.02em;margin:0 0 12px}
+.dc-page-title::after{content:'';display:inline-block;width:.7em;height:.7em;margin-left:.18em;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--wash-1);transform:rotate(-8deg)}
+
+/* ── 5. 站间切换手感 ────────────────────────────────────────────────
    跨站顶底栏逐像素一致 → 跳转后顶底不动、只有内容区换，这就是「站内切换」的观感。
    同站导航走 View Transitions（Chrome 126+；跨子域导航 API 不生效，属预期，
    跨站那一跳由内容进场动画补一次「页面已换」的实感）。 */

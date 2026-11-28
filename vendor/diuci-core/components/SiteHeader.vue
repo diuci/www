@@ -16,10 +16,10 @@ onMounted(() => { cleanup = mountChrome() })
         <span class="dc-seal">{{ current.seal }}</span>
         <span class="dc-brand-tx"><span class="dc-brand-t">{{ current.brandName }}</span><span class="dc-brand-s">{{ current.brandSub }}</span></span>
       </a>
-      <slot name="tools" />
       <div class="dc-nav-links" aria-label="全部站点">
         <a v-for="site in sites.sites" :key="site.id" :href="site.href" :class="{ on: site.id === currentSite }" :aria-current="site.id === currentSite ? 'page' : undefined">{{ site.label }}</a>
       </div>
+      <slot name="tools" />
       <button id="menuBtn" class="dc-menu-btn" type="button" aria-expanded="false" aria-label="全部站点">
         <svg class="i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.8h16M4 12h16M4 17.2h16" /></svg>
         <svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>

@@ -12,7 +12,7 @@ test('主站静态 HTML 包含完整 SEO 和核心内容', () => {
   assert.match(html, /rel="canonical" href="https:\/\/diuci.com\/"/)
   assert.match(html, /application\/ld\+json/)
   assert.match(html, /313 篇古诗文/)
-  assert.match(html, /11,392 条好词好句/)
+  assert.match(html, /11,340 条好词好句/)
 })
 
 test('主站不包含月冕和大作战入口', () => {

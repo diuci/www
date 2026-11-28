@@ -9,7 +9,7 @@ import { THEME_BOOTSTRAP } from '../vendor/diuci-core/runtime/theme.mjs'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ORIGIN = 'https://diuci.com'
 const title = '丢词夺理 · 学古诗，找好句，玩中文'
-const description = '313 篇小学到高中古诗文，11,392 条按场景、心情、地点和作者整理的好词好句，以及画甲骨、连词、猜谜、汉兜等中文学习与游戏站点。'
+const description = '313 篇小学到高中古诗文，11,340 条按场景、心情、地点和作者整理的好词好句，以及画甲骨、连词、猜谜、汉兜等中文学习与游戏站点。'
 
 await build({
   root: ROOT,

@@ -9,7 +9,7 @@ const stages = [
 
 const parks = [
   { href: 'https://k12.diuci.com/', icon: '诗', style: 'e-a i-a', title: '学古诗', desc: '按课本整理原文、注释、译文、赏析和背诵范围，小学到高中都能直接查。', tags: ['313 篇', '按册次', '含译文'], action: '开始阅读' },
-  { href: 'https://ciju.diuci.com/', icon: '句', style: 'e-b i-b', title: '好词好句', desc: '按场景、心情、地点和作者找一句此刻能用的话，带出处复制，也能朗读。', tags: ['11,392 条', '按处境找', '一键复制'], action: '找一句此刻' },
+  { href: 'https://ciju.diuci.com/', icon: '句', style: 'e-b i-b', title: '好词好句', desc: '按场景、心情、地点和作者找一句此刻能用的话，带出处复制，也能朗读。', tags: ['11,340 条', '按处境找', '一键复制'], action: '找一句此刻' },
   { href: 'https://jiagu.diuci.com/', icon: '甲', style: 'e-c i-c', title: '画甲骨', desc: '看今天的汉字，再动笔试着写它的甲骨文字形，在游戏里认识字源。', tags: ['每日一字', '自由练习'], action: '开始画字' },
   { href: 'https://lian.diuci.com/', icon: '连', style: 'e-f i-f', title: '连词成句', desc: '把打乱的汉字重新连成课本里的句子，找回一首诗，也复习一遍背诵。', tags: ['每日课文', '连字 + 排序'], action: '开始连词' },
   { href: 'https://zimi.diuci.com/', icon: '谜', style: 'e-d i-d', title: '猜谜', desc: '每日字谜、自由练习和谜书阅读，从谜面猜到答案，也读懂答案背后的拆解。', tags: ['每日谜题', '谜书阅读'], action: '开始猜谜' },
@@ -31,7 +31,7 @@ const situations = [
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow"><span class="dot"></span>313 篇古诗文 · 11,392 条好词好句 · 七站联动</span>
+        <span class="eyebrow"><span class="dot"></span>313 篇古诗文 · 11,340 条好词好句 · 七站联动</span>
         <h1>学古诗<br>也<span class="accent">找好句</span></h1>
         <p class="hero-sub">读一读，找一找，<b>再用一用</b>。</p>
         <p class="hero-p">对着课本学原文，也对着此刻找一句能真正用的话。学习、表达和文字游戏，在同一个中文乐园里。</p>
@@ -42,7 +42,7 @@ const situations = [
         </div>
         <div class="hero-stats">
           <div class="stat"><b>313</b><span>课文篇目</span></div>
-          <div class="stat"><b>11,392</b><span>好词好句</span></div>
+          <div class="stat"><b>11,340</b><span>好词好句</span></div>
           <div class="stat"><b>7</b><span>统一站点</span></div>
           <div class="stat"><b>24</b><span>二十四节气</span></div>
         </div>
@@ -51,7 +51,7 @@ const situations = [
         <span class="ink-splat sp-1"></span><span class="ink-splat sp-2"></span>
         <article class="card card-1"><div class="card-t">静夜思</div><div class="card-a">唐 · 李白</div><div class="card-l">床前明月光<br>疑是地上霜</div><div class="card-g">小学 一年级下册</div></article>
         <article class="card card-2"><div class="card-t">登鹳雀楼</div><div class="card-a">唐 · 王之涣</div><div class="card-l">白日依山尽<br>黄河入海流</div><div class="card-g">小学 二年级上册</div></article>
-        <article class="card card-3"><div class="card-t">此刻，说句好的</div><div class="card-a">好词好句</div><div class="card-l">按处境找一句<br>带出处复制</div><div class="card-g">11,392 条可选</div></article>
+        <article class="card card-3"><div class="card-t">此刻，说句好的</div><div class="card-a">好词好句</div><div class="card-l">按处境找一句<br>带出处复制</div><div class="card-g">11,340 条可选</div></article>
       </div>
     </div>
   </header>
@@ -114,6 +114,6 @@ const situations = [
     </section>
   </main>
 
-  <SiteFooter current-site="home" left-html='<a href="/">丢词夺理 diuci.com</a> · 313 篇古诗文 · 11,392 条好词好句 · 代码 MIT ·' />
+  <SiteFooter current-site="home" left-html='<a href="/">丢词夺理 diuci.com</a> · 313 篇古诗文 · 11,340 条好词好句 · 代码 MIT ·' />
   <MobileTabBar current-site="home" />
 </template>

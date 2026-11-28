@@ -25,8 +25,18 @@
   --indigo:#3c5a78;
   --gold:#c08a2e;
   --line:#d8cbb4;
-  --shadow:0 2px 0 rgba(36,31,26,.06), 0 12px 32px -12px rgba(36,31,26,.18);
-  --radius:14px;
+  --shadow:0 2px 0 rgba(36,31,26,.06), 0 10px 24px -14px rgba(36,31,26,.2);
+  --radius:16px;
+  --radius-sm:10px;
+  --radius-lg:22px;
+  --dc-container:1160px;
+  --dc-gutter:24px;
+  --dc-section-y:44px;
+  --dc-card-pad:20px;
+  --dc-content-gap:16px;
+  --dc-control-h:40px;
+  --dc-tap-h:44px;
+  --dc-title-size:32px;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun","STSong",serif;
   --round:"ZCOOL KuaiLe","Noto Serif SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
   --brush:"ZCOOL XiaoWei","Noto Serif SC","Kaiti SC","STKaiti","KaiTi",serif;
@@ -88,8 +98,18 @@ html.dark{
   --btn-round:38px;
   --btn-round-sm:34px;
 }
+@media (max-width:1080px){
+  :root{--dc-gutter:20px}
+}
 @media (max-width:768px){
-  :root{ --btn-round:var(--btn-round-sm); }
+  :root{
+    --btn-round:var(--btn-round-sm);
+    --dc-gutter:16px;
+    --dc-section-y:28px;
+    --dc-card-pad:16px;
+    --dc-content-gap:12px;
+    --dc-title-size:26px;
+  }
 }
 
 /* 首帧防闪：脚本还没接管（data-theme 未写）时，系统暗色先铺暗色变量。
