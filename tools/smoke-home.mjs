@@ -70,12 +70,12 @@ try {
   await noJs.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle0' })
   const staticState = await noJs.evaluate(() => ({
     heading: document.querySelector('h1')?.textContent,
-    parks: document.querySelectorAll('.entry').length,
+    parks: document.querySelectorAll('.path-row').length,
     ciju: [...document.querySelectorAll('a')].some(a => a.href === 'https://ciju.diuci.com/'),
     play: [...document.querySelectorAll('a')].some(a => a.href === 'https://play.diuci.com/'),
-    visible: getComputedStyle(document.querySelector('.entry')).opacity
+    visible: getComputedStyle(document.querySelector('.path-row')).opacity
   }))
-  if (!staticState.heading?.includes('玩中文') || staticState.parks !== 5 || !staticState.ciju || !staticState.play || staticState.visible !== '1') problems.push('禁用 JavaScript 后核心内容不完整或不可见')
+  if (!staticState.heading?.includes('中文') || staticState.parks !== 5 || !staticState.ciju || !staticState.play || staticState.visible !== '1') problems.push('禁用 JavaScript 后核心内容不完整或不可见')
   await noJs.close()
 } finally {
   await browser.close()
