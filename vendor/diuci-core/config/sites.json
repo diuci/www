@@ -72,6 +72,16 @@
       "brandName": "汉兜",
       "brandSub": "DIUCI",
       "icon": "handle"
+    },
+    {
+      "id": "play",
+      "href": "https://play.diuci.com/",
+      "label": "游戏",
+      "shortLabel": "游戏",
+      "seal": "游",
+      "brandName": "游戏乐园",
+      "brandSub": "PLAY",
+      "icon": "game"
     }
   ]
 }

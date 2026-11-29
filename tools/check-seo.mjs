@@ -16,17 +16,18 @@ const required = [
   '313 篇古诗文',
   '11,340 条好词好句',
   'https://ciju.diuci.com/',
+  'https://play.diuci.com/',
   'class="dc-tabbar"',
   '>词句</span>'
 ]
 for (const needle of required) if (!html.includes(needle)) problems.push(`index.html 缺少 ${needle}`)
 for (const forbidden of ['https://moon.diuci.com/', 'https://ink.diuci.com/', '253 篇', '110</span>', '71</span>', '72</span>']) if (html.includes(forbidden)) problems.push(`index.html 仍包含旧内容 ${forbidden}`)
 const tabCount = [...html.matchAll(/class="([^"]*)"/g)].filter(match => match[1].split(/\s+/).includes('dc-tab')).length
-if (tabCount !== 7) problems.push('移动底栏不是七项')
+if (tabCount !== 8) problems.push('移动底栏不是八项')
 if (!robots.includes('Sitemap: https://diuci.com/sitemap.xml')) problems.push('robots.txt 缺少 sitemap')
 if (!sitemap.includes('<loc>https://diuci.com/</loc>')) problems.push('sitemap.xml 缺少主站 URL')
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)
 }
-console.log('[home] SEO 与七站导航契约通过')
+console.log('[home] SEO 与八站导航契约通过')

@@ -1,6 +1,6 @@
-/* core/chrome.css —— 七个普通站点的外壳单源。
- * 顶栏、页脚、七项移动底栏、菜单和站间切换统一由 diuci-core 发布。
- * 月冕与大作战不使用这套导航外壳。
+/* core/chrome.css —— 八个普通站点的外壳单源。
+ * 顶栏、页脚、八项移动底栏、菜单和站间切换统一由 diuci-core 发布。
+ * 月冕与大作战旧站不使用这套导航外壳；新游戏从 Play 分站进入。
  */
 
 /* ── 1. 顶栏 ─────────────────────────────────────────────────────────
@@ -75,8 +75,8 @@ html.dark .dc-theme-btn .i-sun{display:none}
 :root[data-theme="dark"] .dc-theme-btn .i-moon,
 html.dark .dc-theme-btn .i-moon{display:block}
 
-/* 菜单钮 + 面板：平板与手机（≤1080px）顶栏右侧一枚圆钮，点开滑出全部七站。
-   桌面 dc-nav-links 七项齐整，菜单钮/面板不出现——同一份 DOM，CSS 分场合。
+/* 菜单钮 + 面板：平板与手机（≤1080px）顶栏右侧一枚圆钮，点开滑出全部八站。
+   桌面 dc-nav-links 八项齐整，菜单钮/面板不出现——同一份 DOM，CSS 分场合。
    行为契约：点钮开合、点外/Escape 收起。 */
 .dc-menu-btn,.dc-menu{display:none}
 .dc-menu-btn .i-x{display:none}
@@ -141,7 +141,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
 }
 
 /* ── 2. 页脚 ───────────────────────────────────────────────────────────
-   七站共用的紧凑路标：左侧来源与许可，右侧站点入口，不展示明文邮箱。 */
+   八站共用的紧凑路标：左侧来源与许可，右侧站点入口，不展示明文邮箱。 */
 .dc-foot{
   border-top:1px solid var(--line);margin-top:24px;padding:14px 0;
   background:var(--surface-3);

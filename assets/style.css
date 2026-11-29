@@ -185,6 +185,8 @@ h2{font-family:var(--round);font-size:clamp(27px,3.2vw,36px);line-height:1.28;ma
 /* 连词：青瓷往深一档走，和「内容开源」那格浅青瓷拉开，不另发明一个新色 */
 .e-f::after{background:radial-gradient(circle,rgba(95,141,125,.18),transparent 70%)}
 .i-f{background:linear-gradient(155deg,#4f7a68,var(--celadon))}
+.e-g::after{background:radial-gradient(circle,rgba(180,120,255,.18),transparent 70%)}
+.i-g{background:linear-gradient(155deg,#9b7bd4,#6b4fb0)}
 /* 六张卡正好排满三行双列，不再需要「最后一张通栏」那条补丁 */
 
 /* ── 学段 ── */

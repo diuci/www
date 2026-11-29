@@ -1,6 +1,6 @@
 {
   "name": "@diuci/core",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": {
     "components/index.d.mts": "7517808898308d173a5fb30055dc96094498ce8437814bd4d2969a53bb6079a4",
     "components/index.mjs": "f70cba9c07dd4f46d682c0e7cd61eeab3876e89a3aba99e6a90a9cbe3f1cff1a",
@@ -10,17 +10,17 @@
     "components/SiteMenu.vue": "8f4d812305b3a6b0b63103ac3599ed9da4bf503d6da3ebdf6fab09b15dafff22",
     "components/ThemeToggle.vue": "b5368110eca14385ade009feff96c74de1d13a063d1ac1412a18c79bc78fd47f",
     "config/icons.d.mts": "0f084363f63cd49e15f19f2f0081a7729f326cc592b4593d072341c1430684b1",
-    "config/icons.mjs": "62981fbf7c12a8086e2bb257ba03398d28f2969af5c01241996d6e7efd66f395",
-    "config/sites.json": "f2cc4de7e695ee5fc03a8c6e0b677a11fe01514f55fad9e292669398c5ae8ea6",
-    "manifest.json": "85f99769cb1f6ea36af3a8492f7f37ca58e8569a589041a7bd7f7d9082b8d522",
+    "config/icons.mjs": "4cecca0a0105f3170c091723e1dbd561f34732ed9982a877bcc0633cf83d8688",
+    "config/sites.json": "d35f506510a53b3bcd5b845cffa18509146026c996723a3714d5e2059242f525",
+    "manifest.json": "6e42a0a6fcb9133c93809df4210900da0c935e924705edb688b9592a121cd126",
     "render/seo.mjs": "b08c87b5aa83b661ca103d3de2639ff2868e7d2b8cb8d3674fc727041f837f6e",
     "render/static.mjs": "97fc2ac38a4e3de8b49f20d34f357f010ee38d18d6f27dfaf798f2f819cd19f4",
     "runtime/navigation.d.mts": "0bdeb02d246d947e1bcb77b797958360d9833414e4a6638f520441c687f82c92",
     "runtime/navigation.mjs": "4b09f39331bb17de7307c68ba012e23d75958a0de4bb2c9ab2a74c12effdf355",
     "runtime/theme.d.mts": "870de215b6f19c09b5a7e340c8f99f03dfdc13217d8b9ed8d6e849a391852293",
     "runtime/theme.mjs": "b6c1c28bd505a0a2979db7cf3ab1fe216943da114dcefed22f4c18e9ce4d4b53",
-    "styles/chrome.css": "1ad295845a74521acd95f042604d4d7f11f7581123b06075fcfb1aed6312c623",
+    "styles/chrome.css": "568df4f3b48acb8d405f844be88363b0af9691a9084062378b4ea4b29d4ee128",
     "styles/tokens.css": "01707402790a0a5446a4d6e1f794e54f5f6f8193098dd5bb849e9ed44b097591",
-    "version.json": "2f322653abc4c0ba8a8119d2d62f5e5d2f8937abe7118869077f2d2ed1d9dce5"
+    "version.json": "44852bbac06f0a3af2ef494aec1b8a636a03e60e5b01ccc1900cc25eed420492"
   }
 }

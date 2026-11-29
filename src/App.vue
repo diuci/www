@@ -13,7 +13,8 @@ const parks = [
   { href: 'https://jiagu.diuci.com/', icon: '甲', style: 'e-c i-c', title: '画甲骨', desc: '看今天的汉字，再动笔试着写它的甲骨文字形，在游戏里认识字源。', tags: ['每日一字', '自由练习'], action: '开始画字' },
   { href: 'https://lian.diuci.com/', icon: '连', style: 'e-f i-f', title: '连词成句', desc: '把打乱的汉字重新连成课本里的句子，找回一首诗，也复习一遍背诵。', tags: ['每日课文', '连字 + 排序'], action: '开始连词' },
   { href: 'https://zimi.diuci.com/', icon: '谜', style: 'e-d i-d', title: '猜谜', desc: '每日字谜、自由练习和谜书阅读，从谜面猜到答案，也读懂答案背后的拆解。', tags: ['每日谜题', '谜书阅读'], action: '开始猜谜' },
-  { href: 'https://handle.diuci.com/', icon: '兜', style: 'e-e i-e', title: '汉兜', desc: '每天一个成语，根据拼音、声母和韵母提示逐步猜出答案。', tags: ['每日成语', '拼音提示'], action: '开始猜字' }
+  { href: 'https://handle.diuci.com/', icon: '兜', style: 'e-e i-e', title: '汉兜', desc: '每天一个成语，根据拼音、声母和韵母提示逐步猜出答案。', tags: ['每日成语', '拼音提示'], action: '开始猜字' },
+  { href: 'https://play.diuci.com/', icon: '游', style: 'e-g i-g', title: '游戏乐园', desc: '从遗失月冕开始，用甲骨字弹、诗词和汉字玩法打开中文游戏乐园。', tags: ['首个游戏', '甲骨字弹'], action: '去玩乐园' }
 ]
 
 const situations = [
@@ -31,7 +32,7 @@ const situations = [
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow"><span class="dot"></span>313 篇古诗文 · 11,340 条好词好句 · 七站联动</span>
+        <span class="eyebrow"><span class="dot"></span>313 篇古诗文 · 11,340 条好词好句 · 八站联动</span>
         <h1>学古诗<br>也<span class="accent">找好句</span></h1>
         <p class="hero-sub">读一读，找一找，<b>再用一用</b>。</p>
         <p class="hero-p">对着课本学原文，也对着此刻找一句能真正用的话。学习、表达和文字游戏，在同一个中文乐园里。</p>
@@ -43,7 +44,7 @@ const situations = [
         <div class="hero-stats">
           <div class="stat"><b>313</b><span>课文篇目</span></div>
           <div class="stat"><b>11,340</b><span>好词好句</span></div>
-          <div class="stat"><b>7</b><span>统一站点</span></div>
+          <div class="stat"><b>8</b><span>统一站点</span></div>
           <div class="stat"><b>24</b><span>二十四节气</span></div>
         </div>
       </div>
@@ -59,7 +60,7 @@ const situations = [
   <main class="dc-page-in" id="main">
     <section class="sec" id="parks">
       <div class="wrap">
-        <div class="sec-head rv"><span class="sec-k">六 个 分 站</span><h2>学内容，也玩中文</h2><p class="sec-p">两个内容工具负责读与表达，四个游戏站负责练与玩。每个域名独立运行，核心与视觉保持一致。</p></div>
+        <div class="sec-head rv"><span class="sec-k">七 个 分 站</span><h2>学内容，也玩中文</h2><p class="sec-p">两个内容工具负责读与表达，五个游戏站负责练与玩。每个域名独立运行，核心与视觉保持一致。</p></div>
         <div class="cards">
           <a v-for="park in parks" :key="park.href" class="entry rv" :class="park.style" :href="park.href">
             <div class="entry-ico" :class="park.style.split(' ')[1]">{{ park.icon }}</div>

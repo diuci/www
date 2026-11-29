@@ -42,7 +42,7 @@ try {
       hasCiju: [...document.querySelectorAll('a')].some(a => a.href === 'https://ciju.diuci.com/'),
       hasExcluded: [...document.querySelectorAll('a')].some(a => /(moon|ink)\.diuci\.com/.test(a.href))
     }))
-    if (state.tabs !== 7) problems.push(`${viewport.width}px 底栏 ${state.tabs} 项`)
+    if (state.tabs !== 8) problems.push(`${viewport.width}px 底栏 ${state.tabs} 项`)
     if (!state.links.includes('好词好句')) problems.push(`${viewport.width}px 顶栏缺少好词好句`)
     if (state.overflow) problems.push(`${viewport.width}px 横向溢出`)
     if (!state.hasCiju) problems.push(`${viewport.width}px 缺少词句入口`)
@@ -72,9 +72,10 @@ try {
     heading: document.querySelector('h1')?.textContent,
     parks: document.querySelectorAll('.entry').length,
     ciju: [...document.querySelectorAll('a')].some(a => a.href === 'https://ciju.diuci.com/'),
+    play: [...document.querySelectorAll('a')].some(a => a.href === 'https://play.diuci.com/'),
     visible: getComputedStyle(document.querySelector('.entry')).opacity
   }))
-  if (!staticState.heading?.includes('学古诗') || staticState.parks !== 6 || !staticState.ciju || staticState.visible !== '1') problems.push('禁用 JavaScript 后核心内容不完整或不可见')
+  if (!staticState.heading?.includes('学古诗') || staticState.parks !== 7 || !staticState.ciju || !staticState.play || staticState.visible !== '1') problems.push('禁用 JavaScript 后核心内容不完整或不可见')
   await noJs.close()
 } finally {
   await browser.close()
