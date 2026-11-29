@@ -1,0 +1,178 @@
+html body {
+  font-family: var(--dc-font-body);
+  font-size: var(--dc-fs-body);
+  line-height: var(--dc-lh-body);
+}
+html body h1,
+html body h2,
+html body h3,
+html body h4 {
+  font-family: var(--dc-font-heading) !important;
+}
+html body h1 {
+  font-size: var(--dc-fs-h1) !important;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+html body h2 {
+  font-size: var(--dc-fs-h2) !important;
+  line-height: 1.25;
+}
+html body h3 {
+  font-size: var(--dc-fs-h3) !important;
+  line-height: 1.35;
+}
+html body h4 {
+  font-size: var(--dc-fs-body) !important;
+  line-height: 1.5;
+}
+html body p,
+html body li {
+  font-family: var(--dc-font-body) !important;
+  font-size: var(--dc-fs-body) !important;
+  line-height: var(--dc-lh-body);
+}
+.hero h1,
+.play-hero h1 {
+  font-size: var(--dc-fs-display) !important;
+}
+.wrap,
+.dc-container,
+.wrap-alt,
+.VPHome,
+.Layout .VPHome {
+  width: min(calc(100% - var(--dc-gutter) * 2), var(--dc-container)) !important;
+  max-width: var(--dc-container) !important;
+  margin-inline: auto;
+}
+.VPDoc,
+.Layout .VPDoc {
+  width: min(calc(100% - var(--dc-gutter) * 2), var(--dc-container)) !important;
+  max-width: var(--dc-container) !important;
+  margin-inline: auto;
+}
+.vp-doc {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+.vp-doc h1 {
+  font-size: var(--dc-fs-h1) !important;
+}
+.vp-doc h2 {
+  font-size: var(--dc-fs-h2) !important;
+}
+.vp-doc h3 {
+  font-size: var(--dc-fs-h3) !important;
+}
+.vp-doc p,
+.vp-doc li {
+  font-size: var(--dc-fs-body);
+  line-height: 1.85;
+}
+.dc-section,
+.sec {
+  padding-block: var(--dc-section-y);
+}
+.dc-card,
+.entry,
+.card,
+.q,
+.s-card,
+.m-card,
+.panel,
+.game-card,
+.poem-body,
+.board,
+.vp-doc .custom-block {
+  border-radius: var(--dc-card-radius) !important;
+  font-family: var(--dc-font-body) !important;
+  font-size: var(--dc-fs-body) !important;
+}
+.dc-card,
+.entry,
+.q,
+.s-card,
+.m-card,
+.panel,
+.poem-body,
+.board {
+  padding: var(--dc-card-pad) !important;
+}
+.dc-button,
+.btn,
+.VPButton,
+.btn-more,
+.pill,
+.tabs button,
+.tabs a,
+.kind-btn,
+.tbtn,
+.diff-btn,
+.tab,
+.mainbtn,
+.ghostbtn,
+.stylebar button,
+.chips button,
+.today button,
+.hero-search button,
+.hero-hot button,
+.s-hint button,
+.hist button,
+.filter button,
+.era-bar a,
+.chip,
+.btn-copy,
+.hot-random,
+.hs-geo,
+.nm-btn,
+.nm-actions button,
+.bs-clear,
+.s-hist-clear {
+  min-height: var(--dc-control-h) !important;
+  border-radius: var(--dc-control-radius) !important;
+  font-family: var(--dc-font-heading) !important;
+  font-size: var(--dc-fs-control) !important;
+}
+.choice,
+.piece {
+  min-height: var(--dc-control-h) !important;
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--dc-font-heading) !important;
+}
+.dc-button,
+.btn-p,
+.VPButton,
+.kind-btn.on,
+.tabs .on {
+  box-shadow: 0 3px 0 var(--cinnabar-deep);
+}
+.dc-button:active,
+.btn-p:active,
+.VPButton:active,
+.kind-btn.on:active,
+.tabs .on:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.dc-chip,
+.chip,
+.tag,
+.hero-hot a,
+.hero-hot button {
+  border-radius: var(--dc-control-radius);
+}
+@media (max-width: 768px) {
+  .wrap,
+  .dc-container,
+  .wrap-alt,
+  .VPHome,
+  .Layout .VPHome,
+  .VPDoc,
+  .Layout .VPDoc {
+    width: min(calc(100% - var(--dc-gutter) * 2), var(--dc-container)) !important;
+  }
+  .vp-doc {
+    max-width: 100%;
+  }
+}

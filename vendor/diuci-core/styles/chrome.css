@@ -21,7 +21,7 @@
 }
 .dc-nav-in{
   display:flex;align-items:center;gap:28px;height:66px;
-  max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box;
+  max-width:var(--dc-container);margin:0 auto;padding:0 var(--dc-gutter);box-sizing:border-box;
 }
 /* 牌子：印章 + 两行站名。印章用圆体、渐变、-4° 倾角，与主站 .seal 同一枚。 */
 .dc-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
@@ -133,7 +133,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
 }
 /* 窄屏：App 标题栏化，56px、贴边 16px；乐园让位给底部标签栏 */
 @media (max-width:768px){
-  .dc-nav-in{height:56px;padding:0 16px;gap:10px}
+  .dc-nav-in{height:56px;padding:0 var(--dc-gutter);gap:10px}
   .dc-seal{width:34px;height:34px;flex:0 0 34px;font-size:20px;border-radius:8px}
   .dc-brand-t{font-size:18px}
   .dc-brand-s{font-size:9px;letter-spacing:.2em}
@@ -148,7 +148,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
   transition:background-color .45s ease,border-color .45s ease;
 }
 .dc-foot-in{
-  max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box;
+  max-width:var(--dc-container);margin:0 auto;padding:0 var(--dc-gutter);box-sizing:border-box;
   display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;
   font-size:13px;color:var(--ink-faint);
 }
@@ -162,7 +162,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
    左块文字长，居中换行比左对齐一坨更整洁；间距与字号同步收紧。 */
 @media (max-width:768px){
   .dc-foot{padding:14px 0}
-  .dc-foot-in{padding:0 16px;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:12px}
+  .dc-foot-in{padding:0 var(--dc-gutter);flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:12px}
   .dc-foot-l{line-height:1.8}
   .dc-foot nav{justify-content:center;gap:3px 14px}
   .dc-foot nav a{font-size:12px}

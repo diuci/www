@@ -31,12 +31,24 @@
   --radius-lg:22px;
   --dc-container:1160px;
   --dc-gutter:24px;
-  --dc-section-y:44px;
+  --dc-section-y:32px;
   --dc-card-pad:20px;
+  --dc-card-radius:20px;
   --dc-content-gap:16px;
-  --dc-control-h:40px;
+  --dc-control-h:44px;
+  --dc-control-radius:999px;
+  --dc-fs-control:15px;
   --dc-tap-h:44px;
-  --dc-title-size:32px;
+  --dc-font-body:var(--round);
+  --dc-font-heading:var(--round);
+  --dc-fs-body:16px;
+  --dc-lh-body:1.75;
+  --dc-fs-small:14px;
+  --dc-fs-h1:clamp(30px,3.6vw,44px);
+  --dc-fs-h2:clamp(24px,2.6vw,32px);
+  --dc-fs-h3:20px;
+  --dc-fs-display:clamp(36px,5vw,60px);
+  --dc-title-size:var(--dc-fs-h1);
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun","STSong",serif;
   --round:"ZCOOL KuaiLe","Noto Serif SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
   --brush:"ZCOOL XiaoWei","Noto Serif SC","Kaiti SC","STKaiti","KaiTi",serif;
@@ -105,10 +117,13 @@ html.dark{
   :root{
     --btn-round:var(--btn-round-sm);
     --dc-gutter:16px;
-    --dc-section-y:28px;
+    --dc-section-y:24px;
     --dc-card-pad:16px;
     --dc-content-gap:12px;
-    --dc-title-size:26px;
+    --dc-fs-h1:30px;
+    --dc-fs-h2:24px;
+    --dc-fs-h3:18px;
+    --dc-fs-display:36px;
   }
 }
 
