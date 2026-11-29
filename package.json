@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "sync:core": "node ../diuci-core/tools/sync.mjs --target .",
+    "build:search": "node tools/build-search-index.mjs",
     "check:core": "node tools/check-core.mjs",
     "build": "node tools/build.mjs",
     "check": "node tools/check-core.mjs && node tools/check-seo.mjs",

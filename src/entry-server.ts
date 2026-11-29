@@ -2,6 +2,6 @@ import { createSSRApp } from 'vue'
 import { renderToString } from '@vue/server-renderer'
 import App from './App.vue'
 
-export async function render() {
-  return renderToString(createSSRApp(App))
+export async function render(legal = false, search = false) {
+  return renderToString(createSSRApp(App, { legal, search }))
 }

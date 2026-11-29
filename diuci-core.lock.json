@@ -1,27 +1,27 @@
 {
   "name": "@diuci/core",
-  "version": "1.3.0",
+  "version": "1.5.0",
   "files": {
     "components/index.d.mts": "7517808898308d173a5fb30055dc96094498ce8437814bd4d2969a53bb6079a4",
     "components/index.mjs": "f70cba9c07dd4f46d682c0e7cd61eeab3876e89a3aba99e6a90a9cbe3f1cff1a",
     "components/MobileTabBar.vue": "358c33ecb6293ab2572b644fc403860b34ae466c714629277aefd82e5024b360",
-    "components/SiteFooter.vue": "801eef95367dc8dd4f5c2d9d0fba73c3211b46158f58d602c4b56c42e406760f",
-    "components/SiteHeader.vue": "d487cec411811c86a36241773c81fad68950b1012df0c209f6dee0f1e3b37a59",
+    "components/SiteFooter.vue": "4d168ac3e8d8d404061416d324534dacf94e45167fd60e925c0129b6d19aea71",
+    "components/SiteHeader.vue": "9806f04ea7509a6f991c7ba2b681a53d7108320f883fa708d233346ecdd5eeb8",
     "components/SiteMenu.vue": "8f4d812305b3a6b0b63103ac3599ed9da4bf503d6da3ebdf6fab09b15dafff22",
     "components/ThemeToggle.vue": "b5368110eca14385ade009feff96c74de1d13a063d1ac1412a18c79bc78fd47f",
     "config/icons.d.mts": "0f084363f63cd49e15f19f2f0081a7729f326cc592b4593d072341c1430684b1",
     "config/icons.mjs": "4cecca0a0105f3170c091723e1dbd561f34732ed9982a877bcc0633cf83d8688",
-    "config/sites.json": "d35f506510a53b3bcd5b845cffa18509146026c996723a3714d5e2059242f525",
-    "manifest.json": "c4552d9047fa676d18ce2eb29b9dab65beedc9ce62fbfea1b4e7fd717d705768",
+    "config/sites.json": "04a0ebd5fefca891f2e49aba22e45c67787399dc5c19a580f3ed05b607df67e7",
+    "manifest.json": "e8a5ebcfeb80bad0573a5733dbfa38a4fd8d518b6aa700d4b1aef7aae57707d9",
     "render/seo.mjs": "b08c87b5aa83b661ca103d3de2639ff2868e7d2b8cb8d3674fc727041f837f6e",
-    "render/static.mjs": "97fc2ac38a4e3de8b49f20d34f357f010ee38d18d6f27dfaf798f2f819cd19f4",
+    "render/static.mjs": "7fcaa1dace93ea34327215cd032d13b666efe21d6d0406178661d3387605a54d",
     "runtime/navigation.d.mts": "0bdeb02d246d947e1bcb77b797958360d9833414e4a6638f520441c687f82c92",
     "runtime/navigation.mjs": "4b09f39331bb17de7307c68ba012e23d75958a0de4bb2c9ab2a74c12effdf355",
     "runtime/theme.d.mts": "870de215b6f19c09b5a7e340c8f99f03dfdc13217d8b9ed8d6e849a391852293",
     "runtime/theme.mjs": "b6c1c28bd505a0a2979db7cf3ab1fe216943da114dcefed22f4c18e9ce4d4b53",
-    "styles/chrome.css": "fa187c665b4b77a0ba3578dfc5248bb10c0f08adafa5a67d68e11ff1890f2e16",
+    "styles/chrome.css": "36c579d892bb60e004e8baaae6e8dc0a50c035cbb872c65b1e2378cfc67cbe5e",
     "styles/tokens.css": "551359f6ebd98bdda1cfc9567b733d1d7a469545c137a8a15d7584b8ba578b29",
-    "styles/ui.css": "e50ac4dcbdcda7c1bd70532c5332969c3a8599f54de8e83f9b31eddb9f6dfd7f",
-    "version.json": "222ae52d57515e5ff54a586f09c8d84db025934c48c6f310b7c94e86da6f1407"
+    "styles/ui.css": "8f44299f2523aa63dd614cee0ca4c25bcf0158198971583f017e221d4455bade",
+    "version.json": "112d7ab693b8af98859071a27e27812fb878279ccd85acd206d7ad74e1152798"
   }
 }

@@ -1,4 +1,8 @@
 import { createSSRApp } from 'vue'
 import App from './App.vue'
 
-createSSRApp(App).mount('#app')
+const pathname = location.pathname.replace(/\/+$/, '')
+const legal = pathname === '/legal'
+const search = pathname === '/search'
+
+createSSRApp(App, { legal, search }).mount('#app')

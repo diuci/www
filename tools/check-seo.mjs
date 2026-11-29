@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
+const legal = fs.readFileSync(path.join(ROOT, 'legal/index.html'), 'utf8')
+const search = fs.readFileSync(path.join(ROOT, 'search/index.html'), 'utf8')
 const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8')
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
 const problems = []
@@ -26,6 +28,10 @@ const tabCount = [...html.matchAll(/class="([^"]*)"/g)].filter(match => match[1]
 if (tabCount !== 8) problems.push('移动底栏不是八项')
 if (!robots.includes('Sitemap: https://diuci.com/sitemap.xml')) problems.push('robots.txt 缺少 sitemap')
 if (!sitemap.includes('<loc>https://diuci.com/</loc>')) problems.push('sitemap.xml 缺少主站 URL')
+for (const needle of ['rel="canonical" href="https://diuci.com/legal/"', '版权、来源与免责', '隐私与本地数据', 'rights:unverified', 'https://diuci.com/legal/']) if (!legal.includes(needle)) problems.push(`法律中心缺少 ${needle}`)
+if (!sitemap.includes('<loc>https://diuci.com/legal/</loc>')) problems.push('sitemap.xml 缺少法律中心 URL')
+for (const needle of ['rel="canonical" href="https://diuci.com/search/"', '全站搜一搜', '/assets/search.js', 'data-site="all"']) if (!search.includes(needle)) problems.push(`搜索页缺少 ${needle}`)
+if (!sitemap.includes('<loc>https://diuci.com/search/</loc>')) problems.push('sitemap.xml 缺少搜索页 URL')
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)

@@ -2,6 +2,10 @@
   "version": 1,
   "domain": ".diuci.com",
   "email": "hi@diuci.com",
+  "legalUrl": "https://diuci.com/legal/",
+  "searchUrl": "https://diuci.com/search/",
+  "legalLabel": "版权与免责",
+  "footerText": "<a href=\"https://diuci.com/\">丢词夺理 diuci.com</a> · 中文学习与文字乐园",
   "sites": [
     {
       "id": "home",

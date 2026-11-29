@@ -54,4 +54,4 @@ jobs:
         run: npm run build
 
       - name: 确认产物已同步
-        run: git diff --exit-code -- index.html assets robots.txt sitemap.xml vendor diuci-core.lock.json
+        run: git diff --exit-code -- index.html legal search assets robots.txt sitemap.xml search-index.json search-index.json.gz search-index.meta.json vendor diuci-core.lock.json

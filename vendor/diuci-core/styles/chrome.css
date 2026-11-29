@@ -12,6 +12,7 @@
 @media (max-width:768px){
   :root{--dc-nav-h:57px}
 }
+.VPNavBarSearch{display:none!important}
 .dc-nav{
   position:sticky;top:0;z-index:60;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -20,7 +21,7 @@
   transition:background-color .45s ease,border-color .45s ease;
 }
 .dc-nav-in{
-  display:flex;align-items:center;gap:28px;height:66px;
+  display:flex;align-items:center;gap:20px;height:66px;
   max-width:var(--dc-container);margin:0 auto;padding:0 var(--dc-gutter);box-sizing:border-box;
 }
 /* 牌子：印章 + 两行站名。印章用圆体、渐变、-4° 倾角，与主站 .seal 同一枚。 */
@@ -38,7 +39,7 @@
 .dc-brand-s{display:block;font-family:var(--round);font-size:10px;color:var(--ink-faint);letter-spacing:.24em;margin-top:1px}
 /* 乐园那一排：衬线 14.5px、26px 间距、悬停朱砂 + 下划线展开，整组靠右。
    min-width:0 + 横向滚动兜底：乐园铺不下时滑动，不许溢出顶栏。 */
-.dc-nav-links{display:flex;gap:26px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0}
+.dc-nav-links{display:flex;gap:18px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0}
 .dc-nav-links::-webkit-scrollbar{display:none}
 .dc-nav-links a{
   color:var(--ink-soft);text-decoration:none;font-size:14.5px;
@@ -54,6 +55,29 @@
 /* 当前所在的那一站：朱砂色 + 常驻下划线。分站顶栏同一套标记方式。 */
 .dc-nav-links a.on{color:var(--cinnabar)}
 .dc-nav-links a.on::after{width:100%}
+.dc-global-search{
+  display:flex;align-items:center;gap:6px;height:38px;min-width:0;padding:3px 4px 3px 12px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft)
+}
+.dc-global-search:focus-within{border-color:var(--cinnabar);box-shadow:0 0 0 3px var(--wash-2)}
+.dc-global-search input{
+  width:150px;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+  font-family:var(--round);font-size:14px;line-height:1
+}
+.dc-global-search input::placeholder{color:var(--ink-faint)}
+.dc-global-search button{
+  width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;padding:0;
+  border:0;border-radius:50%;background:var(--cinnabar);color:var(--on-accent);cursor:pointer
+}
+.dc-global-search button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media (max-width:1080px){
+  .dc-global-search{margin-left:auto}
+}
+@media (max-width:768px){
+  .dc-global-search{width:34px;height:34px;padding:0;border-radius:50%;margin-left:auto}
+  .dc-global-search input{display:none}
+  .dc-global-search button{width:32px;height:32px;flex-basis:32px}
+}
 /* 圆钮：明暗钮一枚，尺寸吃正本令牌（38px，≤768px 令牌自动降 34px）。 */
 .dc-theme-btn{
   position:relative;

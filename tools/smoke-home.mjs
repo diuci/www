@@ -75,7 +75,7 @@ try {
     play: [...document.querySelectorAll('a')].some(a => a.href === 'https://play.diuci.com/'),
     visible: getComputedStyle(document.querySelector('.entry')).opacity
   }))
-  if (!staticState.heading?.includes('学古诗') || staticState.parks !== 7 || !staticState.ciju || !staticState.play || staticState.visible !== '1') problems.push('禁用 JavaScript 后核心内容不完整或不可见')
+  if (!staticState.heading?.includes('玩中文') || staticState.parks !== 5 || !staticState.ciju || !staticState.play || staticState.visible !== '1') problems.push('禁用 JavaScript 后核心内容不完整或不可见')
   await noJs.close()
 } finally {
   await browser.close()
