@@ -54,7 +54,14 @@ function resultNode(item) {
   const title = document.createElement('div')
   title.className = 'result-title'
   title.textContent = item.t
-  top.append(badge, title)
+  top.append(badge)
+  if (item.lookup) {
+    const lookup = document.createElement('span')
+    lookup.className = 'result-lookup'
+    lookup.textContent = '站内查找'
+    top.append(lookup)
+  }
+  top.append(title)
   const desc = document.createElement('p')
   desc.className = 'result-desc'
   desc.textContent = item.d
@@ -82,26 +89,10 @@ async function render() {
       .map(item => ({ item, score: score(item, terms) }))
       .filter(row => row.score > 0)
       .sort((a, b) => b.score - a.score || a.item.t.length - b.item.t.length)
-    const groups = new Map()
-    for (const row of ranked) {
-      if (!groups.has(row.item.s)) groups.set(row.item.s, [])
-      groups.get(row.item.s).push(row.item)
-    }
-    const matches = []
-    while (matches.length < 60) {
-      let added = false
-      for (const site of data.sites) {
-        const group = groups.get(site)
-        if (group?.length) {
-          matches.push(group.shift())
-          added = true
-          if (matches.length === 60) break
-        }
-      }
-      if (!added) break
-    }
+    const total = ranked.length
+    const matches = ranked.slice(0, 60).map(row => row.item)
     results.append(...matches.map(item => resultNode(item)))
-    status.textContent = matches.length ? `找到 ${matches.length} 条结果${state.site === 'all' ? '，覆盖全站' : ''}。` : '没有找到匹配内容。'
+    status.textContent = matches.length ? `显示前 ${matches.length} 条，共 ${total} 条。` : '没有找到匹配内容。'
     empty.hidden = matches.length > 0
   } catch (error) {
     status.textContent = error.message || '搜索暂时不可用，请稍后再试。'

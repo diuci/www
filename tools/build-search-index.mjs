@@ -10,10 +10,17 @@ const readJson = rel => JSON.parse(fs.readFileSync(path.join(WORKSPACE, rel), 'u
 const sites = readJson('diuci-core/src/config/sites.json').sites
 const labels = Object.fromEntries(sites.map(site => [site.id, site.label]))
 const items = []
-const add = (site, title, desc, url, tags = '') => {
+const add = (site, title, desc, url, tags = '', lookup = false) => {
   const clean = value => String(value || '').replace(/\s+/g, ' ').trim()
-  items.push({ s: site, t: clean(title).slice(0, 160), d: clean(desc).slice(0, 260), u: url, k: clean(tags).slice(0, 240) })
+  const row = { s: site, t: clean(title).slice(0, 160), d: clean(desc).slice(0, 260), u: url, k: clean(tags).slice(0, 240) }
+  if (lookup) row.lookup = 1
+  items.push(row)
 }
+// 构建期护栏用：只取汉字，避免标点干扰连续字串比对
+const HAN = /[\u3400-\u9fff]/g
+const hanOnly = value => (String(value || '').match(HAN) || []).join('')
+const poemLines = []
+const notePoem = lines => { for (const line of lines || []) poemLines.push(hanOnly(line)) }
 
 add('home', '丢词夺理 · 中文学习与文字乐园', '从古诗文、好词好句到画甲骨、连词、猜谜、汉兜和游戏，一站找到适合今天的中文玩法。', 'https://diuci.com/', '主站 首页 中文 学习 游戏')
 add('home', '版权、来源与免责', '全站统一法律中心：内容许可、来源台账、隐私、准确性和侵权通知。', 'https://diuci.com/legal/', '法律 版权 来源 隐私 免责')
@@ -22,8 +29,9 @@ add('home', '全站搜索', '一次搜索主站和八个分站的古诗文、词
 const poems = readJson('k12-chinese-poetry/data/poems.json').poems
 for (const poem of poems) {
   const route = String(poem._path || '').replace(/\.md$/, '')
-  const text = (poem.fullLinesPunct || poem.linesPunct || poem.lines || []).join(' ')
-  add('k12', poem.title, `${poem.author || '佚名'} · ${poem.dynasty || ''} · ${text}`, `https://k12.diuci.com/${route}`, [poem.stage, poem.volume, poem.author, poem.dynasty, ...(poem.theme || []), ...(poem.tags || [])].join(' '))
+  const meta = [poem.author || '佚名', poem.dynasty, poem.stage, poem.volume, ...(poem.theme || []), ...(poem.tags || [])].filter(Boolean)
+  add('k12', poem.title, meta.join(' · '), `https://k12.diuci.com/${route}`, meta.join(' '))
+  for (const field of ['lines', 'linesPunct', 'fullLines', 'fullLinesPunct']) notePoem(poem[field])
 }
 add('k12', '背诵清单', '313 篇课内古诗文按学段、册次排列，适合查范围和做计划。', 'https://k12.diuci.com/recite', '背诵 清单 课文 小学 初中 高中')
 add('k12', 'A4 背诵打印版', '完整必背正文，按学段分页，可直接打印。', 'https://k12.diuci.com/print', '打印 A4 背诵')
@@ -35,7 +43,9 @@ const moodNames = Object.fromEntries((ciju.moods || []).map(x => [x.id, x.name])
 const placeNames = Object.fromEntries((ciju.places || []).map(x => [x.id, x.name]))
 for (const piece of ciju.pieces || []) {
   const tags = [...(piece.scenes || []).map(id => sceneNames[id]), ...(piece.moods || []).map(id => moodNames[id]), ...(piece.places || []).map(id => placeNames[id])].filter(Boolean).join(' ')
-  add('ciju', piece.text, `${piece.author || '佚名'} · ${piece.work || ''} · ${piece.translation || piece.note || ''}`, 'https://ciju.diuci.com/', [piece.author, piece.work, piece.era, tags].join(' '))
+  notePoem([piece.text])
+  const searchUrl = `https://ciju.diuci.com/search/?q=${encodeURIComponent(piece.text)}`
+  add('ciju', piece.text, [piece.author || '佚名', piece.era].filter(Boolean).join(' · '), searchUrl, [piece.author, piece.work, piece.era, tags].join(' '), true)
 }
 for (const [title, desc, url] of [
   ['按场景找词句', '爬山、送别、想家、深夜、考试等具体处境。', 'https://ciju.diuci.com/scenes/'],
@@ -47,28 +57,48 @@ for (const [title, desc, url] of [
 const riddles = readJson('k12-chinese-poetry/data/riddles/riddles.json').riddles
 for (const riddle of riddles) {
   const route = String(riddle.path || '').replace(/^riddles\//, '').replace(/\.md$/, '')
-  add('zimi', riddle.title, `谜底：${riddle.answer} · ${riddle.type} · 难度 ${riddle.difficulty}`, `https://zimi.diuci.com/book/riddles/${route}`, [riddle.answer, riddle.type, riddle.subtype, riddle.author, riddle.era, ...(riddle.tags || [])].join(' '))
+  add('zimi', riddle.title, `${riddle.type} · 难度 ${riddle.difficulty}`, `https://zimi.diuci.com/book/riddles/${route}`, [riddle.type, riddle.subtype, riddle.author, riddle.era, ...(riddle.tags || [])].join(' '))
 }
 add('zimi', '字谜清单', '98 篇字谜按谜种和难度排列。', 'https://zimi.diuci.com/book/list', '字谜 清单')
 add('zimi', '字谜 A4 打印版', '谜面卡片与独立答案解析，可直接打印。', 'https://zimi.diuci.com/book/print', '字谜 打印 A4')
 add('zimi', '字谜工坊', '拆字、拼装并写自己的谜面。', 'https://zimi.diuci.com/', '字谜 工坊 挑战')
 
 const oracle = readJson('chinese-oracle-bone-script/data/characters.json').chars
-for (const char of oracle) add('jiagu', `${char.char} · 甲骨字形`, `${char.type} · ${char.subtype} · ${char.stroke_count} 画`, 'https://jiagu.diuci.com/', [char.char, char.type, char.subtype, char.author, char.era, ...(char.tags || [])].join(' '))
-add('jiagu', '画甲骨', '看今字，画甲骨形；也可以看甲骨形猜字。', 'https://jiagu.diuci.com/', '甲骨 画字 猜字')
+const jiaguLookup = word => `https://diuci.com/search/?site=jiagu&q=${encodeURIComponent(word)}`
+for (const char of oracle) add('jiagu', `${char.char} · 甲骨字形`, `${char.type} · ${char.subtype} · ${char.stroke_count} 画`, jiaguLookup(char.char), [char.char, char.type, char.subtype, char.author, char.era, ...(char.tags || [])].join(' '), true)
+add('jiagu', '画甲骨', '看今字，画甲骨形；也可以看甲骨形猜字。', jiaguLookup('画甲骨'), '甲骨 画字 猜字', true)
 
 const lian = readJson('lian-site/src/data/corpus.json').pieces
 for (const piece of lian) {
-  const text = piece.parts.map(part => (part.units || []).join('')).join(' ')
-  add('lian', piece.title, `${piece.author} · ${piece.dynasty} · ${text}`, `https://lian.diuci.com/?view=daily&p=${encodeURIComponent(piece.id)}&part=0`, [piece.stage, piece.volume, piece.author, piece.dynasty, ...(piece.tags || [])].join(' '))
+  const meta = [piece.author, piece.dynasty, piece.stage, piece.volume, ...(piece.tags || [])].filter(Boolean)
+  for (const part of piece.parts || []) notePoem(part.units)
+  add('lian', piece.title, meta.join(' · '), `https://lian.diuci.com/?view=daily&p=${encodeURIComponent(piece.id)}&part=0`, meta.join(' '))
 }
 add('lian', '连词成句', '把打乱的汉字连成课本里的句子。', 'https://lian.diuci.com/', '连词 成句 课文')
 
 const verse = readJson('handle-site/src/data/verse-pool.json')
-for (const [kind, list] of [['wuyan', verse.wuyan], ['qiyan', verse.qiyan]]) for (const line of list) add('handle', line.word, line.source, 'https://handle.diuci.com/', kind === 'wuyan' ? '汉兜 五言 诗句' : '汉兜 七言 诗句')
-add('handle', '汉兜', '根据拼音、声母和韵母猜成语、五言和七言诗句。', 'https://handle.diuci.com/', '汉兜 成语 猜字')
+const handleLookup = word => `https://diuci.com/search/?site=handle&q=${encodeURIComponent(word)}`
+for (const [kind, list] of [['wuyan', verse.wuyan], ['qiyan', verse.qiyan]]) for (const line of list) {
+  notePoem([line.word])
+  add('handle', line.word, line.source, handleLookup(line.word), kind === 'wuyan' ? '汉兜 五言 诗句' : '汉兜 七言 诗句', true)
+}
+add('handle', '汉兜', '根据拼音、声母和韵母猜成语、五言和七言诗句。', handleLookup('汉兜'), '汉兜 成语 猜字', true)
 add('play', '遗失月冕：甲骨突围', '发射甲骨字弹，守住月冕庭院。', 'https://play.diuci.com/lost-moon/', '游戏 月冕 甲骨 字弹')
 add('play', '游戏乐园', '中文游戏与学习乐园。', 'https://play.diuci.com/', '游戏 乐园')
+
+// 构建期断言：描述不得含任一诗文的连续 8 个汉字，索引不得剧透谜底或落到裸分站首页
+const excerpts = new Set()
+for (const line of poemLines) for (let i = 0; i + 8 <= line.length; i++) excerpts.add(line.slice(i, i + 8))
+const leakedExcerpt = items.find(item => {
+  const text = hanOnly(item.d)
+  for (let i = 0; i + 8 <= text.length; i++) if (excerpts.has(text.slice(i, i + 8))) return true
+  return false
+})
+if (leakedExcerpt) throw new Error(`[search] 描述含诗文连续 8 字：${leakedExcerpt.s} / ${leakedExcerpt.t}`)
+const leakedAnswer = items.find(item => ['t', 'd', 'k', 'u'].some(key => String(item[key] || '').includes('谜底')))
+if (leakedAnswer) throw new Error(`[search] 索引含谜底字样：${leakedAnswer.s} / ${leakedAnswer.t}`)
+const bareRoot = items.find(item => /^https:\/\/(ciju|jiagu|handle)\.diuci\.com\/?$/.test(item.u))
+if (bareRoot) throw new Error(`[search] 裸分站首页落点：${bareRoot.s} / ${bareRoot.t}`)
 
 const payload = { version: 1, count: items.length, sites: Object.keys(labels), siteNames: labels, items }
 const json = JSON.stringify(payload)

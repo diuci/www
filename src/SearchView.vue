@@ -65,6 +65,7 @@ import sites from '../vendor/diuci-core/config/sites.json'
 .search-result:hover{border-color:var(--cinnabar);transform:translateY(-2px)}
 .result-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .result-site{display:inline-flex;align-items:center;min-height:26px;padding:3px 9px;border-radius:999px;background:var(--wash-1);color:var(--cinnabar);font-family:var(--round);font-size:12px}
+.result-lookup{display:inline-flex;align-items:center;min-height:26px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);font-family:var(--round);font-size:12px}
 .result-title{font-family:var(--round);font-size:19px;line-height:1.45}
 .result-desc{color:var(--ink-soft);font-size:15px;line-height:1.75;margin-top:6px}
 .search-empty{text-align:center;padding:36px 20px;border:1px dashed var(--line);border-radius:16px;background:var(--surface)}
