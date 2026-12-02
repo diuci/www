@@ -54,7 +54,7 @@ const siteMap = [
     <header class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="dot"></span>313 篇古诗文 · 11,340 条好词好句 · 八站联动</span>
+          <span class="eyebrow"><span class="dot"></span>313 篇古诗文 · 7,910 条好词好句 · 八站联动</span>
           <h1>把中文，玩成<br>今天的<span class="accent">小惊喜。</span></h1>
           <p class="hero-sub">猜一个字，画一个甲骨，连一句诗。</p>
           <p class="hero-p">也可以什么都不玩，只找一句刚好懂你的话。这里没有标准路线，跟着好奇心走就好。</p>

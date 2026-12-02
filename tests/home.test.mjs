@@ -14,7 +14,7 @@ test('主站静态 HTML 包含完整 SEO 和核心内容', () => {
   assert.match(html, /rel="canonical" href="https:\/\/diuci.com\/"/)
   assert.match(html, /application\/ld\+json/)
   assert.match(html, /313 篇古诗文/)
-  assert.match(html, /11,340 条好词好句/)
+  assert.match(html, /7,910 条好词好句/)
 })
 
 test('主站不包含旧游戏站入口', () => {
@@ -41,7 +41,7 @@ test('全站搜索页与八站索引完整', () => {
   const index = JSON.parse(json)
   assert.match(search, /rel="canonical" href="https:\/\/diuci\.com\/search\/"/)
   assert.match(search, /\/assets\/search\.js/)
-  assert.ok(meta.count > 12000)
+  assert.ok(meta.count > 9000)
   assert.equal(meta.count, index.count)
   assert.deepEqual(index.sites, ['home', 'k12', 'ciju', 'jiagu', 'lian', 'zimi', 'handle', 'play'])
   assert.equal(crypto.createHash('sha256').update(json).digest('hex'), meta.hash)

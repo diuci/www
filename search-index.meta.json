@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "count": 12983,
-  "hash": "59f6d95c695b3cebaa89ac69d1dc168362c72d6b210fa1bfb4ee2e65ef569ae4",
-  "bytes": 3463376,
-  "gzip": 954684,
+  "count": 9553,
+  "hash": "eaf769cc50d1406cef94d249b12cdcf317eb1ebf21800bfb9f388be88ac9fdf4",
+  "bytes": 2653736,
+  "gzip": 771487,
   "sites": {
     "home": 3,
     "k12": 316,
-    "ciju": 11344,
+    "ciju": 7914,
     "jiagu": 262,
     "lian": 310,
     "zimi": 101,
