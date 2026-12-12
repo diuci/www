@@ -26,7 +26,7 @@ add('home', '丢词夺理 · 中文学习与文字乐园', '从古诗文、好�
 add('home', '版权、来源与免责', '全站统一法律中心：内容许可、来源台账、隐私、准确性和侵权通知。', 'https://diuci.com/legal/', '法律 版权 来源 隐私 免责')
 add('home', '全站搜索', '一次搜索主站和八个分站的古诗文、词句、字谜、课文、甲骨与游戏内容。', 'https://diuci.com/search/', '搜索 全站')
 
-const poems = readJson('k12-chinese-poetry/data/poems.json').poems
+const poems = readJson('chinese-language-k12/data/poems.json').poems
 for (const poem of poems) {
   const route = String(poem._path || '').replace(/\.md$/, '')
   const meta = [poem.author || '佚名', poem.dynasty, poem.stage, poem.volume, ...(poem.theme || []), ...(poem.tags || [])].filter(Boolean)
@@ -37,7 +37,7 @@ add('k12', '背诵清单', '313 篇课内古诗文按学段、册次排列，适
 add('k12', 'A4 背诵打印版', '完整必背正文，按学段分页，可直接打印。', 'https://k12.diuci.com/print', '打印 A4 背诵')
 add('k12', '家长指南', '如何陪孩子读古诗文、判断背诵范围和常见误区。', 'https://k12.diuci.com/guide', '家长 指南')
 
-const ciju = readJson('k12-chinese-poetry/data/ciju.json')
+const ciju = readJson('chinese-language-k12/data/ciju.json')
 const sceneNames = Object.fromEntries((ciju.scenes || []).map(x => [x.id, x.name]))
 const moodNames = Object.fromEntries((ciju.moods || []).map(x => [x.id, x.name]))
 const placeNames = Object.fromEntries((ciju.places || []).map(x => [x.id, x.name]))
@@ -54,7 +54,7 @@ for (const [title, desc, url] of [
   ['按作者找词句', '李白、杜甫、苏轼、泰戈尔等作者。', 'https://ciju.diuci.com/authors/']
 ]) add('ciju', title, desc, url)
 
-const riddles = readJson('k12-chinese-poetry/data/riddles/riddles.json').riddles
+const riddles = readJson('chinese-character-riddle/data/riddles.json').riddles
 for (const riddle of riddles) {
   const route = String(riddle.path || '').replace(/^riddles\//, '').replace(/\.md$/, '')
   add('zimi', riddle.title, `${riddle.type} · 难度 ${riddle.difficulty}`, `https://zimi.diuci.com/book/riddles/${route}`, [riddle.type, riddle.subtype, riddle.author, riddle.era, ...(riddle.tags || [])].join(' '))

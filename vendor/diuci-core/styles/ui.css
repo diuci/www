@@ -84,8 +84,7 @@ html body li {
 .panel,
 .game-card,
 .poem-body,
-.board,
-.vp-doc .custom-block {
+.board {
   border-radius: var(--dc-card-radius) !important;
   font-family: var(--dc-font-body) !important;
   font-size: var(--dc-fs-body) !important;
@@ -109,7 +108,6 @@ html body li {
 .tabs a,
 .kind-btn,
 .tbtn,
-.diff-btn,
 .tab,
 .mainbtn,
 .ghostbtn,

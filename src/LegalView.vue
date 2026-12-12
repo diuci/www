@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const sourceLinks = [
-  { name: '古诗文内容仓 PROVENANCE', href: 'https://github.com/diuci/k12-chinese-poetry/blob/main/PROVENANCE.md' },
-  { name: '字谜来源目录', href: 'https://github.com/diuci/k12-chinese-poetry/tree/main/docs/riddles' },
+  { name: '古诗文内容仓 PROVENANCE', href: 'https://github.com/diuci/chinese-language-k12/blob/main/PROVENANCE.md' },
+  { name: '字谜来源目录', href: 'https://github.com/diuci/chinese-character-riddle/blob/main/docs/sources.md' },
   { name: '甲骨内容仓 PROVENANCE', href: 'https://github.com/diuci/chinese-oracle-bone-script/blob/main/PROVENANCE.md' },
   { name: '汉兜上游 NOTICE', href: 'https://github.com/diuci/handle/blob/main/NOTICE' },
   { name: '统一核心仓库', href: 'https://github.com/diuci/diuci-core' }

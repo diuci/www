@@ -1,11 +1,10 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "files": [
+    "LICENSE",
     "components/MobileTabBar.vue",
     "components/SiteFooter.vue",
     "components/SiteHeader.vue",
-    "components/SiteMenu.vue",
-    "components/ThemeToggle.vue",
     "components/index.d.mts",
     "components/index.mjs",
     "config/icons.d.mts",

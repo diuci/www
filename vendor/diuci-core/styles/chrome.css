@@ -195,7 +195,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
 
 /* ── 3. 底部标签栏（≤768px 出现，桌面隐藏）─────────────────────────────
    58px 高、毛玻璃、圆体 10.5px、朱砂高亮、按下 scale(.9)。
-   注意 top:auto——满宽 fixed 元素会被顶栏的 sticky top:0 拉到页面顶部。 */
+   top:auto 保持显式声明：底栏永远钉在视口底部，与顶栏定位方式解耦。 */
 .dc-tabbar{display:none}
 @media (max-width:768px){
   .dc-tabbar{

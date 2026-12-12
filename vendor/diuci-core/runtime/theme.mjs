@@ -22,7 +22,7 @@ export function readCookie(name) {
 }
 
 export function writeCookie(mode) {
-  document.cookie = THEME_COOKIE + '=' + mode + ';domain=.diuci.com;path=/;max-age=31536000;SameSite=Lax'
+  document.cookie = THEME_COOKIE + '=' + mode + ';domain=.diuci.com;path=/;max-age=31536000;SameSite=Lax;secure'
 }
 
 /** 三级判定：cookie > localStorage（迁移一次） > 系统偏好。 */
@@ -46,7 +46,7 @@ export const THEME_BOOTSTRAP = `;(function () {
   var t = document.documentElement
   var m = document.querySelector('meta[name="theme-color"]')
   function rc(n) { var h = document.cookie.split(/;\\s*/).find(function(c){return c.indexOf(n+'=')===0}); return h ? h.slice(n.length+1) : null }
-  function wc(v) { document.cookie = '${THEME_COOKIE}=' + v + ';domain=.diuci.com;path=/;max-age=31536000;SameSite=Lax' }
+  function wc(v) { document.cookie = '${THEME_COOKIE}=' + v + ';domain=.diuci.com;path=/;max-age=31536000;SameSite=Lax;secure' }
   var mode = rc('${THEME_COOKIE}')
   if (mode !== 'dark' && mode !== 'light') {
     try { mode = localStorage.getItem('${THEME_KEY}') } catch (e) {}
@@ -100,5 +100,7 @@ export function selftest() {
   if (THEME_BOOTSTRAP.includes('`')) problems.push('BOOTSTRAP 里出现反引号：插进 index.html 会碎')
   if (!THEME_BOOTSTRAP.includes(THEME_KEY)) problems.push('BOOTSTRAP 没用统一 key')
   if (!THEME_BOOTSTRAP.includes('matchMedia')) problems.push('BOOTSTRAP 丢了系统偏好判定（暗色用户会闪白）')
+  if (!THEME_BOOTSTRAP.includes('secure')) problems.push('BOOTSTRAP 写 cookie 丢了 secure 标志')
+  if (!writeCookie.toString().includes('secure')) problems.push('writeCookie 丢了 secure 标志')
   return problems
 }

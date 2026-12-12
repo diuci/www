@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import sites from '../config/sites.json'
+import { CHROME_ICONS } from '../config/icons.mjs'
 import { mountChrome } from '../runtime/navigation.mjs'
 
 const props = withDefaults(defineProps<{ currentSite?: string }>(), { currentSite: 'home' })
+const icons = CHROME_ICONS
 const current = computed(() => sites.sites.find(site => site.id === props.currentSite) || sites.sites[0])
 let cleanup: (() => void) | undefined
 onMounted(() => { cleanup = mountChrome() })
@@ -22,16 +24,16 @@ onMounted(() => { cleanup = mountChrome() })
       <form class="dc-global-search" :action="sites.searchUrl" method="get" role="search">
         <input type="search" name="q" placeholder="全站搜一搜" aria-label="全站搜索" autocomplete="off">
         <button type="submit" aria-label="提交全站搜索" title="全站搜索">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.search" /></svg>
         </button>
       </form>
       <button id="menuBtn" class="dc-menu-btn" type="button" aria-expanded="false" aria-label="全部站点">
-        <svg class="i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.8h16M4 12h16M4 18h16" /></svg>
-        <svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        <svg class="i-bars" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.bars" /></svg>
+        <svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.x" /></svg>
       </button>
       <button id="themeBtn" class="dc-theme-btn" type="button" aria-label="切换深色模式" title="切换深色模式">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.4v2.1M12 19.5v2.1M2.4 12h2.1M19.5 12h2.1M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5-1.5M6.7 18.3l-1.5-1.5" /></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z" /></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path :d="icons.sun" /></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.moon" /></svg>
       </button>
     </div>
     <nav id="dcMenu" class="dc-menu" hidden aria-label="全部站点">
