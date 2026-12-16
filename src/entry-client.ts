@@ -4,5 +4,6 @@ import App from './App.vue'
 const pathname = location.pathname.replace(/\/+$/, '')
 const legal = pathname === '/legal'
 const search = pathname === '/search'
+const pillar = ['/xue', '/zan', '/dong', '/wan'].includes(pathname) ? pathname.slice(1) : ''
 
-createSSRApp(App, { legal, search }).mount('#app')
+createSSRApp(App, { legal, search, pillar }).mount('#app')

@@ -22,9 +22,13 @@ const hanOnly = value => (String(value || '').match(HAN) || []).join('')
 const poemLines = []
 const notePoem = lines => { for (const line of lines || []) poemLines.push(hanOnly(line)) }
 
-add('home', '丢词夺理 · 中文学习与文字乐园', '从古诗文、好词好句到画甲骨、连词、猜谜、汉兜和游戏，一站找到适合今天的中文玩法。', 'https://diuci.com/', '主站 首页 中文 学习 游戏')
+add('home', '丢词夺理 · 大语文学习乐园', '读诗词，写汉字，说好句，玩语文。从古诗文、好词好句到画甲骨、连词、猜字谜、汉兜和游戏，一站找到适合今天的中文玩法。', 'https://diuci.com/', '主站 首页 大语文 中文 学习 游戏')
+add('home', '学 · 读诗词', '第一支柱：小学到高中课标古诗文，按学段读原文、注释、译文与赏析。', 'https://diuci.com/xue/', '学 读诗词 学语文 古诗文')
+add('home', '攒 · 说好句', '第二支柱：好词好句按场景、心情、地点、作者与节气查找，攒一句刚好懂你的话。', 'https://diuci.com/zan/', '攒 说好句 积累馆 好词好句')
+add('home', '懂 · 写汉字', '第三支柱：画甲骨、猜字谜、汉兜，把汉字认清楚、写明白。', 'https://diuci.com/dong/', '懂 写汉字 甲骨 字谜 汉兜')
+add('home', '玩 · 玩语文', '第四支柱：游戏乐园月冕与连词成句，玩着玩着就记住了。', 'https://diuci.com/wan/', '玩 玩语文 游戏 连词成句')
 add('home', '版权、来源与免责', '全站统一法律中心：内容许可、来源台账、隐私、准确性和侵权通知。', 'https://diuci.com/legal/', '法律 版权 来源 隐私 免责')
-add('home', '全站搜索', '一次搜索主站和八个分站的古诗文、词句、字谜、课文、甲骨与游戏内容。', 'https://diuci.com/search/', '搜索 全站')
+add('home', '全站搜索', '一次搜索主站和七个分站的古诗文、词句、字谜、课文、甲骨与游戏内容。', 'https://diuci.com/search/', '搜索 全站')
 
 const poems = readJson('chinese-language-k12/data/poems.json').poems
 for (const poem of poems) {
@@ -84,7 +88,7 @@ for (const [kind, list] of [['wuyan', verse.wuyan], ['qiyan', verse.qiyan]]) for
 }
 add('handle', '汉兜', '根据拼音、声母和韵母猜成语、五言和七言诗句。', handleLookup('汉兜'), '汉兜 成语 猜字', true)
 add('play', '遗失月冕：甲骨突围', '发射甲骨字弹，守住月冕庭院。', 'https://play.diuci.com/lost-moon/', '游戏 月冕 甲骨 字弹')
-add('play', '游戏乐园', '中文游戏与学习乐园。', 'https://play.diuci.com/', '游戏 乐园')
+add('play', '游戏乐园', '玩语文的游戏卡片中心：月冕与飞花令、成语接龙等文字游戏。', 'https://play.diuci.com/', '游戏 乐园')
 
 // 构建期断言：描述不得含任一诗文的连续 8 个汉字，索引不得剧透谜底或落到裸分站首页
 const excerpts = new Set()

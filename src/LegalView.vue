@@ -13,8 +13,8 @@ const sourceLinks = [
     <header class="legal-hero">
       <span class="legal-kicker">全站统一说明</span>
       <h1>版权、来源与免责</h1>
-      <p>这里集中说明丢词夺理八个站点的内容来源、许可边界、数据使用和纠错方式。各站不再分散维护法律文本。</p>
-      <p class="legal-updated">最后更新：2026 年 11 月 29 日</p>
+      <p>这里集中说明丢词夺理 · 大语文学习乐园八个站点的内容来源、许可边界、数据使用和纠错方式。各站不再分散维护法律文本。</p>
+      <p class="legal-updated">最后更新：2026 年 12 月 16 日</p>
     </header>
 
     <nav class="legal-index" aria-label="法律中心目录">
@@ -28,7 +28,7 @@ const sourceLinks = [
 
     <section id="about" class="legal-section">
       <h2>1. 维护性质</h2>
-      <p>丢词夺理（diuci.com）是面向中文学习与文字游戏的个人维护项目，包含学古诗、好词好句、画甲骨、连词、猜谜、汉兜和游戏乐园等站点。</p>
+      <p>丢词夺理（diuci.com）是面向中文学习与文字游戏的个人维护项目，包含学语文、积累馆、画甲骨、连词成句、猜字谜、汉兜和游戏乐园等站点。</p>
       <p>本项目不是出版社、教材编写组、学校或教育机构，与人民教育出版社及任何第三方同名产品无关联。课文册次、课标篇目等标记只用于说明学习阶段，不代表官方推荐、授权或认证。</p>
     </section>
 
@@ -40,7 +40,7 @@ const sourceLinks = [
           <tbody>
             <tr><td>古诗文、课文与古典字谜原文</td><td>按作者卒年、年代上限和逐篇证据判断公有领域</td><td>可自由使用；转载时仍建议标明出处</td></tr>
             <tr><td>本站原创注释、译文、赏析、拆联、字源解说与选篇编排</td><td>CC BY 4.0</td><td>复制、改编、商用须署名</td></tr>
-            <tr><td>好词好句</td><td>逐条权利状态未全部核验，保留 license:null / rights:unverified</td><td>仅作短句检索与出处展示，不自动推定公有领域；权利人可联系处理</td></tr>
+            <tr><td>积累馆（好词好句）</td><td>逐条权利状态未全部核验，保留 license:null / rights:unverified</td><td>仅作短句检索与出处展示，不自动推定公有领域；权利人可联系处理</td></tr>
             <tr><td>甲骨卜辞与甲骨字形数据</td><td>卜辞按公有领域处理；字形、释义和图像按内容仓台账分别标注</td><td>第三方拓片、图像不使用网站默认许可覆盖</td></tr>
             <tr><td>主站、统一核心及大部分站点代码</td><td>MIT</td><td>保留各仓版权与许可声明</td></tr>
             <tr><td>字谜呈现层代码</td><td>CC BY 4.0</td><td>以 zimi-site 仓库 LICENSE 为准</td></tr>
@@ -72,8 +72,8 @@ const sourceLinks = [
       <ul>
         <li>不提供账号注册，不主动建立用户身份档案。</li>
         <li>主题偏好通过 <code>dc-theme</code> Cookie 在 .diuci.com 子域间同步。</li>
-        <li>学习进度、游戏记录、设置和搜索历史保存在浏览器 localStorage；好词好句的检索数据缓存在 IndexedDB。</li>
-        <li>好词好句的 Service Worker 只缓存页面外壳与运行资源，不把语料数据放入浏览器长期追踪链路。</li>
+        <li>学习进度、游戏记录、设置和搜索历史保存在浏览器 localStorage；积累馆好词好句的检索数据缓存在 IndexedDB。</li>
+        <li>积累馆的 Service Worker 只缓存页面外壳与运行资源，不把语料数据放入浏览器长期追踪链路。</li>
         <li>“按你所在的地方找”只在你主动点击并授权后读取位置，距离计算在当前浏览器本地完成，不上传坐标。</li>
         <li>本站不加载第三方统计脚本，也不把上述本地数据出售或用于广告定向。</li>
       </ul>

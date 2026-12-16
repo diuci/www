@@ -42,20 +42,58 @@
    min-width:0 + 横向滚动兜底：乐园铺不下时滑动，不许溢出顶栏。 */
 .dc-nav-links{display:flex;gap:18px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0}
 .dc-nav-links::-webkit-scrollbar{display:none}
-.dc-nav-links a{
+.dc-nav-links > a{
   color:var(--ink-soft);text-decoration:none;font-size:14.5px;
   font-family:var(--serif); /* 显式钉衬线：body 是圆体的站（画甲骨/猜谜）不钉就会继承成圆体，六站两族 */
   position:relative;padding:4px 0;transition:color .22s;white-space:nowrap;
 }
-.dc-nav-links a::after{
+.dc-nav-links > a::after{
   content:'';position:absolute;left:0;bottom:0;width:0;height:2px;
   background:var(--cinnabar);transition:width .28s cubic-bezier(.4,0,.2,1);
 }
-.dc-nav-links a:hover{color:var(--cinnabar)}
-.dc-nav-links a:hover::after{width:100%}
+.dc-nav-links > a:hover{color:var(--cinnabar)}
+.dc-nav-links > a:hover::after{width:100%}
 /* 当前所在的那一站：朱砂色 + 常驻下划线。分站顶栏同一套标记方式。 */
-.dc-nav-links a.on{color:var(--cinnabar)}
-.dc-nav-links a.on::after{width:100%}
+.dc-nav-links > a.on{color:var(--cinnabar)}
+.dc-nav-links > a.on::after{width:100%}
+/* 四支柱分组（学 / 攒 / 懂 / 玩）：按钮排版与普通链接一致，点开/悬停展开下拉面板。 */
+.dc-nav-group{position:relative;display:flex;align-items:center}
+.dc-nav-gbtn{
+  display:inline-flex;align-items:center;gap:2px;margin:0;padding:4px 0;border:0;background:none;cursor:pointer;
+  color:var(--ink-soft);font-family:var(--serif);font-size:14.5px;white-space:nowrap;
+  position:relative;transition:color .22s;
+}
+.dc-nav-gbtn::after{
+  content:'';position:absolute;left:0;bottom:0;width:0;height:2px;
+  background:var(--cinnabar);transition:width .28s cubic-bezier(.4,0,.2,1);
+}
+.dc-nav-gbtn:hover,.dc-nav-gbtn[aria-expanded="true"],.dc-nav-gbtn.on{color:var(--cinnabar)}
+.dc-nav-gbtn:hover::after,.dc-nav-gbtn[aria-expanded="true"]::after,.dc-nav-gbtn.on::after{width:100%}
+.dc-nav-gbtn:focus-visible{outline:2px solid var(--cinnabar);outline-offset:4px;border-radius:4px}
+.dc-caret{width:13px;height:13px;flex:0 0 13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s}
+.dc-nav-gbtn[aria-expanded="true"] .dc-caret{transform:rotate(180deg)}
+.dc-nav-panel{
+  position:absolute;top:calc(100% + 13px);left:50%;transform:translateX(-50%);
+  min-width:236px;padding:8px;z-index:75;display:grid;gap:2px;
+  background:var(--surface-hi);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 18px 40px -18px rgba(36,31,26,.38),0 2px 0 rgba(36,31,26,.04);
+}
+.dc-nav-panel[hidden]{display:none}
+.dc-nav-panel::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
+.dc-nav-hub{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin-bottom:4px;padding:7px 10px 9px;border-bottom:1px dashed var(--line);
+  color:var(--ink);text-decoration:none;font-family:var(--round);font-size:13px;white-space:nowrap;
+}
+.dc-nav-hub b{color:var(--cinnabar);font-size:15px;margin-right:2px}
+.dc-nav-hub i{font-style:normal;font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em}
+.dc-nav-hub:hover i{color:var(--cinnabar)}
+.dc-nav-site{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);transition:background .18s}
+.dc-nav-site b{display:block;font-family:var(--round);font-size:14.5px;font-weight:400;letter-spacing:.03em;line-height:1.4}
+.dc-nav-site span{display:block;margin-top:1px;font-size:11.5px;color:var(--ink-faint);line-height:1.5}
+.dc-nav-site:hover{background:var(--wash-2)}
+.dc-nav-site:hover b,.dc-nav-site.on b{color:var(--cinnabar)}
+.dc-nav-site.on{background:var(--wash-2)}
 .dc-global-search{
   display:flex;align-items:center;gap:6px;height:38px;min-width:0;padding:3px 4px 3px 12px;
   border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft)
@@ -129,11 +167,11 @@ html.dark .dc-theme-btn .i-moon{display:block}
   }
   .dc-menu[hidden]{display:none}
   .dc-menu-in{
-    max-width:520px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;
+    max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;
   }
   .dc-menu a{
-    display:flex;align-items:center;gap:10px;
-    padding:12px 12px;border-radius:10px;
+    display:flex;align-items:center;gap:8px;
+    padding:10px 10px;border-radius:10px;
     font-family:var(--round);font-size:15px;letter-spacing:.04em;
     color:var(--ink-soft);text-decoration:none;
     -webkit-tap-highlight-color:transparent;transition:background .2s,color .2s;
@@ -145,6 +183,19 @@ html.dark .dc-theme-btn .i-moon{display:block}
   }
   .dc-menu a.on{color:var(--cinnabar)}
   .dc-menu a.on::before{background:var(--cinnabar)}
+  /* 首页占整行；四支柱各一张小卡：标题行去总览，下面列本组站点 */
+  .dc-menu-home{grid-column:1 / -1;border:1px solid var(--line);background:var(--surface-2)}
+  .dc-menu-home::before{background:var(--cinnabar);opacity:.55}
+  .dc-menu-group{
+    display:flex;flex-direction:column;gap:1px;padding:5px;min-width:0;
+    border:1px solid var(--line);border-radius:12px;background:var(--surface-2);
+  }
+  .dc-menu-ghead{color:var(--ink)!important;padding:8px 9px!important}
+  .dc-menu-ghead::before{background:var(--gold)!important;border-radius:1px!important;transform:rotate(45deg)}
+  .dc-menu-ghead b{font-weight:700}
+  .dc-menu-ghead span{margin-left:auto;font-size:11.5px;color:var(--ink-faint);letter-spacing:.06em}
+  .dc-menu-links{display:flex;flex-direction:column;gap:1px}
+  .dc-menu-links a{padding:8px 9px;font-size:14px}
   @media (prefers-reduced-motion:no-preference){
     .dc-menu{animation:dc-menu-in .26s cubic-bezier(.2,.7,.3,1) both}
   }

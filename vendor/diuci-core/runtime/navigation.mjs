@@ -60,7 +60,70 @@ export function mountMenu() {
   }
 }
 
+// 桌面顶栏四支柱下拉：点按钮开合；点外 / Escape / 焦点离开时收起。
+// 面板初始带 hidden 属性，禁用 JS 时不会挡住页面；键盘 Tab 可进入面板里的站点链接。
+export function mountNavGroups() {
+  const groups = [...document.querySelectorAll('.dc-nav-group')]
+  if (!groups.length) return () => {}
+  const close = group => {
+    group.querySelector('.dc-nav-panel')?.setAttribute('hidden', '')
+    group.querySelector('.dc-nav-gbtn')?.setAttribute('aria-expanded', 'false')
+  }
+  const closeAll = except => {
+    for (const group of groups) if (group !== except) close(group)
+  }
+  const open = group => {
+    closeAll(group)
+    group.querySelector('.dc-nav-panel')?.removeAttribute('hidden')
+    group.querySelector('.dc-nav-gbtn')?.setAttribute('aria-expanded', 'true')
+  }
+  const cleanups = []
+  for (const group of groups) {
+    const button = group.querySelector('.dc-nav-gbtn')
+    if (!button) continue
+    const onButton = event => {
+      event.stopPropagation()
+      if (button.getAttribute('aria-expanded') === 'true') close(group)
+      else open(group)
+    }
+    const onFocusOut = event => {
+      if (!group.contains(event.relatedTarget)) close(group)
+    }
+    button.addEventListener('click', onButton)
+    group.addEventListener('focusout', onFocusOut)
+    cleanups.push(() => {
+      button.removeEventListener('click', onButton)
+      group.removeEventListener('focusout', onFocusOut)
+    })
+  }
+  const onDocument = event => {
+    if (!event.target.closest?.('.dc-nav-group')) closeAll(null)
+  }
+  const onKey = event => {
+    if (event.key !== 'Escape') return
+    const opened = groups.find(group => group.querySelector('.dc-nav-gbtn')?.getAttribute('aria-expanded') === 'true')
+    if (opened) {
+      close(opened)
+      opened.querySelector('.dc-nav-gbtn')?.focus()
+    } else {
+      closeAll(null)
+    }
+  }
+  document.addEventListener('click', onDocument)
+  document.addEventListener('keydown', onKey)
+  cleanups.push(() => {
+    document.removeEventListener('click', onDocument)
+    document.removeEventListener('keydown', onKey)
+  })
+  return () => cleanups.forEach(fn => fn())
+}
+
 export function mountChrome() {
   mountTheme()
-  return mountMenu()
+  const offMenu = mountMenu()
+  const offGroups = mountNavGroups()
+  return () => {
+    offMenu()
+    offGroups()
+  }
 }
