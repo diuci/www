@@ -73,6 +73,12 @@ for (const item of grammarItems) {
   add('k12', `${item.title} · 语言知识卡`, `${item.category} · ${item.summary || ''}`, `https://k12.diuci.com/grammar/${item.id}`, ['语言', '知识卡', item.category, item.title, item.stage].filter(Boolean).join(' '))
 }
 
+const zibianItems = readJson('chinese-language-k12/data/zibian.json').items || []
+add('k12', '字词辨析', '形近字、多音字、易错字共 60 组辨析，配读音、区别、例句与记忆口诀。', 'https://k12.diuci.com/zibian/', '字词辨析 形近字 多音字 易错字 小学 初中')
+for (const item of zibianItems) {
+  add('k12', `${item.title} · 字词辨析`, `${item.category} · ${item.pinyin || ''} · 形近多音易错字对比`, `https://k12.diuci.com/zibian/${item.id}`, ['字词辨析', item.category, item.title, item.forms, item.pinyin].filter(Boolean).join(' '))
+}
+
 const ciju = readJson('chinese-language-k12/data/ciju-public.json')
 const sceneNames = Object.fromEntries((ciju.scenes || []).map(x => [x.id, x.name]))
 const moodNames = Object.fromEntries((ciju.moods || []).map(x => [x.id, x.name]))
@@ -119,7 +125,12 @@ for (const riddle of riddles) {
   const route = String(riddle.path || '').replace(/^riddles\//, '').replace(/\.md$/, '')
   add('zimi', riddle.title, `${riddle.type} · 难度 ${riddle.difficulty}`, `https://zimi.diuci.com/book/riddles/${route}`, [riddle.type, riddle.subtype, riddle.author, riddle.era, ...(riddle.tags || [])].join(' '))
 }
-add('zimi', '字谜清单', '98 篇字谜按谜种和难度排列。', 'https://zimi.diuci.com/book/list', '字谜 清单')
+add('zimi', '字谜清单', `${riddles.length} 篇字谜按谜种和难度排列。`, 'https://zimi.diuci.com/book/list', '字谜 清单')
+const lamps = readJson('chinese-character-riddle/data/lamps.json').items || []
+add('zimi', '灯谜专题', '字谜、成语、地名、物品、诗词、节令六类灯谜 50 条，附解析。', 'https://zimi.diuci.com/book/lamp/', '灯谜 专题 字谜 成语 地名 节令 诗词')
+for (const lamp of lamps) {
+  add('zimi', `${lamp.title} · 灯谜`, `${lamp.category} · 灯谜 · 难度 ${lamp.difficulty}`, `https://zimi.diuci.com/book/lamp/${lamp.id}`, ['灯谜', lamp.category, lamp.author].filter(Boolean).join(' '))
+}
 add('zimi', '字谜 A4 打印版', '谜面卡片与独立答案解析，可直接打印。', 'https://zimi.diuci.com/book/print', '字谜 打印 A4')
 add('zimi', '字谜工坊', '拆字、拼装并写自己的谜面。', 'https://zimi.diuci.com/', '字谜 工坊 挑战')
 
@@ -127,6 +138,11 @@ const oracle = readJson('chinese-oracle-bone-script/data/characters.json').chars
 const jiaguLookup = word => `https://diuci.com/search/?site=jiagu&q=${encodeURIComponent(word)}`
 for (const char of oracle) add('jiagu', `${char.char} · 甲骨字形`, `${char.type} · ${char.subtype} · ${char.stroke_count} 画`, jiaguLookup(char.char), [char.char, char.type, char.subtype, char.author, char.era, ...(char.tags || [])].join(' '), true)
 add('jiagu', '画甲骨', '看今字，画甲骨形；也可以看甲骨形猜字。', jiaguLookup('画甲骨'), '甲骨 画字 猜字', true)
+const stories = readJson('chinese-oracle-bone-script/data/stories.json').items || []
+add('jiagu', '字源故事', `${stories.length} 个汉字的字源故事：甲骨构形、形体演变、本义引申、成语与诗句。`, 'https://jiagu.diuci.com/stories/', '字源故事 甲骨 汉字 本义 引申 成语')
+for (const s of stories) {
+  add('jiagu', `${s.title} · 字源故事`, `${s.char} · ${s.type} · 本义：${s.origin}`, `https://jiagu.diuci.com/stories/${s.charId}/`, ['字源故事', '甲骨', s.char, s.type, ...(s.idioms || [])].join(' '))
+}
 
 const lian = readJson('lian-site/src/data/corpus.json').pieces
 for (const piece of lian) {

@@ -114,20 +114,20 @@ const pillars: Record<PillarId, Pillar> = {
     secondary: { label: '玩一局汉兜', href: 'https://handle.diuci.com/' },
     stats: [
       { n: '261', t: '个甲骨字' },
-      { n: '98', t: '篇字谜' },
-      { n: '3', t: '种汉兜玩法' },
-      { n: '3', t: '个站点' }
+      { n: '100', t: '篇字源故事' },
+      { n: '300', t: '篇字谜 · 50 条灯谜' },
+      { n: '60', t: '组字词辨析' }
     ],
     secK: '从 这 里 开 始',
     secTitle: '三个站点，把字看清楚',
     secNote: '从甲骨文到楷书，从部件拆解到语感训练——认字、写字、用字连成一条线。',
     entries: [
-      { mark: '甲', title: '画甲骨', desc: '261 个甲骨字：先看字形演变，再临摹、描红、自由画。', meta: 'jiagu.diuci.com', href: 'https://jiagu.diuci.com/' },
-      { mark: '谜', title: '猜字谜', desc: '每日字谜、解字台、字谜工坊：拆字、会意、谐音都会用上。', meta: 'zimi.diuci.com', href: 'https://zimi.diuci.com/' },
+      { mark: '甲', title: '画甲骨', desc: '261 个甲骨字与 100 篇字源故事：看字形演变，再临摹、描红、自由画。', meta: 'jiagu.diuci.com', href: 'https://jiagu.diuci.com/' },
+      { mark: '谜', title: '猜字谜', desc: '300 篇字谜与 50 条灯谜：每日字谜、解字台、字谜工坊，拆字、会意、谐音都会用上。', meta: 'zimi.diuci.com', href: 'https://zimi.diuci.com/' },
       { mark: '兜', title: '汉兜', desc: '四字词、五言诗、七言诗，十次机会跟着拼音线索猜出来。', meta: 'handle.diuci.com', href: 'https://handle.diuci.com/' }
     ],
-    roadK: '陆 续 上 新',
-    roadTitle: '懂汉字的下一步',
+    roadK: '已 经 上 线',
+    roadTitle: '懂汉字的新内容',
     roadmap: ['字源故事 100 字：甲骨 → 金文 → 小篆 → 隶楷', '字谜 300 篇 · 灯谜 50 条', '字词辨析 60 组：形近字、多音字、易错字', '字源故事与古诗、字谜、汉兜互相串门']
   },
   wan: {
