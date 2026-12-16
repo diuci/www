@@ -12,7 +12,7 @@ import sites from '../vendor/diuci-core/config/sites.json'
 
     <form id="global-search-form" class="search-box" action="/search/" method="get" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0" /></svg>
-      <input id="global-q" type="search" name="q" placeholder="比如：明月、想家、甲骨、一江春水" autocomplete="off" enterkeyhint="search">
+      <input id="global-q" type="search" name="q" aria-label="全站搜索" placeholder="比如：明月、想家、甲骨、一江春水" autocomplete="off" enterkeyhint="search">
       <button type="submit">搜索</button>
     </form>
 
