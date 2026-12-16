@@ -40,8 +40,9 @@
 .dc-brand-s{display:block;font-family:var(--round);font-size:10px;color:var(--ink-faint);letter-spacing:.24em;margin-top:1px}
 /* 乐园那一排：衬线 14.5px、26px 间距、悬停朱砂 + 下划线展开，整组靠右。
    min-width:0 + 横向滚动兜底：乐园铺不下时滑动，不许溢出顶栏。 */
-.dc-nav-links{display:flex;gap:18px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0}
-.dc-nav-links::-webkit-scrollbar{display:none}
+/* 注意：这里绝不能设 overflow-x:auto/hidden —— 分组下拉面板是 .dc-nav-links 的子元素，
+   一旦建立裁剪上下文就会被压到顶栏下方、被页面内容盖住（点按像没反应）。 */
+.dc-nav-links{display:flex;gap:18px;margin-left:auto;min-width:0;overflow:visible;padding:0}
 .dc-nav-links > a{
   color:var(--ink-soft);text-decoration:none;font-size:14.5px;
   font-family:var(--serif); /* 显式钉衬线：body 是圆体的站（画甲骨/猜谜）不钉就会继承成圆体，六站两族 */
