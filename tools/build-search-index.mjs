@@ -40,6 +40,26 @@ for (const poem of poems) {
 add('k12', '背诵清单', '313 篇课内古诗文按学段、册次排列，适合查范围和做计划。', 'https://k12.diuci.com/recite', '背诵 清单 课文 小学 初中 高中')
 add('k12', 'A4 背诵打印版', '完整必背正文，按学段分页，可直接打印。', 'https://k12.diuci.com/print', '打印 A4 背诵')
 add('k12', '家长指南', '如何陪孩子读古诗文、判断背诵范围和常见误区。', 'https://k12.diuci.com/guide', '家长 指南')
+add('k12', '修辞卡片', '小学到高中 30 张修辞卡片：比喻、拟人、通感、互文等修辞格，配公版诗文例句。', 'https://k12.diuci.com/rhetoric/', '修辞 卡片 比喻 拟人 夸张 排比 对偶 互文 通感')
+add('k12', '名句主题', '300 句名句按思乡、送别、山水、田园、家国、哲理等十二个主题归类，点一句回到原诗。', 'https://k12.diuci.com/mingju', '名句 主题 索引 作文 素材')
+add('k12', '声律启蒙', '清·车万育《声律启蒙》三十韵原文注音与读一读，从一东到十五咸。', 'https://k12.diuci.com/shenglv/', '声律启蒙 对韵 声律 一东 十五咸')
+add('k12', '田字格字帖', '从名句选字或自定义文字，生成 A4 田字格描红/空白字帖，可带拼音直接打印。', 'https://k12.diuci.com/zitie', '田字格 字帖 练字 打印 拼音 描红')
+
+const rhetoricCards = readJson('chinese-language-k12/data/rhetoric.json').cards || []
+for (const card of rhetoricCards) {
+  add('k12', `${card.title} · 修辞卡片`, `${card.stage || ''} · ${card.category || '修辞'} · 讲清用法与易错点`, `https://k12.diuci.com/rhetoric/${card.id}`, ['修辞', card.category, card.stage, card.grade, card.title].filter(Boolean).join(' '))
+}
+const shenglvItems = readJson('chinese-language-k12/data/shenglv.json').items || []
+for (const item of shenglvItems) {
+  add('k12', `声律启蒙 · ${item.title}`, `${item.volume || ''} · ${item.rhyme || ''}韵 · 原文注音与读一读`, `https://k12.diuci.com/shenglv/${item.id}`, ['声律启蒙', '对韵', item.volume, item.rhyme, item.title].filter(Boolean).join(' '))
+}
+const mingju = readJson('chinese-language-k12/data/mingju.json')
+for (const theme of mingju.themes || []) {
+  add('k12', `名句主题 · ${theme.title}`, `${theme.count} 句名句 · 按主题归类，点一句回到原诗`, `https://k12.diuci.com/mingju#${theme.id}`, ['名句', '主题', theme.title].filter(Boolean).join(' '))
+}
+for (const entry of mingju.entries || []) {
+  add('k12', entry.quote, `名句主题 · ${entry.theme} · ${entry.author || '佚名'}`, `https://k12.diuci.com${entry.url}`, ['名句', '名句主题', entry.theme, entry.author, entry.title].filter(Boolean).join(' '))
+}
 
 const ciju = readJson('chinese-language-k12/data/ciju.json')
 const sceneNames = Object.fromEntries((ciju.scenes || []).map(x => [x.id, x.name]))
