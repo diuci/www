@@ -18,7 +18,7 @@ const required = [
   'application/ld+json',
   '读诗词，写汉字，说好句，玩语文',
   '500 篇课内与课外古诗文',
-  '7,910 条好词好句',
+  '6,217 条公版好词好句',
   'https://k12.diuci.com/',
   'https://ciju.diuci.com/',
   'https://play.diuci.com/',
@@ -34,7 +34,7 @@ const required = [
   'class="dc-nav-group"'
 ]
 for (const needle of required) if (!html.includes(needle)) problems.push(`index.html 缺少 ${needle}`)
-const forbidden = ['https://moon.diuci.com/', 'https://ink.diuci.com/', '253 篇', '110</span>', '71</span>', '72</span>', '>学古诗<', '>猜谜</a>', '>词句</span>', '中文学习与文字乐园']
+const forbidden = ['https://moon.diuci.com/', 'https://ink.diuci.com/', '7,910 条好词好句', '253 篇', '110</span>', '71</span>', '72</span>', '>学古诗<', '>猜谜</a>', '>词句</span>', '中文学习与文字乐园']
 for (const needle of forbidden) if (html.includes(needle)) problems.push(`index.html 仍包含旧内容 ${needle}`)
 const tabCount = [...html.matchAll(/class="([^"]*)"/g)].filter(match => match[1].split(/\s+/).includes('dc-tab')).length
 if (tabCount !== 5) problems.push('移动底栏不是五项（首页 + 学攒懂玩）')
@@ -46,7 +46,7 @@ if (!sitemap.includes('<loc>https://diuci.com/</loc>')) problems.push('sitemap.x
 
 const pillars = [
   { id: 'xue', title: '学语文 · 读诗词｜丢词夺理 · 大语文学习乐园', tab: 'https://k12.diuci.com/', needles: ['500', '313', '187', '小学古诗文', '初中古诗文', '高中古诗文', '课外名篇', '文言词语', '语言知识卡'] },
-  { id: 'zan', title: '积累馆 · 说好句｜丢词夺理 · 大语文学习乐园', tab: 'https://ciju.diuci.com/', needles: ['7,910', '按场景找', '按心情找', '二十四节气'] },
+  { id: 'zan', title: '积累馆 · 说好句｜丢词夺理 · 大语文学习乐园', tab: 'https://ciju.diuci.com/', needles: ['6,217', '歇后语', '成语典故', '名言警句', '对联', '每日好句', '按场景找', '二十四节气'] },
   { id: 'dong', title: '懂汉字 · 写汉字｜丢词夺理 · 大语文学习乐园', tab: 'https://diuci.com/dong/', needles: ['261', '画甲骨', '猜字谜', '汉兜'] },
   { id: 'wan', title: '玩语文 · 边玩边学｜丢词夺理 · 大语文学习乐园', tab: 'https://diuci.com/wan/', needles: ['月冕', '连词成句', '游戏乐园'] }
 ]
@@ -66,7 +66,7 @@ for (const pillar of pillars) {
   if (page.includes('https://moon.diuci.com/') || page.includes('https://ink.diuci.com/')) problems.push(`${pillar.id} 页含旧游戏站`)
 }
 
-for (const needle of ['rel="canonical" href="https://diuci.com/legal/"', '版权、来源与免责', '隐私与本地数据', 'rights:unverified', 'https://diuci.com/legal/', '大语文学习乐园', '学语文', '积累馆']) if (!legal.includes(needle)) problems.push(`法律中心缺少 ${needle}`)
+for (const needle of ['rel="canonical" href="https://diuci.com/legal/"', '版权、来源与免责', '隐私与本地数据', 'verified_public', '1,993 条下架留档', 'https://diuci.com/legal/', '大语文学习乐园', '学语文', '积累馆']) if (!legal.includes(needle)) problems.push(`法律中心缺少 ${needle}`)
 if (!sitemap.includes('<loc>https://diuci.com/legal/</loc>')) problems.push('sitemap.xml 缺少法律中心 URL')
 for (const needle of ['rel="canonical" href="https://diuci.com/search/"', '全站搜一搜', '/assets/search.js', 'data-site="all"', '积累馆']) if (!search.includes(needle)) problems.push(`搜索页缺少 ${needle}`)
 if (!sitemap.includes('<loc>https://diuci.com/search/</loc>')) problems.push('sitemap.xml 缺少搜索页 URL')

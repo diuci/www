@@ -8,7 +8,7 @@ withDefaults(defineProps<{ legal?: boolean; search?: boolean; pillar?: string }>
 
 const pillars = [
   { id: 'xue', no: '01', mark: '学', name: '学语文', blurb: '读诗词', desc: '500 篇课内与课外古诗文，原文、注释、译文、赏析和背诵范围按学段排好，还配修辞、声律、文言词语与语言知识卡。', meta: '学语文 · k12.diuci.com', href: '/xue/' },
-  { id: 'zan', no: '02', mark: '攒', name: '积累馆', blurb: '说好句', desc: '7,910 条好词好句，按场景、心情、地点、作者与节气收拾停当。', meta: '积累馆 · ciju.diuci.com', href: '/zan/' },
+  { id: 'zan', no: '02', mark: '攒', name: '积累馆', blurb: '说好句', desc: '6,217 条公版好词好句，加歇后语 500 条、成语典故 150 个、名言警句 200 条、对联 120 副；按场景、心情、地点、作者与节气收拾停当。', meta: '积累馆 · ciju.diuci.com', href: '/zan/' },
   { id: 'dong', no: '03', mark: '懂', name: '懂汉字', blurb: '写汉字', desc: '画甲骨看字形来处，猜字谜拆开部件，再用汉兜练语感。', meta: '画甲骨 · 猜字谜 · 汉兜', href: '/dong/' },
   { id: 'wan', no: '04', mark: '玩', name: '玩语文', blurb: '玩语文', desc: '连词成句把课文连起来，游戏乐园里月冕和更多文字游戏等着。', meta: '游戏乐园 · 连词成句', href: '/wan/' }
 ]
@@ -33,11 +33,11 @@ const entries = [
   {
     id: 'zan', mark: '攒', blurb: '说好句', href: '/zan/',
     links: [
-      { label: '想家，找一句思念', note: '场景', href: 'https://ciju.diuci.com/scenes/' },
-      { label: '开心，把高兴写下来', note: '心情', href: 'https://ciju.diuci.com/moods/' },
-      { label: '有点累，读一句温柔的话', note: '心情', href: 'https://ciju.diuci.com/moods/' },
-      { label: '想朋友，让句子替你说', note: '场景', href: 'https://ciju.diuci.com/scenes/' },
-      { label: '随便逛逛，偶遇一句', note: '随机', href: 'https://ciju.diuci.com/#random' }
+      { label: '歇后语', note: '500 条', href: 'https://ciju.diuci.com/xiehouyu/' },
+      { label: '成语典故', note: '150 个', href: 'https://ciju.diuci.com/chengyu/' },
+      { label: '名言警句', note: '200 条', href: 'https://ciju.diuci.com/mingyan/' },
+      { label: '对联库', note: '120 副', href: 'https://ciju.diuci.com/duilian/' },
+      { label: '每日好句 · 仿写', note: '今日一句', href: 'https://ciju.diuci.com/daily/' }
     ]
   },
   {

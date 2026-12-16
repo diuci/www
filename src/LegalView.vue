@@ -3,6 +3,8 @@ const sourceLinks = [
   { name: '古诗文内容仓 PROVENANCE', href: 'https://github.com/diuci/chinese-language-k12/blob/main/PROVENANCE.md' },
   { name: '字谜来源目录', href: 'https://github.com/diuci/chinese-character-riddle/blob/main/docs/sources.md' },
   { name: '甲骨内容仓 PROVENANCE', href: 'https://github.com/diuci/chinese-oracle-bone-script/blob/main/PROVENANCE.md' },
+  { name: '词典与转换表许可核验登记', href: 'https://github.com/diuci/chinese-language-k12/blob/main/docs/dictionary-license-review.md' },
+  { name: '好词好句版权判级报告', href: 'https://github.com/diuci/chinese-language-k12/blob/main/docs/ciju-rights.md' },
   { name: '汉兜上游 NOTICE', href: 'https://github.com/diuci/handle/blob/main/NOTICE' },
   { name: '统一核心仓库', href: 'https://github.com/diuci/diuci-core' }
 ]
@@ -40,11 +42,11 @@ const sourceLinks = [
           <tbody>
             <tr><td>古诗文、课文与古典字谜原文</td><td>按作者卒年、年代上限和逐篇证据判断公有领域</td><td>可自由使用；转载时仍建议标明出处</td></tr>
             <tr><td>本站原创注释、译文、赏析、拆联、字源解说与选篇编排</td><td>CC BY 4.0</td><td>复制、改编、商用须署名</td></tr>
-            <tr><td>积累馆（好词好句）</td><td>逐条权利状态未全部核验，保留 license:null / rights:unverified</td><td>仅作短句检索与出处展示，不自动推定公有领域；权利人可联系处理</td></tr>
+            <tr><td>积累馆（好词好句 / 歇后语 / 成语典故 / 名言警句 / 对联）</td><td>好词好句公开 6,217 条全部为 verified_public（5,917 条古典公版 + 300 条新产公版摘句），其余 1,993 条下架留档不上站；歇后语为民间口传整理；成语典故、名言、对联原文公版，自撰内容 CC BY 4.0</td><td>按条标注来源与许可；好词好句不展示未核验条目；权利人可联系处理</td></tr>
             <tr><td>甲骨卜辞与甲骨字形数据</td><td>卜辞按公有领域处理；字形、释义和图像按内容仓台账分别标注</td><td>第三方拓片、图像不使用网站默认许可覆盖</td></tr>
             <tr><td>主站、统一核心及大部分站点代码</td><td>MIT</td><td>保留各仓版权与许可声明</td></tr>
             <tr><td>字谜呈现层代码</td><td>CC BY 4.0</td><td>以 zimi-site 仓库 LICENSE 为准</td></tr>
-            <tr><td>汉兜上游代码与成语等第三方数据</td><td>MIT、Unicode License 等按来源分别适用</td><td>保留上游版权、数据来源和许可文件</td></tr>
+            <tr><td>汉兜上游代码与成语等第三方数据</td><td>代码 MIT / Unicode License；繁简表为 MIT（tongwen-dict）；成语词形与读音上游权利未核验，已降级为无释义词形/读音并列入替换池</td><td>保留上游版权、数据来源和许可文件；不展示释义</td></tr>
             <tr><td>遗失月冕</td><td>项目原创代码与程序化像素画面；甲骨字形来自内容仓</td><td>配乐 The Great Vacuum（totopben，Suno）按素材实际许可使用，二次分发前应核验</td></tr>
           </tbody>
         </table>

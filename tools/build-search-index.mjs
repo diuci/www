@@ -24,7 +24,7 @@ const notePoem = lines => { for (const line of lines || []) poemLines.push(hanOn
 
 add('home', '丢词夺理 · 大语文学习乐园', '读诗词，写汉字，说好句，玩语文。从古诗文、好词好句到画甲骨、连词、猜字谜、汉兜和游戏，一站找到适合今天的中文玩法。', 'https://diuci.com/', '主站 首页 大语文 中文 学习 游戏')
 add('home', '学 · 读诗词', '第一支柱：小学到高中课标古诗文，按学段读原文、注释、译文与赏析。', 'https://diuci.com/xue/', '学 读诗词 学语文 古诗文')
-add('home', '攒 · 说好句', '第二支柱：好词好句按场景、心情、地点、作者与节气查找，攒一句刚好懂你的话。', 'https://diuci.com/zan/', '攒 说好句 积累馆 好词好句')
+add('home', '攒 · 说好句', '第二支柱：公版好词好句按场景、心情、地点、作者与节气查找，另有歇后语、成语典故、名言警句、对联与每日好句仿写。', 'https://diuci.com/zan/', '攒 说好句 积累馆 好词好句 歇后语 成语典故 名言警句 对联')
 add('home', '懂 · 写汉字', '第三支柱：画甲骨、猜字谜、汉兜，把汉字认清楚、写明白。', 'https://diuci.com/dong/', '懂 写汉字 甲骨 字谜 汉兜')
 add('home', '玩 · 玩语文', '第四支柱：游戏乐园月冕与连词成句，玩着玩着就记住了。', 'https://diuci.com/wan/', '玩 玩语文 游戏 连词成句')
 add('home', '版权、来源与免责', '全站统一法律中心：内容许可、来源台账、隐私、准确性和侵权通知。', 'https://diuci.com/legal/', '法律 版权 来源 隐私 免责')
@@ -73,7 +73,7 @@ for (const item of grammarItems) {
   add('k12', `${item.title} · 语言知识卡`, `${item.category} · ${item.summary || ''}`, `https://k12.diuci.com/grammar/${item.id}`, ['语言', '知识卡', item.category, item.title, item.stage].filter(Boolean).join(' '))
 }
 
-const ciju = readJson('chinese-language-k12/data/ciju.json')
+const ciju = readJson('chinese-language-k12/data/ciju-public.json')
 const sceneNames = Object.fromEntries((ciju.scenes || []).map(x => [x.id, x.name]))
 const moodNames = Object.fromEntries((ciju.moods || []).map(x => [x.id, x.name]))
 const placeNames = Object.fromEntries((ciju.places || []).map(x => [x.id, x.name]))
@@ -89,6 +89,30 @@ for (const [title, desc, url] of [
   ['按地点找词句', '长安、西湖、金陵等古地名相关词句。', 'https://ciju.diuci.com/places/'],
   ['按作者找词句', '李白、杜甫、苏轼、泰戈尔等作者。', 'https://ciju.diuci.com/authors/']
 ]) add('ciju', title, desc, url)
+
+const xiehouyu = readJson('chinese-language-k12/data/xiehouyu.json')
+for (const it of xiehouyu.items || []) {
+  add('ciju', `${it.riddle}——${it.answer}`, `${it.category} · ${it.note || '民间歇后语'}`, `https://ciju.diuci.com/xiehouyu/${it.id}/`, ['歇后语', it.category, it.pun, it.stage, it.riddle, it.answer].filter(Boolean).join(' '))
+}
+const chengyu = readJson('chinese-language-k12/data/chengyu.json')
+for (const it of chengyu.items || []) {
+  add('ciju', `${it.word} · 成语典故`, `${it.pinyin} · ${it.usage || ''}`, `https://ciju.diuci.com/chengyu/${it.id}/`, ['成语', '典故', it.word, it.pinyin, it.source, it.stage].filter(Boolean).join(' '))
+}
+const mingyan = readJson('chinese-language-k12/data/mingyan.json')
+for (const it of mingyan.items || []) {
+  add('ciju', it.quote, `${it.theme} · ${it.paraphrase || ''}`, `https://ciju.diuci.com/mingyan/${it.id}/`, ['名言', '警句', it.theme, it.source, it.stage, it.quote].filter(Boolean).join(' '))
+}
+const duilian = readJson('chinese-language-k12/data/duilian.json')
+for (const it of duilian.items || []) {
+  add('ciju', `${it.upper}，${it.lower}`, `${it.category} · 难度${it.difficulty} · ${it.note || ''}`, `https://ciju.diuci.com/duilian/${it.id}/`, ['对联', it.category, it.source, it.difficulty, it.stage].filter(Boolean).join(' '))
+}
+for (const [title, desc, url, key] of [
+  ['歇后语大全', '谐音、人物、生活、寓意四类民间歇后语，附简注。', 'https://ciju.diuci.com/xiehouyu/', '歇后语 民间 俗语'],
+  ['成语典故', '150 个常用成语的出处原文、典故故事、现代用法与例句。', 'https://ciju.diuci.com/chengyu/', '成语 典故 出处 故事'],
+  ['名言警句', '10 大主题 200 条公版名言，配白话释义。', 'https://ciju.diuci.com/mingyan/', '名言 警句 摘抄 写作'],
+  ['对联库', '40 副传统名联与 80 副练习联，按类别与难度整理。', 'https://ciju.diuci.com/duilian/', '对联 春联 名联'],
+  ['每日好句 · 仿写小练', '每天一句公版好句，照着句式写一句，可本地保存与复制。', 'https://ciju.diuci.com/daily/', '每日好句 仿写 积累 写作']
+]) add('ciju', title, desc, url, key)
 
 const riddles = readJson('chinese-character-riddle/data/riddles.json').riddles
 for (const riddle of riddles) {

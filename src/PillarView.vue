@@ -74,30 +74,33 @@ const pillars: Record<PillarId, Pillar> = {
     mark: '攒',
     kicker: '第二支柱 · 攒 · 说好句',
     title: '说好句，<br>攒一句刚好懂你的话。',
-    sub: '积累馆 · 好词好句 · 歇后语 · 成语典故',
-    lead: '心里有句话还没说出口？按此刻的处境找：场景、心情、地点、作者，还有二十四节气。一句一句攒起来，开口和落笔就都有了底气。',
+    sub: '积累馆 · 好词好句 · 歇后语 · 成语典故 · 名言警句 · 对联',
+    lead: '心里有句话还没说出口？按此刻的处境找公版好词好句，也可以翻歇后语、读成语典故、抄名言警句、对对联，每天再仿写一句。一句一句攒起来，开口和落笔就都有了底气。',
     primary: { label: '去积累馆', href: 'https://ciju.diuci.com/' },
     secondary: { label: '随机偶遇一句', href: 'https://ciju.diuci.com/#random' },
     stats: [
-      { n: '7,910', t: '条好词好句' },
-      { n: '5', t: '种查找方式' },
-      { n: '24', t: '个节气' },
-      { n: '每日', t: '更新一句' }
+      { n: '6,217', t: '条公版好词好句' },
+      { n: '500', t: '条歇后语' },
+      { n: '150', t: '个成语典故' },
+      { n: '200', t: '条名言警句' }
     ],
     secK: '从 这 里 开 始',
     secTitle: '按此刻的处境，找到那一句',
-    secNote: '每一句都标作者、作品与年代，并附使用建议、白话译文和外文原句。',
+    secNote: '公版好词好句标作者、作品与年代，并附使用建议与白话译文；其余五类积累素材也逐条标明来源与用法。',
     entries: [
       { mark: '景', title: '按场景找', desc: '表白、思念、毕业、送别——先把场合找准。', meta: '场景索引', href: 'https://ciju.diuci.com/scenes/' },
       { mark: '心', title: '按心情找', desc: '想家、开心、有点累、想朋友，跟着感觉走。', meta: '心情索引', href: 'https://ciju.diuci.com/moods/' },
       { mark: '地', title: '按地点找', desc: '山川、江河、边关、江南，句子也有它的来处。', meta: '地点索引', href: 'https://ciju.diuci.com/places/' },
       { mark: '人', title: '按作者找', desc: '李白、苏轼、王维、辛弃疾，跟着喜欢的人读。', meta: '作者索引', href: 'https://ciju.diuci.com/authors/' },
-      { mark: '节', title: '二十四节气', desc: '每个节气，读几句应景的话。', meta: '节气专题', href: 'https://ciju.diuci.com/?view=jq' },
-      { mark: '今', title: '今日好句', desc: '打开就有今天的那一句，适合抄下来。', meta: '每日一句', href: 'https://ciju.diuci.com/#today' }
+      { mark: '歇', title: '歇后语', desc: '谐音、人物、生活、寓意四类民间歇后语，前句设喻后句点题。', meta: '500 条', href: 'https://ciju.diuci.com/xiehouyu/' },
+      { mark: '成', title: '成语典故', desc: '出处原文、自述典故故事、现代用法与自造例句。', meta: '150 个', href: 'https://ciju.diuci.com/chengyu/' },
+      { mark: '言', title: '名言警句', desc: '十个主题二百条公版名言，配白话释义，适合摘抄仿写。', meta: '200 条', href: 'https://ciju.diuci.com/mingyan/' },
+      { mark: '联', title: '对联库', desc: '传统名联与练习联，按写景、读书、励志、哲理等分类。', meta: '120 副', href: 'https://ciju.diuci.com/duilian/' },
+      { mark: '每', title: '每日好句 · 仿写小练', desc: '每天一句公版好句，照着句式写一句，可本地保存与复制。', meta: '今日一句', href: 'https://ciju.diuci.com/daily/' }
     ],
-    roadK: '陆 续 上 新',
-    roadTitle: '积累馆的下一步',
-    roadmap: ['歇后语 500 条：谐音、寓意、人物、生活', '成语典故 150 个：出处原文 + 故事 + 用法', '名言警句 200 条 · 对联 120 副', '好词好句逐条核源：只展示可证公版', '每日好句 + 仿写小练（说）']
+    roadK: '持 续 打 磨',
+    roadTitle: '积累馆还在继续',
+    roadmap: ['每日好句 300 条轮换，仿写范例持续补充', '好词好句按出处公版逐条校验，白话译文继续补齐', '歇后语 / 成语典故 / 名言警句 / 对联持续校订与纠错', '歇后语配对与对联拼配接入游戏乐园']
   },
   dong: {
     id: 'dong',
