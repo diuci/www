@@ -78,6 +78,12 @@ add('k12', '字词辨析', '形近字、多音字、易错字共 60 组辨析，
 for (const item of zibianItems) {
   add('k12', `${item.title} · 字词辨析`, `${item.category} · ${item.pinyin || ''} · 形近多音易错字对比`, `https://k12.diuci.com/zibian/${item.id}`, ['字词辨析', item.category, item.title, item.forms, item.pinyin].filter(Boolean).join(' '))
 }
+const jieqiItems = readJson('chinese-language-k12/data/jieqi.json').items || []
+add('k12', '二十四节气', '二十四节气 24 篇：按春夏秋冬排列，每个节气含三候、习俗、库内诗词与一句话记忆。', 'https://k12.diuci.com/jieqi/', '二十四节气 节气 三候 习俗 诗词 春 夏 秋 冬')
+for (const item of jieqiItems) {
+  const hou = (item.sanhou || []).map(h => h.name).filter(Boolean).join(' ')
+  add('k12', `${item.name} · 二十四节气`, `${item.season} · ${item.date} · ${item.pinyin || ''} · 三候：${hou}`, `https://k12.diuci.com/jieqi/${item.id}`, ['二十四节气', '节气', item.name, item.season, item.date, item.pinyin, hou].filter(Boolean).join(' '))
+}
 
 const ciju = readJson('chinese-language-k12/data/ciju-public.json')
 const sceneNames = Object.fromEntries((ciju.scenes || []).map(x => [x.id, x.name]))
@@ -160,7 +166,11 @@ for (const [kind, list] of [['wuyan', verse.wuyan], ['qiyan', verse.qiyan]]) for
 }
 add('handle', '汉兜', '根据拼音、声母和韵母猜成语、五言和七言诗句。', handleLookup('汉兜'), '汉兜 成语 猜字', true)
 add('play', '遗失月冕：甲骨突围', '发射甲骨字弹，守住月冕庭院。', 'https://play.diuci.com/lost-moon/', '游戏 月冕 甲骨 字弹')
-add('play', '游戏乐园', '玩语文的游戏卡片中心：月冕与飞花令、成语接龙等文字游戏。', 'https://play.diuci.com/', '游戏 乐园')
+add('play', '游戏乐园', '玩语文的游戏卡片中心：月冕、飞花令、成语接龙、歇后语配对与对联拼配五款游戏。', 'https://play.diuci.com/', '游戏 乐园 卡片')
+add('play', '飞花令', '每日令字限时默写：60 秒内写出含令字的诗句，须出自站内诗文库，同一句不能重复。', 'https://play.diuci.com/feihua/', '游戏 飞花令 古诗词 默写 令字 每日')
+add('play', '成语接龙', '从成语库里首尾相接，计时与连击挑战，答后看释义。', 'https://play.diuci.com/chengyu/', '游戏 成语接龙 成语 连击 计时')
+add('play', '歇后语配对', '500 条歇后语四选一，前句配后句，答后显示简注。', 'https://play.diuci.com/xiehouyu/', '游戏 歇后语 配对 四选一')
+add('play', '对联拼配', '120 副对联四选一，上联配下联，答后显示对仗简析。', 'https://play.diuci.com/duilian/', '游戏 对联 拼配 对仗 四选一')
 
 // 构建期断言：描述不得含任一诗文的连续 8 个汉字，索引不得剧透谜底或落到裸分站首页
 const excerpts = new Set()
