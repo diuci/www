@@ -14,7 +14,7 @@ test('主站静态 HTML 包含新品牌、SEO 与四支柱内容', () => {
   assert.match(html, /rel="canonical" href="https:\/\/diuci\.com\/"/)
   assert.match(html, /application\/ld\+json/)
   assert.match(html, /读诗词，写汉字，说好句，玩语文/)
-  assert.match(html, /313 篇古诗文/)
+  assert.match(html, /500 篇课内与课外古诗文/)
   assert.match(html, /7,910 条好词好句/)
   for (const pillar of ['xue', 'zan', 'dong', 'wan']) assert.match(html, new RegExp(`href="/${pillar}/"`))
   assert.match(html, /class="[^"]*pillar-card-xue[^"]*"/)

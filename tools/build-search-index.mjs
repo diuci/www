@@ -31,13 +31,15 @@ add('home', '版权、来源与免责', '全站统一法律中心：内容许可
 add('home', '全站搜索', '一次搜索主站和七个分站的古诗文、词句、字谜、课文、甲骨与游戏内容。', 'https://diuci.com/search/', '搜索 全站')
 
 const poems = readJson('chinese-language-k12/data/poems.json').poems
+const EXCLUDED_POEM_IDS = new Set(['manjianghong-xiaozhujinghua']) // 指南声明不收录（秋瑾《满江红》）
 for (const poem of poems) {
+  if (EXCLUDED_POEM_IDS.has(poem.id)) continue
   const route = String(poem._path || '').replace(/\.md$/, '')
   const meta = [poem.author || '佚名', poem.dynasty, poem.stage, poem.volume, ...(poem.theme || []), ...(poem.tags || [])].filter(Boolean)
   add('k12', poem.title, meta.join(' · '), `https://k12.diuci.com/${route}`, meta.join(' '))
   for (const field of ['lines', 'linesPunct', 'fullLines', 'fullLinesPunct']) notePoem(poem[field])
 }
-add('k12', '背诵清单', '313 篇课内古诗文按学段、册次排列，适合查范围和做计划。', 'https://k12.diuci.com/recite', '背诵 清单 课文 小学 初中 高中')
+add('k12', '背诵清单', '312 篇课内古诗文按学段、册次排列，适合查范围和做计划。', 'https://k12.diuci.com/recite', '背诵 清单 课文 小学 初中 高中')
 add('k12', 'A4 背诵打印版', '完整必背正文，按学段分页，可直接打印。', 'https://k12.diuci.com/print', '打印 A4 背诵')
 add('k12', '家长指南', '如何陪孩子读古诗文、判断背诵范围和常见误区。', 'https://k12.diuci.com/guide', '家长 指南')
 add('k12', '修辞卡片', '小学到高中 30 张修辞卡片：比喻、拟人、通感、互文等修辞格，配公版诗文例句。', 'https://k12.diuci.com/rhetoric/', '修辞 卡片 比喻 拟人 夸张 排比 对偶 互文 通感')
@@ -59,6 +61,16 @@ for (const theme of mingju.themes || []) {
 }
 for (const entry of mingju.entries || []) {
   add('k12', entry.quote, `名句主题 · ${entry.theme} · ${entry.author || '佚名'}`, `https://k12.diuci.com${entry.url}`, ['名句', '名句主题', entry.theme, entry.author, entry.title].filter(Boolean).join(' '))
+}
+const wenyanItems = readJson('chinese-language-k12/data/wenyan.json').items || []
+add('k12', '文言词语', '虚词、实词、古今异义共 100 条，释义、例句与辨析齐全，例句全部出自站内古诗文。', 'https://k12.diuci.com/wenyan/', '文言 词语 虚词 实词 古今异义 释义 例句')
+for (const item of wenyanItems) {
+  add('k12', `${item.word} · 文言词语`, `${item.category} · ${item.meaning || ''}`, `https://k12.diuci.com/wenyan/${item.id}`, ['文言', '文言词语', item.category, item.word, item.pinyin].filter(Boolean).join(' '))
+}
+const grammarItems = readJson('chinese-language-k12/data/grammar.json').items || []
+add('k12', '语言知识卡', '语法与写作共 20 张卡片，讲清词类、句子成分、复句、病句、审题立意、细节描写等要点。', 'https://k12.diuci.com/grammar/', '语言 知识卡 语法 写作 病句 修辞 描写')
+for (const item of grammarItems) {
+  add('k12', `${item.title} · 语言知识卡`, `${item.category} · ${item.summary || ''}`, `https://k12.diuci.com/grammar/${item.id}`, ['语言', '知识卡', item.category, item.title, item.stage].filter(Boolean).join(' '))
 }
 
 const ciju = readJson('chinese-language-k12/data/ciju.json')

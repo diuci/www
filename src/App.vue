@@ -7,7 +7,7 @@ import PillarView from './PillarView.vue'
 withDefaults(defineProps<{ legal?: boolean; search?: boolean; pillar?: string }>(), { legal: false, search: false, pillar: '' })
 
 const pillars = [
-  { id: 'xue', no: '01', mark: '学', name: '学语文', blurb: '读诗词', desc: '313 篇古诗文，原文、注释、译文、赏析和背诵范围按学段排好。', meta: '学语文 · k12.diuci.com', href: '/xue/' },
+  { id: 'xue', no: '01', mark: '学', name: '学语文', blurb: '读诗词', desc: '500 篇课内与课外古诗文，原文、注释、译文、赏析和背诵范围按学段排好，还配修辞、声律、文言词语与语言知识卡。', meta: '学语文 · k12.diuci.com', href: '/xue/' },
   { id: 'zan', no: '02', mark: '攒', name: '积累馆', blurb: '说好句', desc: '7,910 条好词好句，按场景、心情、地点、作者与节气收拾停当。', meta: '积累馆 · ciju.diuci.com', href: '/zan/' },
   { id: 'dong', no: '03', mark: '懂', name: '懂汉字', blurb: '写汉字', desc: '画甲骨看字形来处，猜字谜拆开部件，再用汉兜练语感。', meta: '画甲骨 · 猜字谜 · 汉兜', href: '/dong/' },
   { id: 'wan', no: '04', mark: '玩', name: '玩语文', blurb: '玩语文', desc: '连词成句把课文连起来，游戏乐园里月冕和更多文字游戏等着。', meta: '游戏乐园 · 连词成句', href: '/wan/' }
@@ -26,8 +26,8 @@ const entries = [
       { label: '小学古诗文', note: '109 篇', href: 'https://k12.diuci.com/vol/小学/一年级上册' },
       { label: '初中古诗文', note: '121 篇', href: 'https://k12.diuci.com/vol/初中/七年级上册' },
       { label: '高中古诗文', note: '83 篇', href: 'https://k12.diuci.com/vol/高中/必修上册' },
-      { label: '背诵清单', note: '按册勾选', href: 'https://k12.diuci.com/recite' },
-      { label: 'A4 打印版', note: '随用随打', href: 'https://k12.diuci.com/print' }
+      { label: '课外名篇', note: '187 篇', href: 'https://k12.diuci.com/vol/课外/唐诗' },
+      { label: '文言词语与知识卡', note: '120 条', href: 'https://k12.diuci.com/wenyan/' }
     ]
   },
   {

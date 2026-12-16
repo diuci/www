@@ -41,14 +41,14 @@ const pillars: Record<PillarId, Pillar> = {
     kicker: '第一支柱 · 学 · 读诗词',
     title: '读诗词，<br>先把课本读厚。',
     sub: '学语文 · 古诗文 · 背诵 · 打印',
-    lead: '小学到高中必背古诗文，按学段一册一册排好：原文、注释、译文、赏析和背诵范围都在。读进去，背下来，再慢慢长成自己的话。',
+    lead: '课内 313 篇必背古诗文按学段一册一册排好，另有 187 篇课外名篇扩展阅读；原文、注释、译文、赏析和背诵范围都在，还配修辞、声律、文言词语与语言知识卡。读进去，背下来，再慢慢长成自己的话。',
     primary: { label: '去学语文', href: 'https://k12.diuci.com/' },
     secondary: { label: '背诵清单', href: 'https://k12.diuci.com/recite' },
     stats: [
-      { n: '313', t: '篇古诗文' },
-      { n: '109', t: '小学篇目' },
-      { n: '121', t: '初中篇目' },
-      { n: '83', t: '高中篇目' }
+      { n: '500', t: '篇古诗文' },
+      { n: '313', t: '篇课内必背' },
+      { n: '187', t: '篇课外名篇' },
+      { n: '120', t: '条文言与知识卡' }
     ],
     secK: '从 这 里 开 始',
     secTitle: '按学段、按册次，一篇篇读进去',
@@ -57,13 +57,16 @@ const pillars: Record<PillarId, Pillar> = {
       { mark: '小', title: '小学古诗文', desc: '一年级到六年级，按册次排列，先读顺、再读懂。', meta: '109 篇 · 12 册', href: 'https://k12.diuci.com/vol/小学/一年级上册' },
       { mark: '初', title: '初中古诗文', desc: '七年级到九年级，课内与课外诵读分开收。', meta: '121 篇 · 9 册', href: 'https://k12.diuci.com/vol/初中/七年级上册' },
       { mark: '高', title: '高中古诗文', desc: '必修到选择性必修，逐篇注释译文赏析。', meta: '83 篇 · 6 册', href: 'https://k12.diuci.com/vol/高中/必修上册' },
+      { mark: '外', title: '课外名篇', desc: '唐诗、宋词、诗经楚辞、汉魏六朝、元曲 187 篇扩展阅读，原文据公版合集，逐篇注明来源。', meta: '187 篇 · 5 类', href: 'https://k12.diuci.com/vol/课外/唐诗' },
+      { mark: '词', title: '文言词语', desc: '虚词、实词、古今异义 100 条，每条配释义、例句与辨析，例句全出库内篇目。', meta: '100 条', href: 'https://k12.diuci.com/wenyan/' },
+      { mark: '知', title: '语言知识卡', desc: '语法 12 张、写作 8 张，要点、例句、小窍门讲清楚。', meta: '20 张', href: 'https://k12.diuci.com/grammar/' },
       { mark: '背', title: '背诵清单与打印版', desc: '按册次勾选要背的篇目，A4 打印版随用随打。', meta: '清单 · 打印', href: 'https://k12.diuci.com/recite' },
       { mark: '考', title: '高考默写', desc: '默写篇目集中复习，原文与易错字对照看。', meta: '默写专项', href: 'https://k12.diuci.com/gaokao' },
       { mark: '家', title: '家长指南', desc: '怎么用、怎么陪、怎么复习，给家长和老师的一页说明。', meta: '使用说明', href: 'https://k12.diuci.com/guide' }
     ],
-    roadK: '陆 续 上 新',
-    roadTitle: '读诗词的下一步',
-    roadmap: ['修辞卡片 30 张：比喻、拟人、排比，一次弄懂', '声律启蒙 30 篇：对仗与声韵的底子', '名句主题索引 300 句 · 12 个主题', '文言词语 100 条 · 语言知识卡 20 张', '田字格字帖（写）· 二十四节气 24 篇']
+    roadK: '更 多 栏 目',
+    roadTitle: '读诗词之外，学语文还有这些',
+    roadmap: ['修辞卡片 30 张 · 声律启蒙 30 篇 · 名句主题 300 句', '田字格字帖（写）· 文言词语 100 条 · 语言知识卡 20 张', '课外名篇 187 篇：唐诗 · 宋词 · 诗经楚辞 · 汉魏六朝 · 元曲', '更多知识卡与练习陆续补齐']
   },
   zan: {
     id: 'zan',

@@ -17,7 +17,7 @@ const required = [
   'name="twitter:card"',
   'application/ld+json',
   '读诗词，写汉字，说好句，玩语文',
-  '313 篇古诗文',
+  '500 篇课内与课外古诗文',
   '7,910 条好词好句',
   'https://k12.diuci.com/',
   'https://ciju.diuci.com/',
@@ -45,7 +45,7 @@ if (!robots.includes('Sitemap: https://diuci.com/sitemap.xml')) problems.push('r
 if (!sitemap.includes('<loc>https://diuci.com/</loc>')) problems.push('sitemap.xml 缺少主站 URL')
 
 const pillars = [
-  { id: 'xue', title: '学语文 · 读诗词｜丢词夺理 · 大语文学习乐园', tab: 'https://k12.diuci.com/', needles: ['313', '小学古诗文', '初中古诗文', '高中古诗文', '背诵清单与打印版'] },
+  { id: 'xue', title: '学语文 · 读诗词｜丢词夺理 · 大语文学习乐园', tab: 'https://k12.diuci.com/', needles: ['500', '313', '187', '小学古诗文', '初中古诗文', '高中古诗文', '课外名篇', '文言词语', '语言知识卡'] },
   { id: 'zan', title: '积累馆 · 说好句｜丢词夺理 · 大语文学习乐园', tab: 'https://ciju.diuci.com/', needles: ['7,910', '按场景找', '按心情找', '二十四节气'] },
   { id: 'dong', title: '懂汉字 · 写汉字｜丢词夺理 · 大语文学习乐园', tab: 'https://diuci.com/dong/', needles: ['261', '画甲骨', '猜字谜', '汉兜'] },
   { id: 'wan', title: '玩语文 · 边玩边学｜丢词夺理 · 大语文学习乐园', tab: 'https://diuci.com/wan/', needles: ['月冕', '连词成句', '游戏乐园'] }
