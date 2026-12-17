@@ -42,9 +42,13 @@ jobs:
         with:
           repository: diuci/handle
           path: .deps/handle-site
+      - uses: actions/checkout@v5
+        with:
+          repository: diuci/play-site
+          path: .deps/play-site
       - name: 建立同级目录软链
         run: |
-          for d in chinese-language-k12 chinese-character-riddle chinese-oracle-bone-script lian-site handle-site; do
+          for d in chinese-language-k12 chinese-character-riddle chinese-oracle-bone-script lian-site handle-site play-site; do
             ln -sfn "$GITHUB_WORKSPACE/.deps/$d" "$GITHUB_WORKSPACE/../$d"
           done
 
