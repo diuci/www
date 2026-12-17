@@ -10,9 +10,32 @@ const readJson = rel => JSON.parse(fs.readFileSync(path.join(WORKSPACE, rel), 'u
 const sites = readJson('diuci-core/src/config/sites.json').sites
 const labels = Object.fromEntries(sites.map(site => [site.id, site.label]))
 const items = []
+// 常见作者 / 篇名 / 站点的拼音与别名（S-03：常见拼音查询可命中）
+const ALIAS_MAP = {
+  苏轼: 'sushi sudongpo 东坡', 李白: 'libai 青莲', 杜甫: 'dufu 少陵', 王维: 'wangwei 摩诘', 白居易: 'baijuyi 乐天',
+  李清照: 'liqingzhao 易安', 辛弃疾: 'xinqiji 稼轩', 陆游: 'luyou 放翁', 陶渊明: 'taoyuanming 靖节', 孟浩然: 'menghaoran',
+  王安石: 'wanganshi', 欧阳修: 'ouyangxiu', 范仲淹: 'fanzhongyan', 柳宗元: 'liuzongyuan', 韩愈: 'hanyu', 刘禹锡: 'liuyuxi',
+  李商隐: 'lishangyin', 杜牧: 'dumu', 岑参: 'censhen', 高适: 'gaoshi', 王昌龄: 'wangchangling', 贺知章: 'hezhizhang',
+  骆宾王: 'luobinwang', 曹操: 'caocao', 曹植: 'caozhi', 屈原: 'quyuan', 司马迁: 'simaqian', 鲁迅: 'luxun', 泰戈尔: 'taigeer tagore',
+  明月: 'mingyue 月亮', 想家: 'xiangjia sixiang 思乡', 思乡: 'sixiang 想家', 送别: 'songbie', 春天: 'chuntian 春',
+  一江春水: 'yijiangchunshui', 春晓: 'chunxiao', 静夜思: 'jingyesi', 登鹳雀楼: 'dengguanquelou', 水调歌头: 'shuidiaogetou',
+  念奴娇: 'niannujiao', 满江红: 'manjianghong', 声声慢: 'shengshengman', 将进酒: 'jiangjinjiu', 琵琶行: 'pipaxing',
+  甲骨: 'jiagu 甲骨文', 字谜: 'zimi 灯谜', 灯谜: 'dengmi 字谜', 节气: 'jieqi 二十四节气', 声律启蒙: 'shenglvqimeng',
+  三字经: 'sanzijing', 千字文: 'qianziwen', 百家姓: 'baijiaxing', 论语: 'lunyu', 诗经: 'shijing', 唐诗: 'tangshi', 宋词: 'songci',
+  飞花令: 'feihualing', 成语: 'chengyu 成语典故', 歇后语: 'xiehouyu', 对联: 'duilian 春联', 汉兜: 'handou wordle',
+  好词好句: 'haocihaoju', 每日好句: 'meirihaoju', 古诗文: 'gushici 诗词', 文言: 'wenyan', 修辞: 'xiuci',
+}
+const SITE_ALIASES = { home: 'diuci zhu', k12: 'xueyuwen xue k12', ciju: 'jileiguan ciju', jiagu: 'huajiagu jiagu', lian: 'liancichengju lian', handle: 'handou handle', zimi: 'zimi caizimi', play: 'youxileyuan play' }
+const aliasesFor = (site, text) => {
+  const out = new Set(String(SITE_ALIASES[site] || '').split(/\s+/).filter(Boolean))
+  for (const [key, value] of Object.entries(ALIAS_MAP)) if (text.includes(key)) for (const a of value.split(/\s+/)) out.add(a)
+  return [...out].join(' ').slice(0, 160)
+}
 const add = (site, title, desc, url, tags = '', lookup = false) => {
   const clean = value => String(value || '').replace(/\s+/g, ' ').trim()
   const row = { s: site, t: clean(title).slice(0, 160), d: clean(desc).slice(0, 260), u: url, k: clean(tags).slice(0, 240) }
+  const alias = aliasesFor(site, `${row.t} ${row.d} ${row.k}`)
+  if (alias) row.a = alias
   if (lookup) row.lookup = 1
   items.push(row)
 }
@@ -28,10 +51,10 @@ add('home', '攒 · 说好句', '第二支柱：公版好词好句按场景、�
 add('home', '懂 · 写汉字', '第三支柱：画甲骨、猜字谜、汉兜，把汉字认清楚、写明白。', 'https://diuci.com/dong/', '懂 写汉字 甲骨 字谜 汉兜')
 add('home', '玩 · 玩语文', '第四支柱：游戏乐园月冕与连词成句，玩着玩着就记住了。', 'https://diuci.com/wan/', '玩 玩语文 游戏 连词成句')
 add('home', '版权、来源与免责', '全站统一法律中心：内容许可、来源台账、隐私、准确性和侵权通知。', 'https://diuci.com/legal/', '法律 版权 来源 隐私 免责')
-add('home', '全站搜索', '一次搜索主站和七个分站的古诗文、词句、字谜、课文、甲骨与游戏内容。', 'https://diuci.com/search/', '搜索 全站')
+add('home', '全站搜索', '一次搜索主站和七个分站的古诗文、词句、字谜、课文、甲骨与游戏内容，支持拼音、站点筛选与分组。', 'https://diuci.com/search/', '搜索 全站')
 
 const poems = readJson('chinese-language-k12/data/poems.json').poems
-const EXCLUDED_POEM_IDS = new Set(['manjianghong-xiaozhujinghua']) // 指南声明不收录（秋瑾《满江红》）
+const EXCLUDED_POEM_IDS = new Set() // 秋瑾《满江红》已进入公版（1957 年底保护期届满），全站收录
 for (const poem of poems) {
   if (EXCLUDED_POEM_IDS.has(poem.id)) continue
   const route = String(poem._path || '').replace(/\.md$/, '')
@@ -39,7 +62,7 @@ for (const poem of poems) {
   add('k12', poem.title, meta.join(' · '), `https://k12.diuci.com/${route}`, meta.join(' '))
   for (const field of ['lines', 'linesPunct', 'fullLines', 'fullLinesPunct']) notePoem(poem[field])
 }
-add('k12', '背诵清单', '312 篇课内古诗文按学段、册次排列，适合查范围和做计划。', 'https://k12.diuci.com/recite', '背诵 清单 课文 小学 初中 高中')
+add('k12', '背诵清单', '313 篇课内古诗文按学段、册次排列，适合查范围和做计划。', 'https://k12.diuci.com/recite', '背诵 清单 课文 小学 初中 高中')
 add('k12', 'A4 背诵打印版', '完整必背正文，按学段分页，可直接打印。', 'https://k12.diuci.com/print', '打印 A4 背诵')
 add('k12', '家长指南', '如何陪孩子读古诗文、判断背诵范围和常见误区。', 'https://k12.diuci.com/guide', '家长 指南')
 add('k12', '修辞卡片', '小学到高中 30 张修辞卡片：比喻、拟人、通感、互文等修辞格，配公版诗文例句。', 'https://k12.diuci.com/rhetoric/', '修辞 卡片 比喻 拟人 夸张 排比 对偶 互文 通感')
@@ -119,10 +142,10 @@ for (const it of duilian.items || []) {
   add('ciju', `${it.upper}，${it.lower}`, `${it.category} · 难度${it.difficulty} · ${it.note || ''}`, `https://ciju.diuci.com/duilian/${it.id}/`, ['对联', it.category, it.source, it.difficulty, it.stage].filter(Boolean).join(' '))
 }
 for (const [title, desc, url, key] of [
-  ['歇后语大全', '谐音、人物、生活、寓意四类民间歇后语，附简注。', 'https://ciju.diuci.com/xiehouyu/', '歇后语 民间 俗语'],
-  ['成语典故', '150 个常用成语的出处原文、典故故事、现代用法与例句。', 'https://ciju.diuci.com/chengyu/', '成语 典故 出处 故事'],
-  ['名言警句', '10 大主题 200 条公版名言，配白话释义。', 'https://ciju.diuci.com/mingyan/', '名言 警句 摘抄 写作'],
-  ['对联库', '40 副传统名联与 80 副练习联，按类别与难度整理。', 'https://ciju.diuci.com/duilian/', '对联 春联 名联'],
+  ['歇后语大全', `${(xiehouyu.items || []).length} 条公版民间歇后语，按谐音、人物、生活、寓意分类，附简注。`, 'https://ciju.diuci.com/xiehouyu/', '歇后语 民间 俗语'],
+  ['成语典故', `${(chengyu.items || []).length} 个常用成语的出处原文、典故故事、现代用法与例句。`, 'https://ciju.diuci.com/chengyu/', '成语 典故 出处 故事'],
+  ['名言警句', `${(mingyan.items || []).length} 条公版名言，按主题分类，配白话释义。`, 'https://ciju.diuci.com/mingyan/', '名言 警句 摘抄 写作'],
+  ['对联库', `${(duilian.items || []).length} 副传统名联与练习联，按类别与难度整理。`, 'https://ciju.diuci.com/duilian/', '对联 春联 名联'],
   ['每日好句 · 仿写小练', '每天一句公版好句，照着句式写一句，可本地保存与复制。', 'https://ciju.diuci.com/daily/', '每日好句 仿写 积累 写作']
 ]) add('ciju', title, desc, url, key)
 
@@ -133,7 +156,7 @@ for (const riddle of riddles) {
 }
 add('zimi', '字谜清单', `${riddles.length} 篇字谜按谜种和难度排列。`, 'https://zimi.diuci.com/book/list', '字谜 清单')
 const lamps = readJson('chinese-character-riddle/data/lamps.json').items || []
-add('zimi', '灯谜专题', '字谜、成语、地名、物品、诗词、节令六类灯谜 50 条，附解析。', 'https://zimi.diuci.com/book/lamp/', '灯谜 专题 字谜 成语 地名 节令 诗词')
+add('zimi', '灯谜专题', `字谜、成语、地名、物品、诗词、节令六类灯谜 ${lamps.length} 条，附解析。`, 'https://zimi.diuci.com/book/lamp/', '灯谜 专题 字谜 成语 地名 节令 诗词')
 for (const lamp of lamps) {
   add('zimi', `${lamp.title} · 灯谜`, `${lamp.category} · 灯谜 · 难度 ${lamp.difficulty}`, `https://zimi.diuci.com/book/lamp/${lamp.id}`, ['灯谜', lamp.category, lamp.author].filter(Boolean).join(' '))
 }
@@ -165,12 +188,23 @@ for (const [kind, list] of [['wuyan', verse.wuyan], ['qiyan', verse.qiyan]]) for
   add('handle', line.word, line.source, handleLookup(line.word), kind === 'wuyan' ? '汉兜 五言 诗句' : '汉兜 七言 诗句', true)
 }
 add('handle', '汉兜', '根据拼音、声母和韵母猜成语、五言和七言诗句。', handleLookup('汉兜'), '汉兜 成语 猜字', true)
+const playXiehouyuCount = (xiehouyu.items || []).length
+const playDuilianCount = (duilian.items || []).length
+const playChengyuCount = (chengyu.items || []).length
 add('play', '遗失月冕：甲骨突围', '发射甲骨字弹，守住月冕庭院。', 'https://play.diuci.com/lost-moon/', '游戏 月冕 甲骨 字弹')
-add('play', '游戏乐园', '玩语文的游戏卡片中心：月冕、飞花令、成语接龙、歇后语配对与对联拼配五款游戏。', 'https://play.diuci.com/', '游戏 乐园 卡片')
+add('play', '游戏乐园', '玩语文的游戏卡片中心：月冕、飞花令、成语接龙、歇后语配对、对联拼配、拆字六款游戏。', 'https://play.diuci.com/', '游戏 乐园 卡片')
 add('play', '飞花令', '每日令字限时默写：60 秒内写出含令字的诗句，须出自站内诗文库，同一句不能重复。', 'https://play.diuci.com/feihua/', '游戏 飞花令 古诗词 默写 令字 每日')
-add('play', '成语接龙', '从成语库里首尾相接，计时与连击挑战，答后看释义。', 'https://play.diuci.com/chengyu/', '游戏 成语接龙 成语 连击 计时')
-add('play', '歇后语配对', '500 条歇后语四选一，前句配后句，答后显示简注。', 'https://play.diuci.com/xiehouyu/', '游戏 歇后语 配对 四选一')
-add('play', '对联拼配', '120 副对联四选一，上联配下联，答后显示对仗简析。', 'https://play.diuci.com/duilian/', '游戏 对联 拼配 对仗 四选一')
+add('play', '成语接龙', `从 ${playChengyuCount}+ 条成语库里首尾相接，计时与连击挑战，答后看释义。`, 'https://play.diuci.com/chengyu/', '游戏 成语接龙 成语 连击 计时')
+add('play', '歇后语配对', `${playXiehouyuCount} 条歇后语四选一，前句配后句，答后显示简注。`, 'https://play.diuci.com/xiehouyu/', '游戏 歇后语 配对 四选一')
+add('play', '对联拼配', `${playDuilianCount} 副对联四选一，上联配下联，答后显示对仗简析。`, 'https://play.diuci.com/duilian/', '游戏 对联 拼配 对仗 四选一')
+  try {
+    const chaizi = readJson('play-site/src/data/games/chaizi.json')
+    add('play', '拆字合体', `${chaizi.length} 条拆字、增损、会意字谜四选一，看谜面猜字，支持每日挑战与练习模式。`, 'https://play.diuci.com/chaizi/', '游戏 拆字 合体 字谜 四选一 每日')
+  } catch {}
+  try {
+    const topics = readJson('_deploy/src/topics.json')
+    for (const t of topics) add('home', `${t.title}主题学习包`, `${t.stage}主题学习包：${t.goal}`, `https://diuci.com/topics/${t.slug}/`, `主题 学习包 ${t.title} ${t.stage}`)
+  } catch {}
 
 // 构建期断言：描述不得含任一诗文的连续 8 个汉字，索引不得剧透谜底或落到裸分站首页
 const excerpts = new Set()
@@ -186,11 +220,40 @@ if (leakedAnswer) throw new Error(`[search] 索引含谜底字样：${leakedAnsw
 const bareRoot = items.find(item => /^https:\/\/(ciju|jiagu|handle)\.diuci\.com\/?$/.test(item.u))
 if (bareRoot) throw new Error(`[search] 裸分站首页落点：${bareRoot.s} / ${bareRoot.t}`)
 
-const payload = { version: 1, count: items.length, sites: Object.keys(labels), siteNames: labels, items }
+const payload = { version: 2, count: items.length, sites: Object.keys(labels), siteNames: labels, items }
 const json = JSON.stringify(payload)
 const gz = zlib.gzipSync(Buffer.from(json), { level: 9 })
 const hash = crypto.createHash('sha256').update(json).digest('hex')
 fs.writeFileSync(path.join(ROOT, 'search-index.json'), json)
 fs.writeFileSync(path.join(ROOT, 'search-index.json.gz'), gz)
-fs.writeFileSync(path.join(ROOT, 'search-index.meta.json'), JSON.stringify({ version: 1, count: items.length, hash, bytes: Buffer.byteLength(json), gzip: gz.length, sites: Object.fromEntries(sites.map(site => [site.id, items.filter(item => item.s === site.id).length])) }, null, 2) + '\n')
-console.log(`[search] ${items.length} 条，${Buffer.byteLength(json)} 字节，gzip ${gz.length} 字节`)
+
+// S-01：按站点分片 + 预压缩；查询某站只拉对应分片，“全部”并行拉取。
+const shardDir = path.join(ROOT, 'search', 'shards')
+fs.mkdirSync(shardDir, { recursive: true })
+const shards = {}
+for (const site of Object.keys(labels)) {
+  const list = items.filter(item => item.s === site)
+  const body = JSON.stringify({ version: 2, site, items: list })
+  const bodyGz = zlib.gzipSync(Buffer.from(body), { level: 9 })
+  fs.writeFileSync(path.join(shardDir, `${site}.json`), body)
+  fs.writeFileSync(path.join(shardDir, `${site}.json.gz`), bodyGz)
+  shards[site] = { count: list.length, bytes: Buffer.byteLength(body), gzip: bodyGz.length, hash: crypto.createHash('sha256').update(body).digest('hex').slice(0, 16) }
+}
+const SOURCE_FILES = [
+  'chinese-language-k12/data/poems.json', 'chinese-language-k12/data/rhetoric.json', 'chinese-language-k12/data/shenglv.json',
+  'chinese-language-k12/data/mingju.json', 'chinese-language-k12/data/wenyan.json', 'chinese-language-k12/data/grammar.json',
+  'chinese-language-k12/data/zibian.json', 'chinese-language-k12/data/jieqi.json', 'chinese-language-k12/data/ciju-public.json',
+  'chinese-language-k12/data/xiehouyu.json', 'chinese-language-k12/data/chengyu.json', 'chinese-language-k12/data/mingyan.json',
+  'chinese-language-k12/data/duilian.json', 'chinese-character-riddle/data/riddles.json', 'chinese-character-riddle/data/lamps.json',
+  'chinese-oracle-bone-script/data/characters.json', 'chinese-oracle-bone-script/data/stories.json', 'lian-site/src/data/corpus.json',
+  'handle-site/src/data/verse-pool.json',
+]
+const sourceDigest = crypto.createHash('sha256')
+for (const rel of SOURCE_FILES) {
+  const full = path.join(WORKSPACE, rel)
+  sourceDigest.update(rel).update('\0').update(fs.readFileSync(full)).update('\0')
+}
+const sourcesHash = sourceDigest.digest('hex')
+const meta = { version: 2, count: items.length, hash, bytes: Buffer.byteLength(json), gzip: gz.length, shardBase: '/search/shards/', sourcesHash, sites: Object.fromEntries(Object.keys(labels).map(id => [id, shards[id].count])), shards }
+fs.writeFileSync(path.join(ROOT, 'search-index.meta.json'), JSON.stringify(meta, null, 2) + '\n')
+console.log(`[search] ${items.length} 条，${Buffer.byteLength(json)} 字节，gzip ${gz.length} 字节；${Object.keys(shards).length} 个站点分片`)

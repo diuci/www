@@ -1,59 +1,232 @@
-const state = { data: null, site: 'all', query: '' }
-let loadPromise
+const HISTORY_KEY = 'diuci.search.history.v1'
+const MAX_HISTORY = 8
+const MAX_RESULTS = 60
+const state = { meta: null, shards: new Map(), query: '', site: 'all', results: [], active: -1, history: readHistory() }
+let loadMetaPromise
 let timer
+let renderSeq = 0
+const input = document.getElementById('global-q')
+const form = document.getElementById('global-search-form')
+const statusEl = document.getElementById('search-status')
+const resultsEl = document.getElementById('search-results')
+const emptyEl = document.getElementById('search-empty')
+const summaryEl = document.getElementById('search-site-summary')
+const historyEl = document.getElementById('search-history')
+const clearHistoryBtn = document.getElementById('search-clear-history')
+const shareBtn = document.getElementById('search-share')
 
-async function loadIndex() {
-  if (state.data) return state.data
-  if (!loadPromise) {
-    loadPromise = (async () => {
-      if ('DecompressionStream' in window) {
-        const response = await fetch('/search-index.json.gz')
-        if (!response.ok) throw new Error('搜索索引加载失败')
-        const stream = new Blob([await response.arrayBuffer()]).stream().pipeThrough(new DecompressionStream('gzip'))
-        state.data = JSON.parse(await new Response(stream).text())
-      } else {
-        const response = await fetch('/search-index.json')
-        if (!response.ok) throw new Error('搜索索引加载失败')
-        state.data = await response.json()
-      }
-      return state.data
-    })()
-  }
-  return loadPromise
+// 常见繁体字 → 简体（繁简别名归一；长词优先）
+const TRAD = {
+  滅: '灭', 燈: '灯', 詩: '诗', 詞: '词', 書: '书', 學: '学', 國: '国', 風: '风', 雲: '云', 夢: '梦', 鄉: '乡',
+  陽: '阳', 陰: '阴', 節: '节', 謎: '谜', 漢: '汉', 語: '语', 戲: '戏', 遊: '游', 對: '对', 樂: '乐', 經: '经',
+  時: '时', 間: '间', 長: '长', 門: '门', 見: '见', 車: '车', 馬: '马', 鳥: '鸟', 魚: '鱼', 龍: '龙', 鳳: '凤',
+  東: '东', 南: '南', 萬: '万', 與: '与', 為: '为', 無: '无', 飛: '飞', 飄: '飘', 華: '华', 畫: '画', 筆: '笔',
+  寫: '写', 讀: '读', 聲: '声', 韻: '韵', 聯: '联', 後: '后', 發: '发', 髮: '发', 處: '处', 遠: '远', 歸: '归',
+  來: '来', 過: '过', 這: '这', 裡: '里', 裏: '里', 麼: '么', 問: '问', 題: '题', 開: '开', 關: '关', 會: '会',
+  說: '说', 話: '话', 誰: '谁', 謝: '谢', 識: '识', 記: '记', 錄: '录', 檢: '检', 尋: '寻', 結: '结', 構: '构',
+  圖: '图', 傳: '传', 統: '统', 歷: '历', 史: '史', 歲: '岁', 齡: '龄', 親: '亲', 愛: '爱', 戀: '恋', 離: '离',
+  別: '别', 傷: '伤', 歡: '欢', 樂: '乐', 憂: '忧', 愁: '愁', 淚: '泪', 煙: '烟', 霧: '雾', 處: '处', 樓: '楼',
+  臺: '台', 灣: '湾', 橋: '桥', 園: '园', 莊: '庄', 葉: '叶', 樹: '树', 蓮: '莲', 蘭: '兰', 菊: '菊', 竹: '竹',
+  蟬: '蝉', 鶴: '鹤', 雁: '雁', 鶯: '莺', 燕: '燕', 龍: '龙', 虎: '虎', 獸: '兽', 蟲: '虫', 語: '语', 讀: '读',
+  誦: '诵', 講: '讲', 評: '评', 賞: '赏', 析: '析', 註: '注', 釋: '释', 義: '义', 典: '典', 故: '故', 成: '成',
+  歇: '歇', 後: '后', 語: '语', 對: '对', 聯: '联', 謎: '谜', 底: '底', 漢: '汉', 兜: '兜', 拆: '拆', 字: '字',
 }
 
 const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase('zh-CN').trim()
+const normalizeQuery = value => normalize(value).replace(/./g, ch => TRAD[ch] || ch)
+
+function readHistory() {
+  try {
+    const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]')
+    return Array.isArray(list) ? list.filter(x => typeof x === 'string' && x.trim()).slice(0, MAX_HISTORY) : []
+  } catch { return [] }
+}
+function saveHistory(query) {
+  const clean = String(query || '').trim().slice(0, 60)
+  if (!clean) return
+  state.history = [clean, ...state.history.filter(x => x !== clean)].slice(0, MAX_HISTORY)
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(state.history)) } catch {}
+  renderHistory()
+}
+function renderHistory() {
+  if (!historyEl) return
+  historyEl.replaceChildren()
+  const show = state.history.length > 0
+  historyEl.hidden = !show
+  if (clearHistoryBtn) clearHistoryBtn.hidden = !show
+  if (!show) return
+  const label = document.createElement('span')
+  label.className = 'search-history-label'
+  label.textContent = '最近搜索'
+  historyEl.append(label)
+  for (const q of state.history) {
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.dataset.historyQuery = q
+    btn.textContent = q
+    historyEl.append(btn)
+  }
+}
+
+// IndexedDB 分片缓存：按 meta.hash 失效，失败时静默退回内存缓存
+let dbPromise
+function openDb() {
+  if (!dbPromise) {
+    dbPromise = new Promise(resolve => {
+      try {
+        const req = indexedDB.open('diuci-search', 1)
+        req.onupgradeneeded = () => req.result.createObjectStore('shards')
+        req.onsuccess = () => resolve(req.result)
+        req.onerror = () => resolve(null)
+      } catch { resolve(null) }
+    })
+  }
+  return dbPromise
+}
+async function idbGet(key) {
+  const db = await openDb()
+  if (!db) return null
+  return new Promise(resolve => {
+    try {
+      const req = db.transaction('shards', 'readonly').objectStore('shards').get(key)
+      req.onsuccess = () => resolve(req.result || null)
+      req.onerror = () => resolve(null)
+    } catch { resolve(null) }
+  })
+}
+async function idbPut(key, value) {
+  const db = await openDb()
+  if (!db) return
+  try {
+    db.transaction('shards', 'readwrite').objectStore('shards').put(value, key)
+  } catch {}
+}
+
+async function loadMeta() {
+  if (state.meta) return state.meta
+  if (!loadMetaPromise) {
+    loadMetaPromise = fetch('/search-index.meta.json', { cache: 'no-cache' })
+      .then(res => {
+        if (!res.ok) throw new Error('搜索索引加载失败')
+        return res.json()
+      })
+      .then(meta => {
+        if (!meta || meta.version < 2 || !meta.shards) throw new Error('搜索索引版本过旧，请刷新重试')
+        state.meta = meta
+        return meta
+      })
+  }
+  return loadMetaPromise
+}
+
+async function fetchShard(site) {
+  const meta = await loadMeta()
+  const info = meta.shards[site]
+  if (!info) return []
+  const key = `${meta.hash}:${site}:${info.hash}`
+  const cached = await idbGet(key)
+  if (cached && Array.isArray(cached.items)) return cached.items
+  const url = `${meta.shardBase}${site}.json.gz?v=${info.hash}`
+  let payload
+  if ('DecompressionStream' in window) {
+    const response = await fetch(url)
+    if (!response.ok) throw new Error('搜索索引加载失败')
+    const stream = new Blob([await response.arrayBuffer()]).stream().pipeThrough(new DecompressionStream('gzip'))
+    payload = JSON.parse(await new Response(stream).text())
+  } else {
+    const response = await fetch(url.replace(/\.json\.gz/, '.json'))
+    if (!response.ok) throw new Error('搜索索引加载失败')
+    payload = await response.json()
+  }
+  const items = payload.items || []
+  idbPut(key, { items })
+  return items
+}
+
+function loadShard(site) {
+  if (!state.shards.has(site)) {
+    const promise = fetchShard(site).catch(err => {
+      state.shards.delete(site)
+      throw err
+    })
+    state.shards.set(site, promise)
+  }
+  return state.shards.get(site)
+}
+
+async function loadItems(site) {
+  const meta = await loadMeta()
+  const ids = site === 'all' ? Object.keys(meta.shards) : [site]
+  const lists = await Promise.all(ids.map(id => loadShard(id)))
+  return lists.flat()
+}
 
 function score(item, terms) {
   const title = normalize(item.t)
   const desc = normalize(item.d)
   const tags = normalize(item.k)
-  const site = normalize(state.data.siteNames[item.s])
+  const alias = normalize(item.a)
+  const site = normalize(state.meta?.shards ? Object.keys(state.meta.shards).includes(item.s) ? siteName(item.s) : '' : '')
   let total = 0
   for (const term of terms) {
-    if (!title.includes(term) && !desc.includes(term) && !tags.includes(term) && !site.includes(term)) return 0
-    if (title === term) total += 120
-    else if (title.startsWith(term)) total += 70
-    else if (title.includes(term)) total += 45
-    if (tags.includes(term)) total += 18
-    if (desc.includes(term)) total += 10
-    if (site.includes(term)) total += 8
+    if (!title.includes(term) && !desc.includes(term) && !tags.includes(term) && !alias.includes(term) && !site.includes(term)) return 0
+    if (title === term) total += 160
+    else if (title.startsWith(term)) total += 105
+    else if (title.includes(term)) total += 70
+    if (alias.includes(term)) total += 32
+    if (tags.includes(term)) total += 22
+    if (desc.includes(term)) total += 14
+    if (site.includes(term)) total += 10
   }
   return total
 }
 
-function resultNode(item) {
+function siteName(id) {
+  return state.meta?.siteNames?.[id] || id
+}
+
+function appendHighlighted(el, text, terms) {
+  const raw = String(text || '')
+  const lower = raw.toLowerCase()
+  const marks = []
+  for (const term of terms) {
+    if (!term) continue
+    let from = 0
+    while (from < lower.length) {
+      const idx = lower.indexOf(term, from)
+      if (idx < 0) break
+      marks.push([idx, idx + term.length])
+      from = idx + term.length
+    }
+  }
+  marks.sort((a, b) => a[0] - b[0] || b[1] - a[1])
+  let cursor = 0
+  let lastEnd = 0
+  for (const [start, end] of marks) {
+    if (start < lastEnd) continue
+    if (start > cursor) el.append(document.createTextNode(raw.slice(cursor, start)))
+    const mark = document.createElement('mark')
+    mark.textContent = raw.slice(start, end)
+    el.append(mark)
+    cursor = end
+    lastEnd = end
+  }
+  if (cursor < raw.length) el.append(document.createTextNode(raw.slice(cursor)))
+}
+
+function resultNode(item, index, terms) {
   const link = document.createElement('a')
   link.className = 'search-result'
   link.href = item.u
+  link.id = `search-result-${index}`
+  link.dataset.index = String(index)
+  link.setAttribute('role', 'option')
+  link.setAttribute('aria-selected', 'false')
   const top = document.createElement('div')
   top.className = 'result-top'
   const badge = document.createElement('span')
   badge.className = 'result-site'
-  badge.textContent = state.data.siteNames[item.s] || item.s
-  const title = document.createElement('div')
-  title.className = 'result-title'
-  title.textContent = item.t
+  badge.textContent = siteName(item.s)
   top.append(badge)
   if (item.lookup) {
     const lookup = document.createElement('span')
@@ -61,41 +234,94 @@ function resultNode(item) {
     lookup.textContent = '站内查找'
     top.append(lookup)
   }
+  const title = document.createElement('div')
+  title.className = 'result-title'
+  appendHighlighted(title, item.t, terms)
   top.append(title)
   const desc = document.createElement('p')
   desc.className = 'result-desc'
-  desc.textContent = item.d
+  appendHighlighted(desc, item.d, terms)
   link.append(top, desc)
+  link.addEventListener('click', () => saveHistory(state.query))
   return link
 }
 
-async function render() {
-  const status = document.getElementById('search-status')
-  const results = document.getElementById('search-results')
-  const empty = document.getElementById('search-empty')
-  const query = normalize(state.query)
-  results.replaceChildren()
-  empty.hidden = true
+function setActive(index) {
+  const links = [...resultsEl.querySelectorAll('.search-result')]
+  if (!links.length) { state.active = -1; return }
+  state.active = (index + links.length) % links.length
+  links.forEach((link, i) => {
+    const on = i === state.active
+    link.classList.toggle('is-active', on)
+    link.setAttribute('aria-selected', on ? 'true' : 'false')
+  })
+  const active = links[state.active]
+  active?.scrollIntoView({ block: 'nearest' })
+  input?.setAttribute('aria-activedescendant', active?.id || '')
+}
+
+async function runSearch() {
+  const seq = ++renderSeq
+  const query = normalizeQuery(state.query)
+  resultsEl.replaceChildren()
+  emptyEl.hidden = true
+  state.results = []
+  state.active = -1
+  if (summaryEl) summaryEl.textContent = ''
+  if (input) input.removeAttribute('aria-activedescendant')
   if (!query) {
-    status.textContent = '输入关键词开始搜索。'
+    statusEl.textContent = '输入关键词开始搜索，支持拼音、别名与繁简通搜。'
     return
   }
-  status.textContent = '正在搜索八个站点…'
+  statusEl.textContent = state.site === 'all' ? '正在搜索八个站点…' : `正在搜索${siteName(state.site)}…`
   try {
-    const data = await loadIndex()
+    const items = await loadItems(state.site)
+    if (seq !== renderSeq) return
     const terms = query.split(/\s+/).filter(Boolean)
-    const ranked = data.items
-      .filter(item => state.site === 'all' || item.s === state.site)
+    const siteOrder = Object.keys(state.meta.shards)
+    const ranked = items
       .map(item => ({ item, score: score(item, terms) }))
       .filter(row => row.score > 0)
-      .sort((a, b) => b.score - a.score || a.item.t.length - b.item.t.length)
+      .sort((a, b) => b.score - a.score
+        || siteOrder.indexOf(a.item.s) - siteOrder.indexOf(b.item.s)
+        || a.item.t.length - b.item.t.length
+        || a.item.t.localeCompare(b.item.t, 'zh-CN'))
     const total = ranked.length
-    const matches = ranked.slice(0, 60).map(row => row.item)
-    results.append(...matches.map(item => resultNode(item)))
-    status.textContent = matches.length ? `显示前 ${matches.length} 条，共 ${total} 条。` : '没有找到匹配内容。'
-    empty.hidden = matches.length > 0
+    const matches = ranked.slice(0, MAX_RESULTS).map(row => row.item)
+    state.results = matches
+    if (!matches.length) {
+      statusEl.textContent = '没有找到匹配内容。'
+      emptyEl.hidden = false
+      return
+    }
+    // 按站点分组，并在组内保留得分顺序
+    const groups = new Map()
+    for (const item of matches) {
+      if (!groups.has(item.s)) groups.set(item.s, [])
+      groups.get(item.s).push(item)
+    }
+    let flatIndex = 0
+    for (const [site, list] of groups) {
+      const section = document.createElement('section')
+      section.className = 'search-group'
+      section.setAttribute('aria-label', `${siteName(site)}结果`)
+      const heading = document.createElement('h2')
+      heading.className = 'search-group-title'
+      heading.textContent = `${siteName(site)} · ${list.length} 条`
+      const wrap = document.createElement('div')
+      wrap.className = 'search-group-list'
+      wrap.setAttribute('role', 'listbox')
+      wrap.setAttribute('aria-label', `${siteName(site)}搜索结果`)
+      for (const item of list) wrap.append(resultNode(item, flatIndex++, terms))
+      section.append(heading, wrap)
+      resultsEl.append(section)
+    }
+    statusEl.textContent = `共 ${total} 条，显示前 ${matches.length} 条。用 ↑ ↓ 选择，Enter 打开。`
+    if (summaryEl) summaryEl.textContent = [...groups.keys()].map(id => `${siteName(id)} ${groups.get(id).length}`).join(' · ')
   } catch (error) {
-    status.textContent = error.message || '搜索暂时不可用，请稍后再试。'
+    if (seq !== renderSeq) return
+    statusEl.textContent = error.message || '搜索暂时不可用，请稍后再试。'
+    emptyEl.hidden = false
   }
 }
 
@@ -108,39 +334,102 @@ function syncUrl() {
   history.replaceState(null, '', url)
 }
 
-const input = document.getElementById('global-q')
-const form = document.getElementById('global-search-form')
-state.query = new URLSearchParams(location.search).get('q') || ''
-state.site = new URLSearchParams(location.search).get('site') || 'all'
-input.value = state.query
-for (const button of document.querySelectorAll('[data-site]')) {
-  button.classList.toggle('on', button.dataset.site === state.site)
-  button.addEventListener('click', () => {
-    state.site = button.dataset.site
-    for (const item of document.querySelectorAll('[data-site]')) item.classList.toggle('on', item === button)
-    syncUrl()
-    render()
-  })
+function setSite(site) {
+  state.site = site
+  for (const button of document.querySelectorAll('[data-site]')) button.classList.toggle('on', button.dataset.site === site)
+  syncUrl()
+  runSearch()
 }
-for (const button of document.querySelectorAll('[data-query]')) {
-  button.addEventListener('click', () => {
-    state.query = button.dataset.query
-    input.value = state.query
-    syncUrl()
-    render()
-    input.focus()
-  })
-}
-input.addEventListener('input', () => {
-  state.query = input.value
+function setQuery(value, { submit = false } = {}) {
+  state.query = value
+  if (input) input.value = value
+  if (submit) saveHistory(value)
   syncUrl()
   clearTimeout(timer)
-  timer = setTimeout(render, 140)
-})
-form.addEventListener('submit', event => {
-  event.preventDefault()
-  state.query = input.value
-  syncUrl()
-  render()
-})
-render()
+  timer = setTimeout(runSearch, submit ? 0 : 140)
+}
+
+if (input && form) {
+  const params = new URLSearchParams(location.search)
+  state.query = params.get('q') || ''
+  const wanted = params.get('site') || 'all'
+  state.site = wanted
+  input.value = state.query
+  for (const button of document.querySelectorAll('[data-site]')) {
+    button.classList.toggle('on', button.dataset.site === state.site)
+    button.addEventListener('click', () => setSite(button.dataset.site))
+  }
+  for (const button of document.querySelectorAll('[data-query]')) {
+    button.addEventListener('click', () => {
+      setQuery(button.dataset.query, { submit: true })
+      input.focus()
+    })
+  }
+  if (historyEl) {
+    historyEl.addEventListener('click', event => {
+      const btn = event.target.closest?.('[data-history-query]')
+      if (!btn) return
+      setQuery(btn.dataset.historyQuery, { submit: true })
+      input.focus()
+    })
+  }
+  clearHistoryBtn?.addEventListener('click', () => {
+    state.history = []
+    try { localStorage.removeItem(HISTORY_KEY) } catch {}
+    renderHistory()
+  })
+  shareBtn?.addEventListener('click', async () => {
+    syncUrl()
+    try {
+      await navigator.clipboard.writeText(location.href)
+      statusEl.textContent = '已复制当前搜索链接。'
+    } catch {
+      statusEl.textContent = '复制失败，请直接复制地址栏链接。'
+    }
+  })
+  input.addEventListener('input', () => setQuery(input.value))
+  input.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown') { event.preventDefault(); if (state.results.length) setActive(state.active + 1) }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); if (state.results.length) setActive(state.active <= 0 ? state.results.length - 1 : state.active - 1) }
+    else if (event.key === 'Home' && event.ctrlKey) { event.preventDefault(); setActive(0) }
+    else if (event.key === 'End' && event.ctrlKey) { event.preventDefault(); setActive(state.results.length - 1) }
+    else if (event.key === 'Enter') {
+      if (state.active >= 0) {
+        event.preventDefault()
+        resultsEl.querySelectorAll('.search-result')[state.active]?.click()
+      } else {
+        saveHistory(input.value)
+      }
+    } else if (event.key === 'Escape') {
+      event.preventDefault()
+      setQuery('')
+      input.blur()
+    }
+  })
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    setQuery(input.value, { submit: true })
+  })
+  document.addEventListener('keydown', event => {
+    const target = event.target
+    const typing = target instanceof HTMLElement && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault()
+      input.focus()
+      input.select()
+    } else if (event.key === '/' && !typing) {
+      event.preventDefault()
+      input.focus()
+    }
+  })
+  renderHistory()
+  if (wanted && wanted !== 'all' && state.meta?.shards && !state.meta.shards[wanted]) {
+    // 未知站点回退全部
+    state.site = 'all'
+    for (const button of document.querySelectorAll('[data-site]')) button.classList.toggle('on', button.dataset.site === 'all')
+  }
+  loadMeta().then(meta => {
+    if (state.site !== 'all' && !meta.shards[state.site]) setSite('all')
+    else runSearch()
+  }).catch(() => runSearch())
+}

@@ -1,0 +1,7 @@
+{
+  "name": "diuci-core",
+  "slug": "diuci/diuci-core",
+  "status": "pushed",
+  "commit": "3eab25e1cfbbc4a0f1362284b0bac77c0fdb297a",
+  "summary": "[diff] local=32 upload=12 delete=0\n[commit] 3eab25e\n[ref] main -> 3eab25e\n[verify] remote blobs=32 local=32 mismatches=0 extra=0\nDONE diuci/diuci-core 3eab25e1cfbbc4a0f1362284b0bac77c0fdb297a"
+}

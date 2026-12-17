@@ -216,6 +216,11 @@ h2{font-family:var(--round);font-size:clamp(26px,3vw,36px);line-height:1.28;font
 
 /* 小纸条 */
 .note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-top:8px}
+.today-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.today-grid .note-card{min-height:220px;padding:24px 18px 18px}
+.today-grid .note-card:nth-child(4){rotate:.8deg;translate:0 6px}
+@media(max-width:980px){.today-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.today-grid{grid-template-columns:1fr}}
 .note-card{position:relative;display:flex;flex-direction:column;min-height:250px;padding:26px 24px 20px;background:var(--card-grad);border:1px solid var(--line);border-radius:6px 16px 8px 14px;color:var(--ink);text-decoration:none;box-shadow:0 14px 30px -26px rgba(36,31,26,.5);transition:transform .25s,box-shadow .25s}
 .note-card:nth-child(1){rotate:-1.2deg}
 .note-card:nth-child(2){rotate:1deg;translate:0 8px}

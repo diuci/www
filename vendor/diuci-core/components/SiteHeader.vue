@@ -17,6 +17,7 @@ onMounted(() => { cleanup = mountChrome() })
 </script>
 
 <template>
+  <a class="dc-skip-link" href="#main-content">跳到正文</a>
   <nav class="dc-nav" aria-label="全站导航">
     <div class="dc-nav-in">
       <a class="dc-brand" :href="current.href">
@@ -43,7 +44,7 @@ onMounted(() => { cleanup = mountChrome() })
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.search" /></svg>
         </button>
       </form>
-      <button id="menuBtn" class="dc-menu-btn" type="button" aria-expanded="false" aria-label="全部站点">
+      <button id="menuBtn" class="dc-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dcMenu" aria-label="全部站点">
         <svg class="i-bars" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.bars" /></svg>
         <svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.x" /></svg>
       </button>

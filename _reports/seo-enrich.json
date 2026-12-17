@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-17T00:46:43.006Z",
+  "report": [
+    {
+      "id": "home",
+      "pages": 34,
+      "patched": 0,
+      "ldAdded": 0,
+      "locAdded": 0,
+      "lastmodAdded": 0,
+      "ogMode": "existing",
+      "feedItems": 24
+    },
+    {
+      "id": "k12",
+      "pages": 1270,
+      "patched": 0,
+      "ldAdded": 0,
+      "locAdded": 0,
+      "lastmodAdded": 0,
+      "ogMode": "branded",
+      "feedItems": 30
+    },
+    {
+      "id": "ciju",
+      "pages": 2211,
+      "patched": 0,
+      "ldAdded": 0,
+      "locAdded": 0,
+      "lastmodAdded": 0,
+      "ogMode": "branded",
+      "feedItems": 30
+    },
+    {
+      "id": "jiagu",
+      "pages": 152,
+      "patched": 0,
+      "ldAdded": 0,
+      "locAdded": 0,
+      "lastmodAdded": 0,
+      "ogMode": "branded",
+      "feedItems": 30
+    },
+    {
+      "id": "lian",
+      "pages": 1,
+      "patched": 0,
+      "ldAdded": 0,
+      "locAdded": 0,
+      "lastmodAdded": 0,
+      "ogMode": "branded",
+      "feedItems": 1
+    },
+    {
+      "id": "handle",
+      "pages": 1,
+      "patched": 0,
+      "ldAdded": 0,
+      "locAdded": 0,
+      "lastmodAdded": 0,
+      "ogMode": "existing",
+      "feedItems": 1
+    },
+    {
+      "id": "zimi",
+      "pages": 608,
+      "patched": 0,
+      "ldAdded": 0,
+      "locAdded": 0,
+      "lastmodAdded": 0,
+      "ogMode": "branded",
+      "feedItems": 30
+    },
+    {
+      "id": "play",
+      "pages": 8,
+      "patched": 8,
+      "ldAdded": 1,
+      "locAdded": 0,
+      "lastmodAdded": 7,
+      "ogMode": "branded",
+      "feedItems": 6
+    }
+  ]
+}

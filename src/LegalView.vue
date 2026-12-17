@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import todayData from './today.json'
+const S: any = (todayData as any).stats || {}
+const fmtN = (n: any) => Number(n || 0).toLocaleString('en-US')
 const sourceLinks = [
   { name: '古诗文内容仓 PROVENANCE', href: 'https://github.com/diuci/chinese-language-k12/blob/main/PROVENANCE.md' },
   { name: '字谜来源目录', href: 'https://github.com/diuci/chinese-character-riddle/blob/main/docs/sources.md' },
@@ -11,7 +14,7 @@ const sourceLinks = [
 </script>
 
 <template>
-  <main class="legal-page dc-container">
+  <main class="legal-page dc-container" id="main-content" tabindex="-1">
     <header class="legal-hero">
       <span class="legal-kicker">全站统一说明</span>
       <h1>版权、来源与免责</h1>
@@ -42,7 +45,7 @@ const sourceLinks = [
           <tbody>
             <tr><td>古诗文、课文与古典字谜原文</td><td>按作者卒年、年代上限和逐篇证据判断公有领域</td><td>可自由使用；转载时仍建议标明出处</td></tr>
             <tr><td>本站原创注释、译文、赏析、拆联、字源解说与选篇编排</td><td>CC BY 4.0</td><td>复制、改编、商用须署名</td></tr>
-            <tr><td>积累馆（好词好句 / 歇后语 / 成语典故 / 名言警句 / 对联）</td><td>好词好句公开 6,217 条全部为 verified_public（5,917 条古典公版 + 300 条新产公版摘句），其余 1,993 条下架留档不上站；歇后语为民间口传整理；成语典故、名言、对联原文公版，自撰内容 CC BY 4.0</td><td>按条标注来源与许可；好词好句不展示未核验条目；权利人可联系处理</td></tr>
+            <tr><td>积累馆（好词好句 / 歇后语 / 成语典故 / 名言警句 / 对联）</td><td>好词好句公开 {{ fmtN(S.ciju) }} 条全部为 verified_public（{{ fmtN(S.cijuVerified) }} 条古典公版 + {{ S.cijuNewQuotes }} 条新产公版摘句），其余 {{ fmtN(S.cijuOffArchive) }} 条下架留档不上站；歇后语为民间口传整理；成语典故、名言、对联原文公版，自撰内容 CC BY 4.0</td><td>按条标注来源与许可；好词好句不展示未核验条目；权利人可联系处理</td></tr>
             <tr><td>甲骨卜辞与甲骨字形数据</td><td>卜辞按公有领域处理；字形、释义和图像按内容仓台账分别标注</td><td>第三方拓片、图像不使用网站默认许可覆盖</td></tr>
             <tr><td>主站、统一核心及大部分站点代码</td><td>MIT</td><td>保留各仓版权与许可声明</td></tr>
             <tr><td>字谜呈现层代码</td><td>CC BY 4.0</td><td>以 zimi-site 仓库 LICENSE 为准</td></tr>

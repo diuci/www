@@ -1,17 +1,51 @@
 <script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
 import { SiteHeader, SiteFooter, MobileTabBar } from '../vendor/diuci-core/components/index.mjs'
 import LegalView from './LegalView.vue'
 import SearchView from './SearchView.vue'
 import PillarView from './PillarView.vue'
+import MeView from './MeView.vue'
+import TopicsView from './TopicsView.vue'
+import todayData from './today.json'
 
-withDefaults(defineProps<{ legal?: boolean; search?: boolean; pillar?: string }>(), { legal: false, search: false, pillar: '' })
+withDefaults(defineProps<{ legal?: boolean; search?: boolean; pillar?: string; me?: boolean; topics?: boolean; topic?: string }>(), { legal: false, search: false, pillar: '', me: false, topics: false, topic: '' })
 
-const pillars = [
-  { id: 'xue', no: '01', mark: '学', name: '学语文', blurb: '读诗词', desc: '500 篇课内与课外古诗文，原文、注释、译文、赏析和背诵范围按学段排好，还配修辞、声律、文言词语与语言知识卡。', meta: '学语文 · k12.diuci.com', href: '/xue/' },
-  { id: 'zan', no: '02', mark: '攒', name: '积累馆', blurb: '说好句', desc: '6,217 条公版好词好句，加歇后语 500 条、成语典故 150 个、名言警句 200 条、对联 120 副；按场景、心情、地点、作者与节气收拾停当。', meta: '积累馆 · ciju.diuci.com', href: '/zan/' },
+// 今日四件事：按北京时间日期确定性挑选，无后端、无闪烁。
+function ymdCN() {
+  const d = new Date(Date.now() + 8 * 3600 * 1000)
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
+}
+const daySeed = ref(ymdCN())
+onMounted(() => { daySeed.value = ymdCN() })
+const todayItems = computed(() => {
+  const day = Math.floor(daySeed.value / 86400000)
+  const data = todayData as any
+  const q = data.quotes[day % data.quotes.length]
+  const poem = data.poems[day % data.poems.length]
+  const riddle = data.riddles[day % data.riddles.length]
+  const term = data.terms[day % data.terms.length]
+  const ling = data.lingzi[day % data.lingzi.length]
+  return [
+    { key: 'quote', label: '今日好句', text: q.quote, meta: `${q.author || '佚名'} ·《${q.title || ''}》`, href: q.url, action: '读原诗' },
+    { key: 'ling', label: '今日飞花令', text: `令字：${ling}`, meta: '60 秒内写出含这个字的诗句', href: `https://play.diuci.com/feihua/?zi=${encodeURIComponent(ling)}`, action: '去接令' },
+    { key: 'riddle', label: '今日字谜', text: riddle.title, meta: `${riddle.type} · 难度 ${riddle.difficulty}`, href: riddle.url, action: '猜一猜' },
+    day % 2 === 0
+      ? { key: 'term', label: '今日节气', text: term?.name || '二十四节气', meta: `${term?.season || ''} · ${term?.date || ''}`, href: term?.url || 'https://k12.diuci.com/jieqi/', action: '看三候' }
+      : { key: 'poem', label: '每日一诗', text: `《${poem.title}》`, meta: `${poem.dynasty || ''} ${poem.author || '佚名'}`.trim(), href: poem.url, action: '读全诗' }
+  ]
+})
+
+const stats: any = (todayData as any).stats || {}
+const fmtN = (n: any) => Number(n || 0).toLocaleString('en-US')
+const stage = stats.stages || {}
+const inClass = Number(stage['小学'] || 0) + Number(stage['初中'] || 0) + Number(stage['高中'] || 0)
+
+const pillars = computed(() => [
+  { id: 'xue', no: '01', mark: '学', name: '学语文', blurb: '读诗词', desc: `${stats.poems || 0} 篇课内与课外古诗文，原文、注释、译文、赏析和背诵范围按学段排好，还配修辞、声律、文言词语、诗人小传、词牌格律与蒙学文化专题。`, meta: '学语文 · k12.diuci.com', href: '/xue/' },
+  { id: 'zan', no: '02', mark: '攒', name: '积累馆', blurb: '说好句', desc: `${fmtN(stats.ciju)} 条公版好词好句，加歇后语 ${stats.xiehouyu} 条、成语典故 ${stats.chengyu} 个、名言警句 ${stats.mingyan} 条、对联 ${stats.duilian} 副；按场景、心情、地点、作者与节气收拾停当。`, meta: '积累馆 · ciju.diuci.com', href: '/zan/' },
   { id: 'dong', no: '03', mark: '懂', name: '懂汉字', blurb: '写汉字', desc: '画甲骨看字形来处，猜字谜拆开部件，再用汉兜练语感。', meta: '画甲骨 · 猜字谜 · 汉兜', href: '/dong/' },
-  { id: 'wan', no: '04', mark: '玩', name: '玩语文', blurb: '玩语文', desc: '连词成句把课文连起来，游戏乐园里月冕和更多文字游戏等着。', meta: '游戏乐园 · 连词成句', href: '/wan/' }
-]
+  { id: 'wan', no: '04', mark: '玩', name: '玩语文', blurb: '玩语文', desc: '连词成句把课文连起来，游戏乐园里有月冕、飞花令、成语接龙、歇后语配对、对联拼配与拆字合体。', meta: '游戏乐园 · 连词成句', href: '/wan/' }
+])
 
 const notes = [
   { type: '今日一句', text: '行到水穷处，坐看云起时。', meta: '王维 ·《终南别业》', href: '/search/?q=行到水穷处' },
@@ -19,31 +53,31 @@ const notes = [
   { type: '今日小挑战', text: '三过其门，打一个字。', meta: '先想一想，再去看谜底', href: 'https://zimi.diuci.com/' }
 ]
 
-const entries = [
+const entries = computed(() => [
   {
     id: 'xue', mark: '学', blurb: '读诗词', href: '/xue/',
     links: [
-      { label: '小学古诗文', note: '109 篇', href: 'https://k12.diuci.com/vol/小学/一年级上册' },
-      { label: '初中古诗文', note: '121 篇', href: 'https://k12.diuci.com/vol/初中/七年级上册' },
-      { label: '高中古诗文', note: '83 篇', href: 'https://k12.diuci.com/vol/高中/必修上册' },
-      { label: '课外名篇', note: '187 篇', href: 'https://k12.diuci.com/vol/课外/唐诗' },
+      { label: '小学古诗文', note: `${stage['小学'] || 0} 篇`, href: 'https://k12.diuci.com/vol/小学/一年级上册' },
+      { label: '初中古诗文', note: `${stage['初中'] || 0} 篇`, href: 'https://k12.diuci.com/vol/初中/七年级上册' },
+      { label: '高中古诗文', note: `${stage['高中'] || 0} 篇`, href: 'https://k12.diuci.com/vol/高中/必修上册' },
+      { label: '课外名篇', note: `${stage['课外'] || 0} 篇`, href: 'https://k12.diuci.com/vol/课外/唐诗' },
       { label: '文言词语与知识卡', note: '120 条', href: 'https://k12.diuci.com/wenyan/' }
     ]
   },
   {
     id: 'zan', mark: '攒', blurb: '说好句', href: '/zan/',
     links: [
-      { label: '歇后语', note: '500 条', href: 'https://ciju.diuci.com/xiehouyu/' },
-      { label: '成语典故', note: '150 个', href: 'https://ciju.diuci.com/chengyu/' },
-      { label: '名言警句', note: '200 条', href: 'https://ciju.diuci.com/mingyan/' },
-      { label: '对联库', note: '120 副', href: 'https://ciju.diuci.com/duilian/' },
+      { label: '歇后语', note: `${stats.xiehouyu || 0} 条`, href: 'https://ciju.diuci.com/xiehouyu/' },
+      { label: '成语典故', note: `${stats.chengyu || 0} 个`, href: 'https://ciju.diuci.com/chengyu/' },
+      { label: '名言警句', note: `${stats.mingyan || 0} 条`, href: 'https://ciju.diuci.com/mingyan/' },
+      { label: '对联库', note: `${stats.duilian || 0} 副`, href: 'https://ciju.diuci.com/duilian/' },
       { label: '每日好句 · 仿写', note: '今日一句', href: 'https://ciju.diuci.com/daily/' }
     ]
   },
   {
     id: 'dong', mark: '懂', blurb: '写汉字', href: '/dong/',
     links: [
-      { label: '画甲骨', note: '261 个甲骨字', href: 'https://jiagu.diuci.com/' },
+      { label: '画甲骨', note: `${stats.jiaguChars || 0} 个甲骨字`, href: 'https://jiagu.diuci.com/' },
       { label: '猜字谜', note: '每日一谜', href: 'https://zimi.diuci.com/' },
       { label: '汉兜', note: '三种玩法', href: 'https://handle.diuci.com/' },
       { label: '字里小知识：休', note: '看古文字', href: 'https://jiagu.diuci.com/' },
@@ -58,7 +92,14 @@ const entries = [
       { label: '游戏乐园', note: '游戏卡片中心', href: 'https://play.diuci.com/' }
     ]
   }
-]
+])
+
+const statPills = computed(() => [
+  { n: fmtN(stats.poems), t: '篇古诗文' },
+  { n: fmtN(stats.ciju), t: '条公版好句' },
+  { n: fmtN(stats.jiaguChars), t: '个甲骨字' },
+  { n: fmtN(stats.stories), t: '篇字源故事' },
+])
 
 const siteMap = [
   { href: 'https://k12.diuci.com/', label: '学语文', note: '读诗词' },
@@ -76,6 +117,8 @@ const siteMap = [
   <SiteHeader current-site="home" />
   <LegalView v-if="legal" />
   <SearchView v-else-if="search" />
+  <MeView v-else-if="me" />
+  <TopicsView v-else-if="topics || topic" :slug="topic" />
   <PillarView v-else-if="pillar" :pillar="pillar" />
   <template v-else>
     <header class="hero">
@@ -126,7 +169,7 @@ const siteMap = [
       </div>
     </header>
 
-    <main class="dc-page-in" id="main">
+    <main class="dc-page-in" id="main-content" tabindex="-1">
       <section class="sec pillars-section" id="pillars">
         <div class="wrap">
           <div class="section-heading split-heading">
@@ -147,15 +190,15 @@ const siteMap = [
       <section class="sec notes-section" id="today">
         <div class="wrap">
           <div class="section-heading split-heading">
-            <div><span class="sec-k">今 天 的 小 纸 条</span><h2>随便抽一张，看看写着什么</h2></div>
-            <p>一句诗、一个古文字、一个小谜题，都能让今天不太一样。</p>
+            <div><span class="sec-k">今 日 四 件 事</span><h2>每天四小步，<br>把语文慢慢攒起来</h2></div>
+            <p>按北京时间每天自动换一组：一句好句、一个飞花令、一则字谜，再加一首诗或一个节气。<a class="text-link" href="/topics/">24 个主题学习包 →</a> <a class="text-link" href="/me/">我的学习档案 →</a></p>
           </div>
-          <div class="note-grid">
-            <a v-for="note in notes" :key="note.type" :href="note.href" class="note-card">
+          <div class="note-grid today-grid">
+            <a v-for="note in todayItems" :key="note.key" :href="note.href" class="note-card">
               <span class="note-pin"></span>
-              <small>{{ note.type }}</small>
+              <small>{{ note.label }}</small>
               <p>{{ note.text }}</p>
-              <footer><span>{{ note.meta }}</span><b>打开看看 →</b></footer>
+              <footer><span>{{ note.meta }}</span><b>{{ note.action }} →</b></footer>
             </a>
           </div>
         </div>

@@ -1,0 +1,188 @@
+{
+  "generatedAt": "2026-12-17T00:33:14.760Z",
+  "datasets": [
+    {
+      "name": "积累馆·好词好句",
+      "file": "chinese-language-k12\\data\\ciju-public.json",
+      "count": 6217,
+      "missing": {
+        "source": 23,
+        "license": 0,
+        "note": 208
+      }
+    },
+    {
+      "name": "古诗文",
+      "file": "chinese-language-k12\\data\\poems.json",
+      "count": 800,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 800
+      }
+    },
+    {
+      "name": "成语典故",
+      "file": "chinese-language-k12\\data\\chengyu.json",
+      "count": 500,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "名言警句",
+      "file": "chinese-language-k12\\data\\mingyan.json",
+      "count": 500,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "歇后语",
+      "file": "chinese-language-k12\\data\\xiehouyu.json",
+      "count": 1000,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "对联",
+      "file": "chinese-language-k12\\data\\duilian.json",
+      "count": 200,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "节气",
+      "file": "chinese-language-k12\\data\\jieqi.json",
+      "count": 24,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "声律启蒙",
+      "file": "chinese-language-k12\\data\\shenglv.json",
+      "count": 30,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "文言词语",
+      "file": "chinese-language-k12\\data\\wenyan.json",
+      "count": 100,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "语言知识卡",
+      "file": "chinese-language-k12\\data\\grammar.json",
+      "count": 20,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "字词辨析",
+      "file": "chinese-language-k12\\data\\zibian.json",
+      "count": 60,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "字谜",
+      "file": "chinese-character-riddle\\data\\riddles.json",
+      "count": 500,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 500
+      }
+    },
+    {
+      "name": "灯谜",
+      "file": "chinese-character-riddle\\data\\lamps.json",
+      "count": 100,
+      "missing": {
+        "source": 100,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "汉字故事",
+      "file": "chinese-character-riddle\\data\\stories.json",
+      "count": 0,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      },
+      "error": "ENOENT: no such file or directory, open 'C:\\Users\\yuyan\\Desktop\\diuci\\chinese-character-riddle\\data\\stories.json'"
+    },
+    {
+      "name": "汉字字表",
+      "file": "chinese-character-riddle\\data\\characters.json",
+      "count": 0,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      },
+      "error": "ENOENT: no such file or directory, open 'C:\\Users\\yuyan\\Desktop\\diuci\\chinese-character-riddle\\data\\characters.json'"
+    },
+    {
+      "name": "甲骨文·字",
+      "file": "chinese-oracle-bone-script\\data\\characters.json",
+      "count": 0,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    },
+    {
+      "name": "甲骨文·故事",
+      "file": "chinese-oracle-bone-script\\data\\stories.json",
+      "count": 150,
+      "missing": {
+        "source": 0,
+        "license": 0,
+        "note": 0
+      }
+    }
+  ],
+  "ciju": {
+    "pieces": 6217,
+    "scenes": 272,
+    "emptyScenes": [],
+    "thinScenes": [],
+    "missing": {
+      "translation": 208,
+      "scene": 0,
+      "rights": 0
+    }
+  }
+}

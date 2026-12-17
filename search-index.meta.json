@@ -1,17 +1,69 @@
 {
-  "version": 1,
-  "count": 10153,
-  "hash": "ba3213758f704e511c9febab66700a024f685b8130a6d8605a9136db5ee10a66",
-  "bytes": 3236913,
-  "gzip": 767350,
+  "version": 2,
+  "count": 12009,
+  "hash": "45b8f0cdd345129d00ba4cce84daaade7e3ba915a196212bc578a298e1267aba",
+  "bytes": 4130763,
+  "gzip": 878508,
+  "shardBase": "/search/shards/",
+  "sourcesHash": "ce6a03f5eac7a2b460846315dfd8abefa2319ffbc56283244f0346df1dfa57dd",
   "sites": {
-    "home": 7,
-    "k12": 1086,
-    "ciju": 7196,
-    "jiagu": 363,
+    "home": 31,
+    "k12": 1387,
+    "ciju": 8426,
+    "jiagu": 413,
     "lian": 496,
-    "zimi": 354,
+    "zimi": 604,
     "handle": 645,
-    "play": 6
+    "play": 7
+  },
+  "shards": {
+    "home": {
+      "count": 31,
+      "bytes": 7843,
+      "gzip": 2340,
+      "hash": "95e88604ddb79bd4"
+    },
+    "k12": {
+      "count": 1387,
+      "bytes": 409596,
+      "gzip": 60878,
+      "hash": "738d4b8e9ca88b41"
+    },
+    "ciju": {
+      "count": 8426,
+      "bytes": 3177790,
+      "gzip": 739651,
+      "hash": "07581860e9a33301"
+    },
+    "jiagu": {
+      "count": 413,
+      "bytes": 95668,
+      "gzip": 14080,
+      "hash": "5e66247c00054683"
+    },
+    "lian": {
+      "count": 496,
+      "bytes": 144670,
+      "gzip": 22340,
+      "hash": "a52393cb70530113"
+    },
+    "zimi": {
+      "count": 604,
+      "bytes": 129021,
+      "gzip": 11143,
+      "hash": "1f241b60f2bbdad4"
+    },
+    "handle": {
+      "count": 645,
+      "bytes": 164417,
+      "gzip": 27382,
+      "hash": "72c9945bbc11f9df"
+    },
+    "play": {
+      "count": 7,
+      "bytes": 1783,
+      "gzip": 835,
+      "hash": "050834718a1d5c2a"
+    }
   }
 }

@@ -18,12 +18,13 @@
   --paper-2:#eae0cd;
   --ink:#241f1a;
   --ink-soft:#5b5147;
-  --ink-faint:#8a7f72;
-  --cinnabar:#c8442e;
-  --cinnabar-deep:#a33524;
-  --celadon:#5f8d7d;
+  --ink-faint:#6b6054;
+  --cinnabar:#b23a25;
+  --cinnabar-deep:#8d2c1d;
+  --celadon:#3f6e5e;
   --indigo:#3c5a78;
-  --gold:#c08a2e;
+  --gold:#8c5e16;
+  --dc-focus:#b23a25;
   --line:#d8cbb4;
   --shadow:0 2px 0 rgba(36,31,26,.06), 0 10px 24px -14px rgba(36,31,26,.2);
   --radius:16px;
@@ -68,6 +69,8 @@
   --tag-bg:rgba(36,31,26,.07);
   --grain-op:.5;
   --on-accent:#fdf8ee;
+  --dc-dur-fast:140ms;
+  --dc-dur:240ms;
   color-scheme:light;
 }
 
@@ -102,6 +105,7 @@ html.dark{
   --tag-bg:rgba(240,231,214,.09);
   --grain-op:.24;
   --on-accent:#1a1610;
+  --dc-focus:#f0a48f;
   color-scheme:dark;
 }
 

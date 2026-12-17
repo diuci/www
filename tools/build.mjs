@@ -11,7 +11,8 @@ const ORIGIN = 'https://diuci.com'
 const BRAND = '丢词夺理 · 大语文学习乐园'
 const OG_IMAGE = ORIGIN + '/assets/og-cover.png'
 const title = BRAND + '｜读诗词，写汉字，说好句，玩语文'
-const description = '丢词夺理 · 大语文学习乐园：读诗词、写汉字、说好句、玩语文。500 篇课内与课外古诗文、6,217 条公版好词好句、歇后语、成语典故、名言警句、对联，以及画甲骨、猜字谜、汉兜、连词成句、游戏乐园等中文学习站点。'
+const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'today.json'), 'utf8')).stats || {}
+const description = `丢词夺理 · 大语文学习乐园：读诗词、写汉字、说好句、玩语文。${S.poems} 篇课内与课外古诗文、${S.ciju} 条公版好词好句、歇后语、成语典故、名言警句、对联，以及画甲骨、猜字谜、汉兜、连词成句、游戏乐园等中文学习站点。`
 
 await build({
   root: ROOT,
@@ -112,11 +113,55 @@ const searchHtml = pageHtml({
 })
 writePage('search', searchHtml)
 
+const meDescription = '丢词夺理本地学习档案：汇总各站收藏、最近浏览与按 1/3/7 天间隔安排的复习队列，支持导出码导入导出，全部保存在本机浏览器，不上传服务器。'
+const meHtml = pageHtml({
+  appHtml: await render(false, false, '', true),
+  title: '我的学习档案',
+  description: meDescription,
+  canonical: ORIGIN + '/me/',
+  jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: '我的学习档案', url: ORIGIN + '/me/', inLanguage: 'zh-CN', description: meDescription }]
+})
+writePage('me', meHtml)
+
+// ---- 主题学习包 /topics/（24 个）
+const topicsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'topics.json'), 'utf8'))
+const topicPages = []
+{
+  const topicsDesc = '丢词夺理主题学习包：24 个语文主题，每个主题给出一条 15 分钟跨站学习顺序、六条站内链接和三道自测题。'
+  const listHtml = pageHtml({
+    appHtml: await render(false, false, '', false, true, ''),
+    title: '主题学习包 · 十五分钟学会一个主题',
+    description: topicsDesc,
+    canonical: ORIGIN + '/topics/',
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '主题学习包', url: ORIGIN + '/topics/', inLanguage: 'zh-CN', description: topicsDesc },
+      { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: topicsData.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${ORIGIN}/topics/${t.slug}/` })) }
+    ]
+  })
+  writePage('topics', listHtml)
+  topicPages.push({ loc: ORIGIN + '/topics/' })
+  for (const t of topicsData) {
+    const desc = `${t.title}主题学习包：${t.goal}`
+    const html = pageHtml({
+      appHtml: await render(false, false, '', false, false, t.slug),
+      title: `${t.title} · 主题学习包`,
+      description: desc,
+      canonical: `${ORIGIN}/topics/${t.slug}/`,
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${t.title}主题学习包`, description: desc, url: `${ORIGIN}/topics/${t.slug}/`, inLanguage: 'zh-CN', educationalLevel: t.stage, learningResourceType: '主题学习包', timeRequired: 'PT15M', isPartOf: { '@type': 'CollectionPage', name: '主题学习包', url: ORIGIN + '/topics/' } },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '首页', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '主题学习包', item: ORIGIN + '/topics/' }, { '@type': 'ListItem', position: 3, name: t.title, item: `${ORIGIN}/topics/${t.slug}/` }] }
+      ]
+    })
+    writePage(`topics/${t.slug}`, html)
+    topicPages.push({ loc: `${ORIGIN}/topics/${t.slug}/` })
+  }
+}
+
 const pillars = [
-  { id: 'xue', name: '学语文 · 读诗词', title: '学语文 · 读诗词｜' + BRAND, description: '学语文：313 篇课内必背 + 187 篇课外名篇古诗文，按学段与册次整理原文、注释、译文、赏析、背诵清单与 A4 打印版；另有修辞卡片、声律启蒙、名句主题、文言词语、语言知识卡与田字格字帖。' },
-  { id: 'zan', name: '积累馆 · 说好句', title: '积累馆 · 说好句｜' + BRAND, description: '积累馆：6,217 条公版好词好句，按场景、心情、地点、作者与二十四节气查找；另有歇后语 500 条、成语典故 150 个、名言警句 200 条、对联 120 副与每日好句仿写。每句标注作者、作品与年代，附使用建议与白话译文。' },
-  { id: 'dong', name: '懂汉字 · 写汉字', title: '懂汉字 · 写汉字｜' + BRAND, description: '懂汉字：画甲骨 261 个甲骨字描红临摹、猜字谜每日字谜与字谜工坊、汉兜四字词与诗句猜字，三个站点把汉字认清楚、写明白。' },
-  { id: 'wan', name: '玩语文 · 边玩边学', title: '玩语文 · 边玩边学｜' + BRAND, description: '玩语文：在游戏乐园挑战旗舰游戏月冕，在连词成句里把打乱的汉字连回课文；飞花令、成语接龙、歇后语配对、对联拼配陆续上新。' }
+  { id: 'xue', name: '学语文 · 读诗词', title: '学语文 · 读诗词｜' + BRAND, description: `学语文：${(S.stages?.小学||0)+(S.stages?.初中||0)+(S.stages?.高中||0)} 篇课内必背 + ${S.stages?.课外||0} 篇课外名篇古诗文，按学段与册次整理原文、注释、译文、赏析、背诵清单与 A4 打印版；另有修辞卡片、声律启蒙、名句主题、文言词语、语言知识卡、诗人小传、词牌格律与蒙学文化专题。` },
+  { id: 'zan', name: '积累馆 · 说好句', title: '积累馆 · 说好句｜' + BRAND, description: `积累馆：${S.ciju} 条公版好词好句，按场景、心情、地点、作者与二十四节气查找；另有歇后语 ${S.xiehouyu} 条、成语典故 ${S.chengyu} 个、名言警句 ${S.mingyan} 条、对联 ${S.duilian} 副与每日好句仿写。每句标注作者、作品与年代，附使用建议与白话译文。` },
+  { id: 'dong', name: '懂汉字 · 写汉字', title: '懂汉字 · 写汉字｜' + BRAND, description: `懂汉字：画甲骨 ${S.jiaguChars} 个甲骨字与 ${S.stories} 篇字源故事、猜字谜 ${S.riddles} 篇字谜与 ${S.lamps} 条灯谜、汉兜四字词与诗句猜字，三个站点把汉字认清楚、写明白。` },
+  { id: 'wan', name: '玩语文 · 边玩边学', title: '玩语文 · 边玩边学｜' + BRAND, description: '玩语文：在游戏乐园挑战旗舰游戏月冕、飞花令、成语接龙、歇后语配对、对联拼配与拆字合体，在连词成句里把打乱的汉字连回课文。' }
 ]
 const pillarPages = []
 for (const pillar of pillars) {
@@ -136,6 +181,6 @@ for (const pillar of pillars) {
 }
 
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), renderRobots({ origin: ORIGIN }))
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderSitemap([{ loc: ORIGIN + '/' }, ...pillarPages, { loc: ORIGIN + '/legal/' }, { loc: ORIGIN + '/search/' }]))
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderSitemap([{ loc: ORIGIN + '/' }, ...pillarPages, { loc: ORIGIN + '/legal/' }, { loc: ORIGIN + '/search/' }, { loc: ORIGIN + '/me/' }, ...topicPages]))
 const legalBytes = Buffer.byteLength(legalHtml), searchBytes = Buffer.byteLength(searchHtml)
 console.log(`[home] SSR 完成：首页 ${Buffer.byteLength(homeHtml)} 字节，四支柱页 ${pillarPages.length} 个，法律中心 ${legalBytes} 字节，搜索页 ${searchBytes} 字节`)
