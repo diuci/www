@@ -24,7 +24,7 @@ const stats = {
   stories: countOf('chinese-oracle-bone-script/data/stories.json', 'items'),
   riddles: riddles.length,
   lamps: lamps.length,
-  games: 6,
+  games: 9,
   cijuVerified: (() => { const d = read('chinese-language-k12/data/ciju-rights.json'); return (d.tiers && d.tiers.verified_public) || 0 })(),
   cijuNewQuotes: (() => { const d = read('chinese-language-k12/data/ciju-rights.json'); return d.newPublicQuotes || 0 })(),
   cijuOffArchive: (() => { const d = read('chinese-language-k12/data/ciju-rights.json'); return ((d.tiers && d.tiers.removed) || 0) + ((d.tiers && d.tiers.orphan) || 0) })(),

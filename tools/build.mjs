@@ -161,7 +161,7 @@ const pillars = [
   { id: 'xue', name: '学语文 · 读诗词', title: '学语文 · 读诗词｜' + BRAND, description: `学语文：${(S.stages?.小学||0)+(S.stages?.初中||0)+(S.stages?.高中||0)} 篇课内必背 + ${S.stages?.课外||0} 篇课外名篇古诗文，按学段与册次整理原文、注释、译文、赏析、背诵清单与 A4 打印版；另有修辞卡片、声律启蒙、名句主题、文言词语、语言知识卡、诗人小传、词牌格律与蒙学文化专题。` },
   { id: 'zan', name: '积累馆 · 说好句', title: '积累馆 · 说好句｜' + BRAND, description: `积累馆：${S.ciju} 条公版好词好句，按场景、心情、地点、作者与二十四节气查找；另有歇后语 ${S.xiehouyu} 条、成语典故 ${S.chengyu} 个、名言警句 ${S.mingyan} 条、对联 ${S.duilian} 副与每日好句仿写。每句标注作者、作品与年代，附使用建议与白话译文。` },
   { id: 'dong', name: '懂汉字 · 写汉字', title: '懂汉字 · 写汉字｜' + BRAND, description: `懂汉字：画甲骨 ${S.jiaguChars} 个甲骨字与 ${S.stories} 篇字源故事、猜字谜 ${S.riddles} 篇字谜与 ${S.lamps} 条灯谜、汉兜四字词与诗句猜字，三个站点把汉字认清楚、写明白。` },
-  { id: 'wan', name: '玩语文 · 边玩边学', title: '玩语文 · 边玩边学｜' + BRAND, description: '玩语文：在游戏乐园挑战旗舰游戏月冕、飞花令、成语接龙、歇后语配对、对联拼配与拆字合体，在连词成句里把打乱的汉字连回课文。' }
+  { id: 'wan', name: '玩语文 · 边玩边学', title: '玩语文 · 边玩边学｜' + BRAND, description: '玩语文：在游戏乐园挑战旗舰游戏月冕、飞花令、成语接龙、歇后语配对、对联拼配、拆字合体、诗词接句、成语找错字与偏旁拼字，在连词成句里把打乱的汉字连回课文。' }
 ]
 const pillarPages = []
 for (const pillar of pillars) {
