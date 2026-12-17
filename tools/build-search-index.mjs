@@ -203,7 +203,7 @@ const playXiehouyuCount = (xiehouyu.items || []).length
 const playDuilianCount = (duilian.items || []).length
 const playChengyuCount = (chengyu.items || []).length
 add('play', '遗失月冕：甲骨突围', '发射甲骨字弹，守住月冕庭院。', 'https://play.diuci.com/lost-moon/', '游戏 月冕 甲骨 字弹')
-add('play', '游戏乐园', '玩语文的游戏卡片中心：月冕、飞花令、成语接龙、歇后语配对、对联拼配、拆字六款游戏。', 'https://play.diuci.com/', '游戏 乐园 卡片')
+add('play', '游戏乐园', '玩语文的游戏卡片中心：月冕、飞花令、成语接龙、歇后语配对、对联拼配、拆字合体、诗词接句、成语找错字、偏旁拼字九款游戏。', 'https://play.diuci.com/', '游戏 乐园 卡片')
 add('play', '飞花令', '每日令字限时默写：60 秒内写出含令字的诗句，须出自站内诗文库，同一句不能重复。', 'https://play.diuci.com/feihua/', '游戏 飞花令 古诗词 默写 令字 每日')
 add('play', '成语接龙', `从 ${playChengyuCount}+ 条成语库里首尾相接，计时与连击挑战，答后看释义。`, 'https://play.diuci.com/chengyu/', '游戏 成语接龙 成语 连击 计时')
 add('play', '歇后语配对', `${playXiehouyuCount} 条歇后语四选一，前句配后句，答后显示简注。`, 'https://play.diuci.com/xiehouyu/', '游戏 歇后语 配对 四选一')
@@ -211,6 +211,18 @@ add('play', '对联拼配', `${playDuilianCount} 副对联四选一，上联配�
   try {
     const chaizi = readJson('play-site/src/data/games/chaizi.json')
     add('play', '拆字合体', `${chaizi.length} 条拆字、增损、会意字谜四选一，看谜面猜字，支持每日挑战与练习模式。`, 'https://play.diuci.com/chaizi/', '游戏 拆字 合体 字谜 四选一 每日')
+  } catch {}
+  try {
+    const jieju = readJson('play-site/src/data/games/jieju.json')
+    add('play', '诗词接句', `${jieju.length} 对诗句上句接下句，四选一补出原配下句，答后显示作者、朝代与原诗篇名。`, 'https://play.diuci.com/jieju/', '游戏 诗词 接句 补句 古诗 四选一')
+  } catch {}
+  try {
+    const cuozi = readJson('play-site/src/data/games/cuozi.json')
+    add('play', '成语找错字', `${cuozi.length} 组易错成语，四选一挑出没有错别字的正确写法，答后看辨析口诀。`, 'https://play.diuci.com/cuozi/', '游戏 成语 错别字 找错字 辨析 四选一')
+  } catch {}
+  try {
+    const pianpang = readJson('play-site/src/data/games/pianpang.json')
+    add('play', '偏旁拼字', `${pianpang.length} 组常用字部件，看两到三个偏旁合体，四选一选出正确整字，答后看结构与记忆提示。`, 'https://play.diuci.com/pianpang/', '游戏 偏旁 拼字 部件 合体 汉字 四选一')
   } catch {}
   try {
     const topics = readJson('_deploy/src/topics.json')
@@ -262,6 +274,7 @@ const SOURCE_FILES = [
   'chinese-language-k12/data/duilian.json', 'chinese-character-riddle/data/riddles.json', 'chinese-character-riddle/data/lamps.json',
   'chinese-oracle-bone-script/data/characters.json', 'chinese-oracle-bone-script/data/stories.json', 'lian-site/src/data/corpus.json',
   'handle-site/src/data/verse-pool.json',
+  'play-site/src/data/games/chaizi.json', 'play-site/src/data/games/jieju.json', 'play-site/src/data/games/cuozi.json', 'play-site/src/data/games/pianpang.json',
 ]
 const sourceDigest = crypto.createHash('sha256')
 for (const rel of SOURCE_FILES) {

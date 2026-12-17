@@ -14,6 +14,7 @@ const SOURCE_FILES = [
   'chinese-language-k12/data/duilian.json', 'chinese-character-riddle/data/riddles.json', 'chinese-character-riddle/data/lamps.json',
   'chinese-oracle-bone-script/data/characters.json', 'chinese-oracle-bone-script/data/stories.json', 'lian-site/src/data/corpus.json',
   'handle-site/src/data/verse-pool.json',
+  'play-site/src/data/games/chaizi.json', 'play-site/src/data/games/jieju.json', 'play-site/src/data/games/cuozi.json', 'play-site/src/data/games/pianpang.json',
 ]
 // 跨平台一致性：Git 检出在 Windows 为 CRLF、Linux 为 LF，文本 JSON 先统一行尾再算指纹。
 const digest = crypto.createHash('sha256')

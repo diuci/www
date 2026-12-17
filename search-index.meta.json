@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "count": 17563,
-  "hash": "8eeb8fc1fad9b0cf341a878f19d4d989400c2540584dc31889ff8e26d7f0699c",
-  "bytes": 5751422,
-  "gzip": 1118914,
+  "count": 17566,
+  "hash": "2b2d6ce944471bc2eec3e71609005b792da9096dd7393ec430bcdc75cb7ef4ad",
+  "bytes": 5752280,
+  "gzip": 1119207,
   "shardBase": "/search/shards/",
-  "sourcesHash": "c8e234c08676eec7ebde3210258a011c056a33da843251f6fd0c0dbbdcfd222d",
+  "sourcesHash": "6b9504430be865abf0a0536e45b2c9d00674187de9789647f14cdfa98885c2f2",
   "sites": {
     "home": 31,
     "k12": 3463,
@@ -14,7 +14,7 @@
     "lian": 1192,
     "zimi": 1304,
     "handle": 807,
-    "play": 7
+    "play": 10
   },
   "shards": {
     "home": {
@@ -60,10 +60,10 @@
       "hash": "97bc295c1135f30f"
     },
     "play": {
-      "count": 7,
-      "bytes": 1784,
-      "gzip": 836,
-      "hash": "6898905fee401a5b"
+      "count": 10,
+      "bytes": 2642,
+      "gzip": 1120,
+      "hash": "bff6bc19cf2cc243"
     }
   }
 }
