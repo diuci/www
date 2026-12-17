@@ -9,7 +9,13 @@ const vendor = path.join(ROOT, 'vendor', 'diuci-core')
 const problems = []
 
 function sha256(file) {
-  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+  let buf = fs.readFileSync(file)
+  // 文本按 LF 规范化后哈希：Windows 工作区 CRLF 与 Linux CI / Git 远端 LF 必须得到同一摘要
+  if (!buf.includes(0)) {
+    const text = buf.toString('utf8')
+    if (text.includes('\r\n')) buf = Buffer.from(text.replace(/\r\n/g, '\n'), 'utf8')
+  }
+  return crypto.createHash('sha256').update(buf).digest('hex')
 }
 
 function walk(dir) {

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-17T00:46:43.006Z",
+  "generatedAt": "2026-12-17T02:38:49.902Z",
   "report": [
     {
       "id": "home",
       "pages": 34,
       "patched": 0,
       "ldAdded": 0,
-      "locAdded": 0,
-      "lastmodAdded": 0,
+      "locAdded": 1,
+      "lastmodAdded": 33,
       "ogMode": "existing",
       "feedItems": 24
     },
@@ -74,10 +74,10 @@
     {
       "id": "play",
       "pages": 8,
-      "patched": 8,
-      "ldAdded": 1,
+      "patched": 0,
+      "ldAdded": 0,
       "locAdded": 0,
-      "lastmodAdded": 7,
+      "lastmodAdded": 0,
       "ogMode": "branded",
       "feedItems": 6
     }
