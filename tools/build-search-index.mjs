@@ -251,7 +251,9 @@ const SOURCE_FILES = [
 const sourceDigest = crypto.createHash('sha256')
 for (const rel of SOURCE_FILES) {
   const full = path.join(WORKSPACE, rel)
-  sourceDigest.update(rel).update('\0').update(fs.readFileSync(full)).update('\0')
+  // 跨平台一致性：文本 JSON 统一 CRLF → LF 再算指纹。
+  const body = fs.readFileSync(full).toString('utf8').replace(/\r\n/g, '\n')
+  sourceDigest.update(rel).update('\0').update(body).update('\0')
 }
 const sourcesHash = sourceDigest.digest('hex')
 const meta = { version: 2, count: items.length, hash, bytes: Buffer.byteLength(json), gzip: gz.length, shardBase: '/search/shards/', sourcesHash, sites: Object.fromEntries(Object.keys(labels).map(id => [id, shards[id].count])), shards }

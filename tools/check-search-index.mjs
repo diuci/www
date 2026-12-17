@@ -15,9 +15,11 @@ const SOURCE_FILES = [
   'chinese-oracle-bone-script/data/characters.json', 'chinese-oracle-bone-script/data/stories.json', 'lian-site/src/data/corpus.json',
   'handle-site/src/data/verse-pool.json',
 ]
+// 跨平台一致性：Git 检出在 Windows 为 CRLF、Linux 为 LF，文本 JSON 先统一行尾再算指纹。
 const digest = crypto.createHash('sha256')
 for (const rel of SOURCE_FILES) {
-  digest.update(rel).update('\0').update(fs.readFileSync(path.join(WORKSPACE, rel))).update('\0')
+  const body = fs.readFileSync(path.join(WORKSPACE, rel)).toString('utf8').replace(/\r\n/g, '\n')
+  digest.update(rel).update('\0').update(body).update('\0')
 }
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'search-index.meta.json'), 'utf8'))
 if (meta.sourcesHash !== digest.digest('hex')) {

@@ -5,7 +5,7 @@
   "bytes": 4121041,
   "gzip": 889998,
   "shardBase": "/search/shards/",
-  "sourcesHash": "ad14ad60924962361e303aed88f361d3e14808cbdf159ae61c4b7091e0eb1db0",
+  "sourcesHash": "219e490bfade7fae81d8751fca31f0c0f6c6c3eec7768bf8460900fee6a871ab",
   "sites": {
     "home": 31,
     "k12": 1387,
