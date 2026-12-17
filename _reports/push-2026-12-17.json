@@ -2,85 +2,115 @@
   {
     "name": "diuci-core",
     "slug": "diuci/diuci-core",
-    "status": "pushed",
-    "commit": "3eab25e1cfbbc4a0f1362284b0bac77c0fdb297a",
-    "summary": "[diff] local=32 upload=12 delete=0\n[commit] 3eab25e\n[ref] main -> 3eab25e\n[verify] remote blobs=32 local=32 mismatches=0 extra=0\nDONE diuci/diuci-core 3eab25e1cfbbc4a0f1362284b0bac77c0fdb297a"
+    "status": "verified",
+    "commit": "10db584e2333cb6db9b6bae195e95d07da69a1c7",
+    "ci_run": 49953663507,
+    "ci_conclusion": "success",
+    "note": "核心检查通过；跨平台核心哈希规范化（CRLF/LF）与灯谜配额、去重修复"
   },
   {
     "name": "_deploy",
     "slug": "diuci/www",
-    "status": "pushed",
-    "commit": "fa0b6f95400c52109f76e940b25b2a0717195ccd",
-    "summary": "[diff] local=146 upload=117 delete=0\n[commit] fa0b6f9\n[ref] main -> fa0b6f9\n[verify] remote blobs=146 local=146 mismatches=0 extra=0\nDONE diuci/www fa0b6f95400c52109f76e940b25b2a0717195ccd"
+    "status": "verified",
+    "commit": "85f0be8c18d76ca622d24913e4a5a33eefc525a4",
+    "ci_run": 49963463656,
+    "ci_conclusion": "success",
+    "pages_run": 49963461869,
+    "pages_conclusion": "success",
+    "note": "verify-deploy 全绿：搜索索引 12009 条 / 指纹 219e490bfade；CI 跨仓检出、LF 指纹、postbuild-seo 与离线注入全通过；线上复验 200"
   },
   {
     "name": "k12-site",
     "slug": "diuci/k12-site",
-    "status": "pushed",
-    "commit": "156617471b99ba5d85d5f9af2b8841277d972144",
-    "summary": "[diff] local=215 upload=180 delete=0\n[commit] 1566174\n[ref] main -> 1566174\n[verify] remote blobs=215 local=215 mismatches=0 extra=0\nDONE diuci/k12-site 156617471b99ba5d85d5f9af2b8841277d972144"
+    "status": "verified",
+    "commit": "97b58cb4aebb9ce7c801a8db664528c0014d446d",
+    "ci_run": 49960940990,
+    "ci_conclusion": "success",
+    "note": "800 篇古诗文重建（1272 HTML 页）；check-seo 跳过 offline.html；线上 / 与代表诗文页复验通过"
   },
   {
     "name": "ciju-site",
     "slug": "diuci/ciju-site",
-    "status": "pushed",
-    "commit": "a768445410712bc76bc137fd6419b87c3ffb463b",
-    "summary": "[diff] local=260 upload=20 delete=0\n[commit] a768445\n[ref] main -> a768445\n[verify] remote blobs=260 local=260 mismatches=0 extra=0\nDONE diuci/ciju-site a768445410712bc76bc137fd6419b87c3ffb463b"
+    "status": "verified",
+    "commit": "168856dc72952055b69f3248bd4285a635a00960",
+    "ci_run": 49961670849,
+    "ci_conclusion": "success",
+    "note": "workflow_dispatch 从最新内容仓重建；my-373 / my-314 / my-222 等名言新释义线上复验通过"
   },
   {
     "name": "jiagu-site",
     "slug": "diuci/jiagu-site",
-    "status": "pushed",
-    "commit": "8b294c7175616abf4b97528f8e9e149d4fb89f54",
-    "summary": "[diff] local=1457 upload=341 delete=2\n[commit] 8b294c7\n[ref] main -> 8b294c7\n[verify] remote blobs=1457 local=1457 mismatches=0 extra=0\nDONE diuci/jiagu-site 8b294c7175616abf4b97528f8e9e149d4fb89f54"
+    "status": "verified",
+    "commit": "5fd05d9d82d127aa182fe9ca8f2009dc464509fa",
+    "ci_run": 49953906660,
+    "ci_conclusion": "success",
+    "pages_run": 49953966417,
+    "pages_conclusion": "success",
+    "note": "deploy 提交 5fd05d9 为 branch Pages 发布根；构建部署 workflow 在 91ec945 上通过，线上 200"
   },
   {
     "name": "lian-site",
     "slug": "diuci/lian",
-    "status": "pushed",
-    "commit": "e68a5d08c7f53c9b6b9b46f66cc06643f6169155",
-    "summary": "[diff] local=74 upload=20 delete=0\n[commit] e68a5d0\n[ref] main -> e68a5d0\n[verify] remote blobs=74 local=74 mismatches=0 extra=0\nDONE diuci/lian e68a5d08c7f53c9b6b9b46f66cc06643f6169155"
+    "status": "verified",
+    "commit": "126d734579475637ba20867206f7f8474637dee9",
+    "ci_run": 49956619065,
+    "ci_conclusion": "success",
+    "note": "构建并部署连词成句通过；线上 200"
   },
   {
     "name": "handle-site",
     "slug": "diuci/handle",
-    "status": "pushed",
-    "commit": "39dc8ee966c1efbc0803027b398af6e1b58c4adb",
-    "summary": "[diff] local=183 upload=48 delete=0\n[commit] 39dc8ee\n[ref] main -> 39dc8ee\n[verify] remote blobs=183 local=183 mismatches=0 extra=0\nDONE diuci/handle 39dc8ee966c1efbc0803027b398af6e1b58c4adb"
+    "status": "verified",
+    "commit": "b6f1f6014617eb763070bf006ab38fde3f444455",
+    "ci_run": 49961696232,
+    "ci_conclusion": "success",
+    "note": "dispatch 重建（同步最新诗库）；线上 200"
   },
   {
     "name": "zimi-site",
     "slug": "diuci/zimi-site",
-    "status": "pushed",
-    "commit": "c095d79c052107f4988bd23759e8c6cec549abb5",
-    "summary": "[diff] local=517 upload=253 delete=777\n[commit] c095d79\n[ref] main -> c095d79\n[verify] remote blobs=517 local=517 mismatches=0 extra=0\nDONE diuci/zimi-site c095d79c052107f4988bd23759e8c6cec549abb5"
+    "status": "verified",
+    "commit": "9b7738a2cb6cd9854f2d2ffa3fa66253d2b9016b",
+    "ci_run": 49962442005,
+    "ci_conclusion": "success",
+    "pages_run": 49962525079,
+    "pages_conclusion": "success",
+    "note": "deploy workflow 在 e168127 上成功并回写部署提交 9b7738a（2070 文件，部署根已恢复）；线上首页与 /book/ 复验通过"
   },
   {
     "name": "play-site",
     "slug": "diuci/play-site",
-    "status": "pushed",
-    "commit": "09a5353909d2ea3c03e14df77a795a740e1c2435",
-    "summary": "[diff] local=81 upload=40 delete=0\n[commit] 09a5353\n[ref] main -> 09a5353\n[verify] remote blobs=81 local=81 mismatches=0 extra=0\nDONE diuci/play-site 09a5353909d2ea3c03e14df77a795a740e1c2435"
+    "status": "verified",
+    "commit": "4f7e050e6d6053c1fa7b86b3f34086288489cf9d",
+    "ci_run": 49954066798,
+    "ci_conclusion": "success",
+    "note": "构建并部署游戏乐园通过；线上 200"
   },
   {
     "name": "chinese-language-k12",
     "slug": "diuci/chinese-language-k12",
-    "status": "pushed",
-    "commit": "cc170bef5a0e06648766eb6ddcbc25bff2afba1a",
-    "summary": "[diff] local=15553 upload=1561 delete=0\n[commit] cc170be\n[ref] main -> cc170be\n[verify] remote blobs=15553 local=15553 mismatches=0 extra=0\nDONE diuci/chinese-language-k12 cc170bef5a0e06648766eb6ddcbc25bff2afba1a"
+    "status": "verified",
+    "commit": "fd0ac97807c2764c8833b031118624ee4b556a78",
+    "ci_run": 49959137028,
+    "ci_conclusion": "success",
+    "note": "校订扩展名言 300 条释义与 52 条引文；mingyan 全链路校验通过"
   },
   {
     "name": "chinese-character-riddle",
     "slug": "diuci/chinese-character-riddle",
-    "status": "pushed",
-    "commit": "756285f3a3ff51fe3a654c7ba07d5a371824f34e",
-    "summary": "[diff] local=632 upload=255 delete=0\n[commit] 756285f\n[ref] main -> 756285f\n[verify] remote blobs=632 local=632 mismatches=0 extra=0\nDONE diuci/chinese-character-riddle 756285f3a3ff51fe3a654c7ba07d5a371824f34e"
+    "status": "verified",
+    "commit": "134fe979a5e037a5055d0c678120f577324e4b59",
+    "ci_run": 49955447883,
+    "ci_conclusion": "success",
+    "note": "文本哈希规范化与 LF 输出（跨平台一致）"
   },
   {
     "name": "chinese-oracle-bone-script",
     "slug": "diuci/chinese-oracle-bone-script",
-    "status": "pushed",
+    "status": "verified",
     "commit": "a42c8cca78000c8ceb5ff8f2398b340db13ca3c9",
-    "summary": "[diff] local=969 upload=54 delete=0\n[commit] a42c8cc\n[ref] main -> a42c8cc\n[verify] remote blobs=969 local=969 mismatches=0 extra=0\nDONE diuci/chinese-oracle-bone-script a42c8cca78000c8ceb5ff8f2398b340db13ca3c9"
+    "ci_run": 49952161091,
+    "ci_conclusion": "success",
+    "note": "v1.1 出版级内容扩容与全站体验收口"
   }
 ]
