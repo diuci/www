@@ -1,5 +1,24 @@
-# diuci.com 首页 — 单文件页面，HTML 本身不缓存以保证更新立刻生效。
+# diuci.com — HTML 短缓存（始终复核），带哈希的静态资源长期不可变缓存。
 /*
   Cache-Control: public, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/search/shards/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/favicon.svg
+/og-cover.png
+/og-cover.svg
+  Cache-Control: public, max-age=86400
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Service-Worker-Allowed: /
+
+/search-index.meta.json
+  Cache-Control: public, max-age=300, must-revalidate

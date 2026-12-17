@@ -1,24 +1,28 @@
 <script setup lang="ts">
+import todayData from './today.json'
+const S: any = (todayData as any).stats || {}
+const fmtN = (n: any) => Number(n || 0).toLocaleString('en-US')
 const sourceLinks = [
   { name: '古诗文内容仓 PROVENANCE', href: 'https://github.com/diuci/chinese-language-k12/blob/main/PROVENANCE.md' },
-  { name: '字谜来源目录', href: 'https://github.com/diuci/chinese-character-riddle/blob/main/docs/sources.md' },
+  { name: '字谜内容仓 PROVENANCE', href: 'https://github.com/diuci/chinese-character-riddle/blob/main/PROVENANCE.md' },
   { name: '甲骨内容仓 PROVENANCE', href: 'https://github.com/diuci/chinese-oracle-bone-script/blob/main/PROVENANCE.md' },
-  { name: '汉兜上游 NOTICE', href: 'https://github.com/diuci/handle/blob/main/NOTICE' },
-  { name: '统一核心仓库', href: 'https://github.com/diuci/diuci-core' }
+  { name: '词典与转换表许可核验登记', href: 'https://github.com/diuci/chinese-language-k12/blob/main/docs/dictionary-license-review.md' },
+  { name: '好词好句版权判级报告', href: 'https://github.com/diuci/chinese-language-k12/blob/main/docs/ciju-rights.md' },
+  { name: '汉兜上游 NOTICE', href: 'https://github.com/diuci/handle/blob/main/NOTICE' }
 ]
 </script>
 
 <template>
-  <main class="legal-page dc-container">
+  <main class="legal-page dc-container" id="main-content" tabindex="-1">
     <header class="legal-hero">
       <span class="legal-kicker">全站统一说明</span>
       <h1>版权、来源与免责</h1>
-      <p>这里集中说明丢词夺理八个站点的内容来源、许可边界、数据使用和纠错方式。各站不再分散维护法律文本。</p>
-      <p class="legal-updated">最后更新：2026 年 11 月 29 日</p>
+      <p>这里集中说明丢词夺理 · 大语文学习乐园八个站点的内容来源、许可边界、数据使用和纠错方式。各站的版权、来源、隐私与免责说明以本页为准。</p>
+      <p class="legal-updated">最后更新：2026 年 12 月 17 日</p>
     </header>
 
     <nav class="legal-index" aria-label="法律中心目录">
-      <a href="#about">维护性质</a>
+      <a href="#about">站点性质</a>
       <a href="#rights">内容与代码许可</a>
       <a href="#sources">来源台账</a>
       <a href="#accuracy">准确性与使用边界</a>
@@ -27,9 +31,9 @@ const sourceLinks = [
     </nav>
 
     <section id="about" class="legal-section">
-      <h2>1. 维护性质</h2>
-      <p>丢词夺理（diuci.com）是面向中文学习与文字游戏的个人维护项目，包含学古诗、好词好句、画甲骨、连词、猜谜、汉兜和游戏乐园等站点。</p>
-      <p>本项目不是出版社、教材编写组、学校或教育机构，与人民教育出版社及任何第三方同名产品无关联。课文册次、课标篇目等标记只用于说明学习阶段，不代表官方推荐、授权或认证。</p>
+      <h2>1. 站点性质</h2>
+      <p>丢词夺理（diuci.com）是面向中文学习与文字游戏的站点集合，包含学语文、积累馆、画甲骨、连词成句、猜字谜、汉兜和游戏乐园等站点。</p>
+      <p>本站不是出版社、教材编写组、学校或教育机构，与人民教育出版社及任何第三方同名产品无关联。课文册次、课标篇目等标记只用于说明学习阶段，不代表官方推荐、授权或认证。</p>
     </section>
 
     <section id="rights" class="legal-section">
@@ -40,12 +44,12 @@ const sourceLinks = [
           <tbody>
             <tr><td>古诗文、课文与古典字谜原文</td><td>按作者卒年、年代上限和逐篇证据判断公有领域</td><td>可自由使用；转载时仍建议标明出处</td></tr>
             <tr><td>本站原创注释、译文、赏析、拆联、字源解说与选篇编排</td><td>CC BY 4.0</td><td>复制、改编、商用须署名</td></tr>
-            <tr><td>好词好句</td><td>逐条权利状态未全部核验，保留 license:null / rights:unverified</td><td>仅作短句检索与出处展示，不自动推定公有领域；权利人可联系处理</td></tr>
-            <tr><td>甲骨卜辞与甲骨字形数据</td><td>卜辞按公有领域处理；字形、释义和图像按内容仓台账分别标注</td><td>第三方拓片、图像不使用网站默认许可覆盖</td></tr>
+            <tr><td>积累馆（好词好句 / 歇后语 / 成语典故 / 名言警句 / 对联）</td><td>好词好句公开 {{ fmtN(S.ciju) }} 条全部为 verified_public（{{ fmtN(S.cijuVerified) }} 条古典公版 + {{ S.cijuNewQuotes }} 条公版诗文新编摘句，均摘自仓内公版古诗文），其余 {{ fmtN(S.cijuOffArchive) }} 条下架留档不上站；歇后语为民间口传整理；成语典故、名言、对联原文公版，自撰内容 CC BY 4.0</td><td>按条标注来源与许可；好词好句不展示未核验条目；权利人可联系处理</td></tr>
+            <tr><td>甲骨卜辞与甲骨字形数据</td><td>卜辞原文按公有领域处理；字形示意图与自撰释义为 CC BY 4.0；256 字原拓片来自 KLOBIP/OBIMD（CC BY 4.0），4 字参考图来自 Wikimedia Commons（公版 / CC0），1 字无原图、仅笔画渲染</td><td>第三方拓片与图像逐字标注来源，不使用网站默认许可覆盖</td></tr>
             <tr><td>主站、统一核心及大部分站点代码</td><td>MIT</td><td>保留各仓版权与许可声明</td></tr>
             <tr><td>字谜呈现层代码</td><td>CC BY 4.0</td><td>以 zimi-site 仓库 LICENSE 为准</td></tr>
-            <tr><td>汉兜上游代码与成语等第三方数据</td><td>MIT、Unicode License 等按来源分别适用</td><td>保留上游版权、数据来源和许可文件</td></tr>
-            <tr><td>遗失月冕</td><td>项目原创代码与程序化像素画面；甲骨字形来自内容仓</td><td>配乐 The Great Vacuum（totopben，Suno）按素材实际许可使用，二次分发前应核验</td></tr>
+            <tr><td>汉兜上游代码与成语等第三方数据</td><td>代码 MIT / Unicode License；繁简表为 MIT（tongwen-dict）；成语词形与读音上游权利未核验，已降级为无释义词形/读音并列入替换池</td><td>保留上游版权、数据来源和许可文件；不展示释义</td></tr>
+            <tr><td>遗失月冕</td><td>项目原创代码、程序化像素画面与 WebAudio 实时合成音效/配乐；甲骨字形数据来自内容仓</td><td>不加载外部音频或图片文件；甲骨字形按内容仓台账标注来源与许可</td></tr>
           </tbody>
         </table>
       </div>
@@ -58,7 +62,7 @@ const sourceLinks = [
       <ul class="legal-links">
         <li v-for="item in sourceLinks" :key="item.href"><a :href="item.href" target="_blank" rel="noopener">{{ item.name }}</a></li>
       </ul>
-      <p>主要第三方来源包括 chinese-poetry、Unicode Unihan、汉兜上游、chinese-xinhua 成语资料、甲骨内容仓及其登记的图像来源。教材与课标文件只用于篇目、册次和考试范围等事实性整理，不复制教材正文以外的受保护编排。</p>
+      <p>主要第三方来源包括 chinese-poetry、Unicode Unihan、汉兜上游、chinese-xinhua 成语资料、KLOBIP/OBIMD 与 Wikimedia Commons 甲骨拓片/参考图，以及各内容仓台账中逐条列明的来源。教材与课标文件只用于篇目、册次和考试范围等事实性整理，不复制教材正文以外的受保护编排。逐条来源、作者、许可与判定依据以各内容仓 PROVENANCE 和逐篇标注为准。</p>
     </section>
 
     <section id="accuracy" class="legal-section">
@@ -71,11 +75,11 @@ const sourceLinks = [
       <h2>5. 隐私与本地数据</h2>
       <ul>
         <li>不提供账号注册，不主动建立用户身份档案。</li>
-        <li>主题偏好通过 <code>dc-theme</code> Cookie 在 .diuci.com 子域间同步。</li>
-        <li>学习进度、游戏记录、设置和搜索历史保存在浏览器 localStorage；好词好句的检索数据缓存在 IndexedDB。</li>
-        <li>好词好句的 Service Worker 只缓存页面外壳与运行资源，不把语料数据放入浏览器长期追踪链路。</li>
+        <li>主题偏好通过 <code>dc-theme</code> Cookie 在 .diuci.com 子域间同步；收藏计数与最近浏览条目的标题、链接、时间通过 <code>dc-learn</code> Cookie 在子域间同步，用于显示“上次学到哪”。</li>
+        <li>学习进度、收藏、复习队列、游戏记录、设置和搜索历史保存在浏览器 localStorage；积累馆好词好句的检索数据缓存在 IndexedDB。</li>
+        <li>积累馆的 Service Worker 只缓存页面外壳、字体与脚本等运行资源，不用作访问追踪。</li>
         <li>“按你所在的地方找”只在你主动点击并授权后读取位置，距离计算在当前浏览器本地完成，不上传坐标。</li>
-        <li>本站不加载第三方统计脚本，也不把上述本地数据出售或用于广告定向。</li>
+        <li>本站不加载第三方统计、广告或追踪脚本，也不把上述本地数据上传到本站服务器或出售。</li>
       </ul>
     </section>
 
@@ -83,7 +87,7 @@ const sourceLinks = [
       <h2>6. 纠错与侵权通知</h2>
       <p>发现内容错误、出处疑点或权利问题，请发送邮件至 <a href="mailto:hi@diuci.com">hi@diuci.com</a>，或到对应内容仓提交 Issue。</p>
       <p>请写明具体站点、页面或篇目、你认为正确的内容、依据，以及你希望如何处理。核实后会更正、下架、补充授权或保留处理记录。</p>
-      <p class="legal-note">本页是项目运营与版权说明，不构成法律文件或法律意见。</p>
+      <p class="legal-note">本页是站点版权与使用说明，不构成法律文件或法律意见。</p>
     </section>
   </main>
 </template>

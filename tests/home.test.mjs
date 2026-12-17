@@ -8,13 +8,17 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
-test('主站静态 HTML 包含完整 SEO 和核心内容', () => {
+test('主站静态 HTML 包含新品牌、SEO 与四支柱内容', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
-  assert.match(html, /<title>丢词夺理 · 学古诗，找好句，玩中文<\/title>/)
-  assert.match(html, /rel="canonical" href="https:\/\/diuci.com\/"/)
+  assert.match(html, /<title>丢词夺理 · 大语文学习乐园｜读诗词，写汉字，说好句，玩语文<\/title>/)
+  assert.match(html, /rel="canonical" href="https:\/\/diuci\.com\/"/)
   assert.match(html, /application\/ld\+json/)
-  assert.match(html, /313 篇古诗文/)
-  assert.match(html, /7,910 条好词好句/)
+  assert.match(html, /读诗词，写汉字，说好句，玩语文/)
+  assert.match(html, /1200 篇课内与课外古诗文/)
+  assert.match(html, /6,337 条公版好词好句/)
+  for (const pillar of ['xue', 'zan', 'dong', 'wan']) assert.match(html, new RegExp(`href="/${pillar}/"`))
+  assert.match(html, /class="[^"]*pillar-card-xue[^"]*"/)
+  assert.match(html, /class="[^"]*pillar-card-wan[^"]*"/)
 })
 
 test('主站不包含旧游戏站入口', () => {
@@ -23,13 +27,36 @@ test('主站不包含旧游戏站入口', () => {
   assert.match(html, /https:\/\/play\.diuci\.com\//)
 })
 
+test('四个支柱落地页各有独立 SEO、外壳和高亮底栏', () => {
+  const pillars = [
+    { id: 'xue', tab: 'https://k12.diuci.com/', heading: '先把课本读厚' },
+    { id: 'zan', tab: 'https://ciju.diuci.com/', heading: '攒一句刚好懂你的话' },
+    { id: 'dong', tab: 'https://diuci.com/dong/', heading: '先弄懂它的来处' },
+    { id: 'wan', tab: 'https://diuci.com/wan/', heading: '玩着玩着就记住了' }
+  ]
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
+  for (const pillar of pillars) {
+    const file = path.join(ROOT, pillar.id, 'index.html')
+    assert.ok(fs.existsSync(file), `缺少 ${pillar.id}/index.html`)
+    const html = fs.readFileSync(file, 'utf8')
+    assert.match(html, new RegExp(`rel="canonical" href="https://diuci\\.com/${pillar.id}/"`))
+    assert.match(html, /class="dc-nav"/)
+    assert.match(html, /class="dc-foot"/)
+    assert.match(html, new RegExp(`<a class="(?:dc-tab on|on dc-tab)" href="${pillar.tab.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*aria-current="page"`))
+    assert.ok(html.includes(pillar.heading), `${pillar.id} 页缺少主标题 ${pillar.heading}`)
+    assert.ok(sitemap.includes(`<loc>https://diuci.com/${pillar.id}/</loc>`))
+    assert.ok(html.includes('href="/"'), `${pillar.id} 页缺少回首页链接`)
+  }
+})
+
 test('主站法律中心是独立静态页并进入 sitemap', () => {
   const legal = fs.readFileSync(path.join(ROOT, 'legal/index.html'), 'utf8')
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
   assert.match(legal, /rel="canonical" href="https:\/\/diuci\.com\/legal\/"/)
   assert.match(legal, /版权、来源与免责/)
   assert.match(legal, /隐私与本地数据/)
-  assert.match(legal, /rights:unverified/)
+  assert.match(legal, /verified_public/)
+  assert.match(legal, /大语文学习乐园/)
   assert.match(sitemap, /<loc>https:\/\/diuci\.com\/legal\/<\/loc>/)
 })
 
@@ -41,6 +68,7 @@ test('全站搜索页与八站索引完整', () => {
   const index = JSON.parse(json)
   assert.match(search, /rel="canonical" href="https:\/\/diuci\.com\/search\/"/)
   assert.match(search, /\/assets\/search\.js/)
+  assert.match(search, />积累馆</)
   assert.ok(meta.count > 9000)
   assert.equal(meta.count, index.count)
   assert.deepEqual(index.sites, ['home', 'k12', 'ciju', 'jiagu', 'lian', 'zimi', 'handle', 'play'])
@@ -48,11 +76,10 @@ test('全站搜索页与八站索引完整', () => {
   for (const site of index.sites) assert.ok(meta.sites[site] > 0)
 })
 
-test('移动底栏为八项且词句使用短标签', () => {
+test('移动底栏为五格且页脚保留八站全量', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
   const tabCount = [...html.matchAll(/class="([^"]*)"/g)].filter(match => match[1].split(/\s+/).includes('dc-tab')).length
-  assert.equal(tabCount, 8)
-  assert.match(html, />词句<\/span>/)
-  assert.match(html, />游戏<\/span>/)
-  assert.match(html, />好词好句<\/a>/)
+  assert.equal(tabCount, 5)
+  for (const label of ['首页', '学', '攒', '懂', '玩']) assert.ok(html.includes(`<span class="tx">${label}</span>`), `底栏缺少 ${label}`)
+  for (const label of ['学语文', '积累馆', '画甲骨', '连词成句', '猜字谜', '汉兜', '游戏乐园']) assert.ok(html.includes(`>${label}</a>`), `页脚缺少 ${label}`)
 })

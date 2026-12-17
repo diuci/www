@@ -1,5 +1,5 @@
 {
-  "version": "1.6.1",
+  "version": "1.8.1",
   "files": [
     "LICENSE",
     "components/MobileTabBar.vue",
@@ -14,6 +14,8 @@
     "render/static.mjs",
     "runtime/navigation.d.mts",
     "runtime/navigation.mjs",
+    "runtime/progress.d.mts",
+    "runtime/progress.mjs",
     "runtime/theme.d.mts",
     "runtime/theme.mjs",
     "styles/chrome.css",
