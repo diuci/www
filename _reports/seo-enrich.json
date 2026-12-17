@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T05:00:45.509Z",
+  "generatedAt": "2026-12-17T05:52:56.369Z",
   "report": [
     {
       "id": "home",
@@ -24,20 +24,20 @@
     {
       "id": "ciju",
       "pages": 2211,
-      "patched": 2211,
-      "ldAdded": 2210,
-      "locAdded": 2201,
-      "lastmodAdded": 10,
+      "patched": 0,
+      "ldAdded": 0,
+      "locAdded": 0,
+      "lastmodAdded": 0,
       "ogMode": "branded",
       "feedItems": 30
     },
     {
       "id": "jiagu",
       "pages": 152,
-      "patched": 152,
-      "ldAdded": 301,
+      "patched": 0,
+      "ldAdded": 0,
       "locAdded": 0,
-      "lastmodAdded": 152,
+      "lastmodAdded": 0,
       "ogMode": "branded",
       "feedItems": 30
     },
@@ -54,10 +54,10 @@
     {
       "id": "handle",
       "pages": 1,
-      "patched": 1,
+      "patched": 0,
       "ldAdded": 0,
       "locAdded": 0,
-      "lastmodAdded": 1,
+      "lastmodAdded": 0,
       "ogMode": "existing",
       "feedItems": 1
     },
@@ -74,10 +74,10 @@
     {
       "id": "play",
       "pages": 8,
-      "patched": 8,
-      "ldAdded": 1,
+      "patched": 0,
+      "ldAdded": 0,
       "locAdded": 0,
-      "lastmodAdded": 7,
+      "lastmodAdded": 0,
       "ogMode": "branded",
       "feedItems": 6
     }
