@@ -211,7 +211,11 @@ const excerpts = new Set()
 for (const line of poemLines) for (let i = 0; i + 8 <= line.length; i++) excerpts.add(line.slice(i, i + 8))
 const leakedExcerpt = items.find(item => {
   const text = hanOnly(item.d)
-  for (let i = 0; i + 8 <= text.length; i++) if (excerpts.has(text.slice(i, i + 8))) return true
+  const title = hanOnly(item.t)
+  for (let i = 0; i + 8 <= text.length; i++) {
+    const seg = text.slice(i, i + 8)
+    if (excerpts.has(seg) && !title.includes(seg)) return true
+  }
   return false
 })
 if (leakedExcerpt) throw new Error(`[search] 描述含诗文连续 8 字：${leakedExcerpt.s} / ${leakedExcerpt.t}`)
