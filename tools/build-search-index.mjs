@@ -55,11 +55,22 @@ add('home', '全站搜索', '一次搜索主站和七个分站的古诗文、词
 
 const poems = readJson('chinese-language-k12/data/poems.json').poems
 const EXCLUDED_POEM_IDS = new Set() // 秋瑾《满江红》已进入公版（1957 年底保护期届满），全站收录
+const seenPoemLines = new Set()
+const poemTitleExcerpts = new Set()
 for (const poem of poems) {
   if (EXCLUDED_POEM_IDS.has(poem.id)) continue
   const route = String(poem._path || '').replace(/\.md$/, '')
   const meta = [poem.author || '佚名', poem.dynasty, poem.stage, poem.volume, ...(poem.theme || []), ...(poem.tags || [])].filter(Boolean)
+  const poemTitleHan = hanOnly(poem.title)
+  for (let i = 0; i + 8 <= poemTitleHan.length; i++) poemTitleExcerpts.add(poemTitleHan.slice(i, i + 8))
   add('k12', poem.title, meta.join(' · '), `https://k12.diuci.com/${route}`, meta.join(' '))
+  // 首联/名句直达：搜一句诗也能直接落到原篇。只收首句成联且去重，避免把整库切碎成重复结果。
+  const firstCouplet = String((poem.linesPunct || [])[0] || '').trim()
+  if (firstCouplet && firstCouplet.length >= 8 && !seenPoemLines.has(firstCouplet)) {
+    seenPoemLines.add(firstCouplet)
+    const lineMeta = [poem.title, poem.author || '佚名', poem.dynasty, ...(poem.theme || [])].filter(Boolean)
+    add('k12', firstCouplet, `名句直达 · ${poem.author || '佚名'} · ${poem.dynasty || ''}`, `https://k12.diuci.com/${route}`, ['名句', '诗句', ...lineMeta].join(' '))
+  }
   for (const field of ['lines', 'linesPunct', 'fullLines', 'fullLinesPunct']) notePoem(poem[field])
 }
 add('k12', '背诵清单', '313 篇课内古诗文按学段、册次排列，适合查范围和做计划。', 'https://k12.diuci.com/recite', '背诵 清单 课文 小学 初中 高中')
@@ -214,7 +225,7 @@ const leakedExcerpt = items.find(item => {
   const title = hanOnly(item.t)
   for (let i = 0; i + 8 <= text.length; i++) {
     const seg = text.slice(i, i + 8)
-    if (excerpts.has(seg) && !title.includes(seg)) return true
+    if (excerpts.has(seg) && !title.includes(seg) && !poemTitleExcerpts.has(seg)) return true
   }
   return false
 })
@@ -263,3 +274,4 @@ const sourcesHash = sourceDigest.digest('hex')
 const meta = { version: 2, count: items.length, hash, bytes: Buffer.byteLength(json), gzip: gz.length, shardBase: '/search/shards/', sourcesHash, sites: Object.fromEntries(Object.keys(labels).map(id => [id, shards[id].count])), shards }
 fs.writeFileSync(path.join(ROOT, 'search-index.meta.json'), JSON.stringify(meta, null, 2) + '\n')
 console.log(`[search] ${items.length} 条，${Buffer.byteLength(json)} 字节，gzip ${gz.length} 字节；${Object.keys(shards).length} 个站点分片`)
+

@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "count": 16432,
-  "hash": "4645cc28114310e1b0fc2eae66aa3b98762b4cc5a072a853bcd30139e1694202",
-  "bytes": 5440803,
-  "gzip": 1062958,
+  "count": 17563,
+  "hash": "30ddacc3482a93c94eeed25f4acef835aa5699cd06ee55376ac6cc14c0295d3e",
+  "bytes": 5751422,
+  "gzip": 1118925,
   "shardBase": "/search/shards/",
-  "sourcesHash": "22fd1470c83375904de49b86ed9a4dd927a9bb6950e4a64df48ecfe3a06a8522",
+  "sourcesHash": "684e02bcd6f8090956054d7c71e8738caa6369c33b6ad52227c02038c22a85de",
   "sites": {
     "home": 31,
-    "k12": 2332,
+    "k12": 3463,
     "ciju": 10346,
     "jiagu": 413,
     "lian": 1192,
@@ -24,16 +24,16 @@
       "hash": "95e88604ddb79bd4"
     },
     "k12": {
-      "count": 2332,
-      "bytes": 679277,
-      "gzip": 100065,
-      "hash": "0d338d593801b299"
+      "count": 3463,
+      "bytes": 983879,
+      "gzip": 154231,
+      "hash": "68f35e793fa1b31b"
     },
     "ciju": {
       "count": 10346,
-      "bytes": 3816185,
-      "gzip": 850038,
-      "hash": "62c5ad5dd6d7a201"
+      "bytes": 3822202,
+      "gzip": 852187,
+      "hash": "517ca61bdfabb1d8"
     },
     "jiagu": {
       "count": 413,
