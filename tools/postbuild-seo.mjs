@@ -6,8 +6,10 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const ROOT = path.resolve(here, '../..')
 const DEPLOY = path.resolve(here, '..')
+// 本地仓库位于 diuci/_deploy，CI 检出目录本身即站点根；据此兼容两种布局。
+const parent = path.dirname(DEPLOY)
+const ROOT = fs.existsSync(path.join(parent, '_deploy')) && path.resolve(parent, '_deploy') === DEPLOY ? parent : DEPLOY
 const TODAY = new Date().toISOString().slice(0, 10)
 const EDGE = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const readJSON = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'))
@@ -103,7 +105,7 @@ function buildFeed(site) {
       const games = [['feihua', '飞花令'], ['chengyu', '成语接龙'], ['xiehouyu', '歇后语配对'], ['duilian', '对联拼配'], ['chaizi', '拆字合体'], ['lost-moon', '遗失月冕']]
       for (const [id, name] of games) add('play:' + id, `${site.origin}/${id}/`, name, `${name} · 打开就能玩的语文游戏`, now, ['游戏'])
     } else if (site.id === 'home') {
-      const topics = readJSON('_deploy/src/topics.json')
+      const topics = JSON.parse(fs.readFileSync(path.join(DEPLOY, 'src/topics.json'), 'utf8'))
       const list = Array.isArray(topics) ? topics : (topics.topics || topics.items || [])
       for (const t of list.slice(0, 30)) add('home:' + t.slug, `${site.origin}/topics/${t.slug}/`, `${t.title}主题学习包`, t.desc || t.title, now, ['主题学习包'])
       if (!list.length) add('home:root', site.origin + '/', '丢词夺理 · 大语文学习乐园', site.sub, now, ['首页'])

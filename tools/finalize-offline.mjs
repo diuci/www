@@ -7,9 +7,12 @@ import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const desk = path.resolve(here, '../..')
+const deployRoot = path.resolve(here, '..')
+// 本地仓库位于 diuci/_deploy，CI 检出目录本身即站点根；据此兼容两种布局。
+const parent = path.dirname(deployRoot)
+const desk = fs.existsSync(path.join(parent, '_deploy')) && path.resolve(parent, '_deploy') === deployRoot ? parent : deployRoot
 const sites = [
-  ['home', path.join(desk, '_deploy')],
+  ['home', deployRoot],
   ['k12', path.join(desk, 'k12-site/site/.vitepress/dist')],
   ['ciju', path.join(desk, 'ciju-site/www')],
   ['jiagu', path.join(desk, 'jiagu-site/app/dist')],
