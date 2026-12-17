@@ -102,7 +102,7 @@ function buildFeed(site) {
       const rs = readJSON('chinese-character-riddle/data/riddles.json').riddles.slice(0, 30)
       for (const r of rs) add('zimi:' + r.id, `${site.origin}/book/riddles/` + String(r.path || '').replace(/^riddles\//, '').replace(/\.md$/, ''), r.title, `${r.title}（${r.type || '字谜'} · 难度 ${r.difficulty || 1}）`, now, ['字谜'])
     } else if (site.id === 'play') {
-      const games = [['feihua', '飞花令'], ['chengyu', '成语接龙'], ['xiehouyu', '歇后语配对'], ['duilian', '对联拼配'], ['chaizi', '拆字合体'], ['lost-moon', '遗失月冕']]
+      const games = [['feihua', '飞花令'], ['chengyu', '成语接龙'], ['xiehouyu', '歇后语配对'], ['duilian', '对联拼配'], ['chaizi', '拆字合体'], ['jieju', '诗词接句'], ['cuozi', '成语找错字'], ['lost-moon', '遗失月冕']]
       for (const [id, name] of games) add('play:' + id, `${site.origin}/${id}/`, name, `${name} · 打开就能玩的语文游戏`, now, ['游戏'])
     } else if (site.id === 'home') {
       const topics = JSON.parse(fs.readFileSync(path.join(DEPLOY, 'src/topics.json'), 'utf8'))
@@ -118,8 +118,11 @@ function buildFeed(site) {
   return { version: 'https://jsonfeed.org/version/1.1', title: `${site.name} · 丢词夺理`, home_page_url: site.origin + '/', feed_url: `${site.origin}/feed.json`, description: site.sub, language: 'zh-CN', items: items.slice(0, 30) }
 }
 
+const ONLY = (() => { const i = process.argv.indexOf('--only'); return i > 0 ? process.argv[i + 1] : '' })()
+
 const report = []
 for (const site of SITES) {
+  if (ONLY && site.id !== ONLY) continue
   if (!fs.existsSync(site.dist)) { report.push({ id: site.id, skipped: 'dist 不存在' }); continue }
   let ogMode = 'existing'
   try { ogMode = makeOg(site) } catch (e) { ogMode = 'failed: ' + e.message }
