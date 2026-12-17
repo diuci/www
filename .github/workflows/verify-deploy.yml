@@ -19,6 +19,35 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@v5
 
+      # 主站构建与搜索索引一致性校验要读取内容真源与兄弟站快照（本地为同级目录）；
+      # CI 里先检出到 .deps，再在同级 WORKSPACE 建立同名软链，保持与本地路径一致。
+      - name: 检出内容真源与兄弟站快照
+        uses: actions/checkout@v5
+        with:
+          repository: diuci/chinese-language-k12
+          path: .deps/chinese-language-k12
+      - uses: actions/checkout@v5
+        with:
+          repository: diuci/chinese-character-riddle
+          path: .deps/chinese-character-riddle
+      - uses: actions/checkout@v5
+        with:
+          repository: diuci/chinese-oracle-bone-script
+          path: .deps/chinese-oracle-bone-script
+      - uses: actions/checkout@v5
+        with:
+          repository: diuci/lian
+          path: .deps/lian-site
+      - uses: actions/checkout@v5
+        with:
+          repository: diuci/handle
+          path: .deps/handle-site
+      - name: 建立同级目录软链
+        run: |
+          for d in chinese-language-k12 chinese-character-riddle chinese-oracle-bone-script lian-site handle-site; do
+            ln -sfn "$GITHUB_WORKSPACE/.deps/$d" "$GITHUB_WORKSPACE/../$d"
+          done
+
       - name: 安装 Node.js
         uses: actions/setup-node@v4
         with:
