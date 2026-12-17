@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-17T05:52:56.369Z",
+  "generatedAt": "2026-12-17T06:29:57.269Z",
   "report": [
     {
       "id": "home",
       "pages": 34,
       "patched": 0,
       "ldAdded": 0,
-      "locAdded": 1,
-      "lastmodAdded": 33,
+      "locAdded": 0,
+      "lastmodAdded": 0,
       "ogMode": "existing",
       "feedItems": 24
     },
     {
       "id": "k12",
       "pages": 1270,
-      "patched": 1270,
-      "ldAdded": 1079,
+      "patched": 0,
+      "ldAdded": 0,
       "locAdded": 0,
-      "lastmodAdded": 1263,
+      "lastmodAdded": 0,
       "ogMode": "branded",
       "feedItems": 30
     },
@@ -44,10 +44,10 @@
     {
       "id": "lian",
       "pages": 1,
-      "patched": 1,
+      "patched": 0,
       "ldAdded": 0,
       "locAdded": 0,
-      "lastmodAdded": 1,
+      "lastmodAdded": 0,
       "ogMode": "branded",
       "feedItems": 1
     },
@@ -64,20 +64,20 @@
     {
       "id": "zimi",
       "pages": 608,
-      "patched": 608,
-      "ldAdded": 1107,
-      "locAdded": 603,
-      "lastmodAdded": 5,
+      "patched": 0,
+      "ldAdded": 0,
+      "locAdded": 0,
+      "lastmodAdded": 0,
       "ogMode": "branded",
       "feedItems": 30
     },
     {
       "id": "play",
       "pages": 8,
-      "patched": 0,
-      "ldAdded": 0,
+      "patched": 8,
+      "ldAdded": 1,
       "locAdded": 0,
-      "lastmodAdded": 0,
+      "lastmodAdded": 7,
       "ogMode": "branded",
       "feedItems": 6
     }
