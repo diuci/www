@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:56:25.466Z",
+  "generatedAt": "2026-12-17T05:00:45.509Z",
   "report": [
     {
       "id": "home",
@@ -14,70 +14,70 @@
     {
       "id": "k12",
       "pages": 1270,
-      "patched": 0,
-      "ldAdded": 0,
+      "patched": 1270,
+      "ldAdded": 1079,
       "locAdded": 0,
-      "lastmodAdded": 0,
+      "lastmodAdded": 1263,
       "ogMode": "branded",
       "feedItems": 30
     },
     {
       "id": "ciju",
       "pages": 2211,
-      "patched": 0,
-      "ldAdded": 0,
-      "locAdded": 0,
-      "lastmodAdded": 0,
+      "patched": 2211,
+      "ldAdded": 2210,
+      "locAdded": 2201,
+      "lastmodAdded": 10,
       "ogMode": "branded",
       "feedItems": 30
     },
     {
       "id": "jiagu",
       "pages": 152,
-      "patched": 0,
-      "ldAdded": 0,
+      "patched": 152,
+      "ldAdded": 301,
       "locAdded": 0,
-      "lastmodAdded": 0,
+      "lastmodAdded": 152,
       "ogMode": "branded",
       "feedItems": 30
     },
     {
       "id": "lian",
       "pages": 1,
-      "patched": 0,
+      "patched": 1,
       "ldAdded": 0,
       "locAdded": 0,
-      "lastmodAdded": 0,
+      "lastmodAdded": 1,
       "ogMode": "branded",
       "feedItems": 1
     },
     {
       "id": "handle",
       "pages": 1,
-      "patched": 0,
+      "patched": 1,
       "ldAdded": 0,
       "locAdded": 0,
-      "lastmodAdded": 0,
+      "lastmodAdded": 1,
       "ogMode": "existing",
       "feedItems": 1
     },
     {
       "id": "zimi",
       "pages": 608,
-      "patched": 0,
-      "ldAdded": 0,
-      "locAdded": 0,
-      "lastmodAdded": 0,
+      "patched": 608,
+      "ldAdded": 1107,
+      "locAdded": 603,
+      "lastmodAdded": 5,
       "ogMode": "branded",
       "feedItems": 30
     },
     {
       "id": "play",
       "pages": 8,
-      "patched": 0,
-      "ldAdded": 0,
+      "patched": 8,
+      "ldAdded": 1,
       "locAdded": 0,
-      "lastmodAdded": 0,
+      "lastmodAdded": 7,
       "ogMode": "branded",
       "feedItems": 6
     }

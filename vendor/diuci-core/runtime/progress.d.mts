@@ -26,3 +26,5 @@ export function saveArchive(archive: any): any
 export function mergeArchive(archive: any, decoded: any): any
 export function clearProgress(site: string): ProgressState
 export function bindFavoriteButtons(root?: Document | Element, site?: string): () => void
+export function bindLearning(root?: Document | Element, site?: string, options?: { recordVisit?: boolean }): () => void
+

@@ -376,7 +376,7 @@ function syncFavoriteButton(button, added) {
 }
 
 /** 为 [data-dc-fav] 按钮接入收藏，可在任意站点反复调用（幂等）。 */
-export function bindFavoriteButtons(root = document, site = 'home') {
+function _legacyDirectFavorite(root = document, site = 'home') {
   if (!root || typeof root.querySelectorAll !== 'function') return () => {}
   const buttons = [...root.querySelectorAll('[data-dc-fav]')]
   if (!buttons.length) return () => {}
@@ -405,3 +405,101 @@ export function bindFavoriteButtons(root = document, site = 'home') {
   }
   return () => cleanups.forEach(fn => fn())
 }
+function parseItemAttr(el, attr) {
+  try {
+    const parsed = JSON.parse(el.getAttribute(attr) || '{}')
+    return parsed && parsed.id ? cleanItem(parsed) : null
+  } catch (e) {
+    return null
+  }
+}
+
+function syncStateButton(button, pressed, kind) {
+  button.setAttribute('aria-pressed', pressed ? 'true' : 'false')
+  button.classList.toggle('is-on', pressed)
+  const label = button.querySelector(`[data-dc-${kind}-label]`)
+  const onText = kind === 'fav' ? '已收藏' : '已标复习'
+  const offText = kind === 'fav' ? '收藏' : '要复习'
+  if (label) label.textContent = pressed ? onText : offText
+  else if (button.hasAttribute(`data-dc-${kind}-text`)) button.textContent = pressed ? onText : offText
+}
+
+function readLearningItem(button, kind) {
+  let item = parseItemAttr(button, `data-dc-${kind}`)
+  if (item && item.id) return item
+  const host = button.closest('[data-dc-fav], [data-dc-review], [data-dc-learning]')
+  if (!host) return null
+  for (const attr of ['data-dc-fav', 'data-dc-review', 'data-dc-learning']) {
+    item = parseItemAttr(host, attr)
+    if (item && item.id) return item
+  }
+  return null
+}
+
+/** 统一接入收藏 / 标记复习 / 最近浏览。对整页与后续动态插入的节点都生效（事件委托）。 */
+export function bindLearning(root = document, site = 'home', { recordVisit = true } = {}) {
+  if (!root || typeof root.querySelectorAll !== 'function') return () => {}
+  const domain = normalizeSite(site)
+  const sync = () => {
+    const state = loadProgress(domain)
+    root.querySelectorAll('[data-dc-fav]').forEach(button => {
+      const item = readLearningItem(button, 'fav')
+      if (!item) return
+      syncStateButton(button, !!state.favorites[itemKey(item.type, item.id)], 'fav')
+    })
+    root.querySelectorAll('[data-dc-review]').forEach(button => {
+      const item = readLearningItem(button, 'review')
+      if (!item) return
+      syncStateButton(button, !!state.reviews[itemKey(item.type, item.id)], 'review')
+    })
+  }
+  const announce = button => {
+    const text = button.getAttribute('aria-label') || button.textContent || ''
+    try { window.dispatchEvent(new CustomEvent('dc:toast', { detail: { message: text } })) } catch (e) {}
+  }
+  const onClick = event => {
+    const fav = event.target.closest?.('[data-dc-fav]')
+    const review = event.target.closest?.('[data-dc-review]')
+    if (fav && root.contains(fav)) {
+      const item = readLearningItem(fav, 'fav')
+      if (!item) return
+      event.preventDefault()
+      const res = toggleFavorite(domain, item)
+      if (res.added) recordRecent(domain, item)
+      sync()
+      announce(fav)
+    } else if (review && root.contains(review)) {
+      const item = readLearningItem(review, 'review')
+      if (!item) return
+      event.preventDefault()
+      const res = toggleReview(domain, item)
+      if (res.added) recordRecent(domain, item)
+      sync()
+      announce(review)
+    }
+  }
+  if (!root.__dcLearningBound) {
+    root.__dcLearningBound = new WeakSet()
+  }
+  if (!root.__dcLearningBound.has(document)) {
+    root.__dcLearningBound.add(document)
+    document.addEventListener('click', onClick)
+    window.addEventListener('dc:progress', sync)
+    window.addEventListener('storage', sync)
+  }
+  // 记录页级最近浏览（由模板声明主条目，避免把列表页所有卡片都记进去）
+  if (recordVisit && typeof document !== 'undefined') {
+    const host = document.querySelector('[data-dc-learning]')
+    const item = host ? parseItemAttr(host, 'data-dc-learning') : null
+    if (item) recordRecent(domain, item)
+  }
+  sync()
+  return sync
+}
+
+/** 兼容旧调用：纯收藏按钮绑定，内部复用统一委托逻辑。 */
+export function bindFavoriteButtonsLegacy(root = document, site = 'home') {
+  return bindLearning(root, site, { recordVisit: false })
+}
+
+export function bindFavoriteButtons(root = document, site = 'home') { return bindLearning(root, site, { recordVisit: false }) }

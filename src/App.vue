@@ -239,7 +239,7 @@ const siteMap = [
       <section class="sec about-section" id="about">
         <div class="wrap about-line">
           <div><span class="sec-k">给 家 长 和 老 师</span><h2>内容有出处，使用有边界。</h2></div>
-          <p>本站由个人维护，不是出版社或学校。来源、许可、隐私和免责统一放在法律中心。</p>
+          <p>本站不是出版社、学校或教育机构。内容来源、许可、隐私与免责统一放在法律中心。</p>
           <a class="text-link" href="/legal/">查看法律中心 <span>→</span></a>
         </div>
       </section>
