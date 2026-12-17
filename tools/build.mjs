@@ -180,7 +180,10 @@ for (const pillar of pillars) {
   pillarPages.push({ loc: canonical })
 }
 
+const learnManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'learn-pages.json'), 'utf8'))
+const learnPages = (learnManifest.urls || []).map((slug) => ({ loc: ORIGIN + slug }))
+const extraPages = learnPages
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), renderRobots({ origin: ORIGIN }))
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderSitemap([{ loc: ORIGIN + '/' }, ...pillarPages, { loc: ORIGIN + '/legal/' }, { loc: ORIGIN + '/search/' }, { loc: ORIGIN + '/me/' }, ...topicPages]))
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderSitemap([{ loc: ORIGIN + '/' }, ...pillarPages, { loc: ORIGIN + '/legal/' }, { loc: ORIGIN + '/search/' }, { loc: ORIGIN + '/me/' }, ...topicPages, ...extraPages]))
 const legalBytes = Buffer.byteLength(legalHtml), searchBytes = Buffer.byteLength(searchHtml)
 console.log(`[home] SSR 完成：首页 ${Buffer.byteLength(homeHtml)} 字节，四支柱页 ${pillarPages.length} 个，法律中心 ${legalBytes} 字节，搜索页 ${searchBytes} 字节`)

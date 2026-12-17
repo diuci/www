@@ -36,7 +36,8 @@ function walk(dir, out = [], depth = 0) {
 
 const stamp = new Date().toISOString().slice(0, 10)
 let total = 0
-for (const [id, dist] of sites) {
+const activeSites = process.argv.includes('--home') ? sites.slice(0, 1) : sites
+for (const [id, dist] of activeSites) {
   if (!fs.existsSync(dist)) { console.warn(`[offline] 跳过 ${id}：dist 不存在`); continue }
   const topHtml = fs.readdirSync(dist).filter((f) => f.endsWith('.html'))
   const htmlPaths = walk(dist).filter((p) => p.endsWith('.html'))

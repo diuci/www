@@ -83,4 +83,4 @@ jobs:
         run: npm run build && node tools/postbuild-seo.mjs && node tools/finalize-offline.mjs
 
       - name: 确认产物已同步
-        run: git diff --exit-code -- index.html legal search xue zan dong wan assets robots.txt sitemap.xml search-index.json search-index.json.gz search-index.meta.json vendor diuci-core.lock.json
+        run: git diff --exit-code -- index.html legal search xue zan dong wan literature classics sheets assets robots.txt sitemap.xml search-index.json search-index.json.gz search-index.meta.json vendor diuci-core.lock.json

@@ -191,7 +191,7 @@ const siteMap = [
         <div class="wrap">
           <div class="section-heading split-heading">
             <div><span class="sec-k">今 日 四 件 事</span><h2>每天四小步，<br>把语文慢慢攒起来</h2></div>
-            <p>按北京时间每天自动换一组：一句好句、一个飞花令、一则字谜，再加一首诗或一个节气。<a class="text-link" href="/topics/">24 个主题学习包 →</a> <a class="text-link" href="/me/">我的学习档案 →</a></p>
+            <p>按北京时间每天自动换一组：一句好句、一个飞花令、一则字谜，再加一首诗或一个节气。<a class="text-link" href="/topics/">24 个主题学习包 →</a> <a class="text-link" href="/literature/">文学史时间线 →</a> <a class="text-link" href="/classics/">名著导读 →</a> <a class="text-link" href="/sheets/">打印学习单 →</a> <a class="text-link" href="/me/">我的学习档案 →</a></p>
           </div>
           <div class="note-grid today-grid">
             <a v-for="note in todayItems" :key="note.key" :href="note.href" class="note-card">
