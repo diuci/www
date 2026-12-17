@@ -31,6 +31,21 @@ const zibian = readJson(K12, 'data/zibian.json').items || []
 const riddles = (readJson(RIDDLE, 'data/riddles.json').riddles || [])
 const lamps = (readJson(RIDDLE, 'data/lamps.json').items || [])
 const oracleChars = (readJson(ORACLE, 'data/characters.json').chars || [])
+const gushi = readJson(K12, 'data/gushi.json')
+const gushiWorks = new Map((gushi.works || []).map((w) => [w.id, w]))
+const gushiByLit = new Map()
+const gushiByClassic = new Map()
+for (const st of gushi.stories || []) {
+  for (const wid of st.workIds || []) {
+    const w = gushiWorks.get(wid)
+    if (!w) continue
+    for (const nid of w.literatureNodeIds || []) { if (!gushiByLit.has(nid)) gushiByLit.set(nid, []); gushiByLit.get(nid).push(st) }
+    if (w.classicsGuideId) { if (!gushiByClassic.has(w.classicsGuideId)) gushiByClassic.set(w.classicsGuideId, []); gushiByClassic.get(w.classicsGuideId).push(st) }
+  }
+}
+const storyLinks = (list) => list && list.length
+  ? `<p class="meta">故事馆 · 读故事版：${list.map((st) => `<a href="https://ciju.diuci.com/gushi/${esc(st.slug)}/">${esc(st.title)}</a>`).join('、')}</p>`
+  : ''
 
 const BASE_CSS = ['/vendor/diuci-core/styles/tokens.css', '/vendor/diuci-core/styles/chrome.css', '/assets/style.css', '/vendor/diuci-core/styles/ui.css']
 const CSS = `<style>
@@ -129,6 +144,7 @@ function add(slug, title, desc, body, jsonLd) {
     <div class="tagline">${(x.figures || []).map((f) => `<span>${esc(f)}</span>`).join('')}</div>
     <ul>${(x.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
     <p class="meta">要点：${esc((x.keyPoints || []).join('；'))} · <a href="https://k12.diuci.com/literature/${esc(x.id)}.html">在学语文读这一节点 →</a></p>
+    ${storyLinks(gushiByLit.get(x.id))}
   </article>`).join('\n')
   const body = `<nav class="crumb" aria-label="面包屑"><a href="/">丢词夺理</a> / <span>文学史时间线</span></nav>
 <h1>中国文学史时间线 · 24 个节点</h1>
@@ -153,6 +169,7 @@ function add(slug, title, desc, body, jsonLd) {
     <p class="meta">名句：${esc(x.quote)}</p>
     <div class="tagline">${(x.chapters || []).map((c) => `<span>${esc(c)}</span>`).join('')}</div>
     <p class="meta"><a href="https://k12.diuci.com/classics/${esc(x.id)}.html">读完整导读 →</a></p>
+    ${storyLinks(gushiByClassic.get(x.id))}
   </article>`).join('\n')
   const body = `<nav class="crumb" aria-label="面包屑"><a href="/">丢词夺理</a> / <span>名著导读</span></nav>
 <h1>名著导读 · 12 部中国古典名著</h1>
@@ -330,6 +347,7 @@ add('/sheets/', '可打印学习单 · 12 套 A4 语文练习 | 丢词夺理', '
   <h1>可打印学习单 · 12 套</h1>
   <p class="sub">12 套 A4 学习单，内容全部取自学语文、积累馆、画甲骨与猜字谜的站内内容库。每套都做了打印样式：正文黑白清晰、去掉导航与按钮、答案独立一页；打开后直接点「打印本页」即可，不需要下载 PDF 或安装任何插件。</p>
   <div class="learn-grid">${sheetCards}</div>
+  <p class="learn-foot-note">读完学习单，再去 <a href="https://ciju.diuci.com/gushi/">积累馆 · 故事馆</a> 读故事版：${(gushi.stories || []).length} 篇成语故事、历史典故、神话寓言与古典小说片段，可配合「成语典故学习卡」一起用。</p>
   <p class="learn-foot-note">打印建议：A4 纵向、边距默认、关闭页眉页脚；每个专题页内也提供「打印本页」按钮。</p>`, [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '可打印学习单', url: ORIGIN + '/sheets/', inLanguage: 'zh-CN' },
     { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: sheetDefs.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: `${ORIGIN}/sheets/${s.id}/` })) }

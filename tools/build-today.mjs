@@ -20,6 +20,8 @@ const stats = {
   chengyu: countOf('chinese-language-k12/data/chengyu.json', 'items'),
   mingyan: countOf('chinese-language-k12/data/mingyan.json', 'items'),
   duilian: countOf('chinese-language-k12/data/duilian.json', 'items'),
+  gushi: countOf('chinese-language-k12/data/gushi.json', 'stories'),
+  gushiTrails: countOf('chinese-language-k12/data/gushi.json', 'trails'),
   jiaguChars: countOf('chinese-oracle-bone-script/data/characters.json', 'chars'),
   stories: countOf('chinese-oracle-bone-script/data/stories.json', 'items'),
   riddles: riddles.length,

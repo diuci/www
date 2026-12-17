@@ -10,6 +10,7 @@ const SOURCE_FILES = [
   'chinese-language-k12/data/poems.json', 'chinese-language-k12/data/rhetoric.json', 'chinese-language-k12/data/shenglv.json',
   'chinese-language-k12/data/mingju.json', 'chinese-language-k12/data/wenyan.json', 'chinese-language-k12/data/grammar.json',
   'chinese-language-k12/data/zibian.json', 'chinese-language-k12/data/jieqi.json', 'chinese-language-k12/data/ciju-public.json',
+  'chinese-language-k12/data/gushi.json',
   'chinese-language-k12/data/xiehouyu.json', 'chinese-language-k12/data/chengyu.json', 'chinese-language-k12/data/mingyan.json',
   'chinese-language-k12/data/duilian.json', 'chinese-character-riddle/data/riddles.json', 'chinese-character-riddle/data/lamps.json',
   'chinese-oracle-bone-script/data/characters.json', 'chinese-oracle-bone-script/data/stories.json', 'lian-site/src/data/corpus.json',

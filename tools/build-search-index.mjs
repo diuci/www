@@ -24,6 +24,7 @@ const ALIAS_MAP = {
   三字经: 'sanzijing', 千字文: 'qianziwen', 百家姓: 'baijiaxing', 论语: 'lunyu', 诗经: 'shijing', 唐诗: 'tangshi', 宋词: 'songci',
   飞花令: 'feihualing', 成语: 'chengyu 成语典故', 歇后语: 'xiehouyu', 对联: 'duilian 春联', 汉兜: 'handou wordle',
   好词好句: 'haocihaoju', 每日好句: 'meirihaoju', 古诗文: 'gushici 诗词', 文言: 'wenyan', 修辞: 'xiuci',
+  故事馆: 'gushiguan gushi', 成语故事: 'chengyugushi', 历史故事: 'lishigushi', 寓言: 'yuyan fable', 神话: 'shenhua myth',
 }
 const SITE_ALIASES = { home: 'diuci zhu', k12: 'xueyuwen xue k12', ciju: 'jileiguan ciju', jiagu: 'huajiagu jiagu', lian: 'liancichengju lian', handle: 'handou handle', zimi: 'zimi caizimi', play: 'youxileyuan play' }
 const aliasesFor = (site, text) => {
@@ -47,7 +48,7 @@ const notePoem = lines => { for (const line of lines || []) poemLines.push(hanOn
 
 add('home', '丢词夺理 · 大语文学习乐园', '读诗词，写汉字，说好句，玩语文。从古诗文、好词好句到画甲骨、连词、猜字谜、汉兜和游戏，一站找到适合今天的中文玩法。', 'https://diuci.com/', '主站 首页 大语文 中文 学习 游戏')
 add('home', '学 · 读诗词', '第一支柱：小学到高中课标古诗文，按学段读原文、注释、译文与赏析。', 'https://diuci.com/xue/', '学 读诗词 学语文 古诗文')
-add('home', '攒 · 说好句', '第二支柱：公版好词好句按场景、心情、地点、作者与节气查找，另有歇后语、成语典故、名言警句、对联与每日好句仿写。', 'https://diuci.com/zan/', '攒 说好句 积累馆 好词好句 歇后语 成语典故 名言警句 对联')
+add('home', '攒 · 说好句', '第二支柱：公版好词好句按场景、心情、地点、作者与节气查找，另有歇后语、成语典故、名言警句、对联、每日好句仿写与故事馆（成语故事、历史典故、神话寓言、阅读路线）。', 'https://diuci.com/zan/', '攒 说好句 积累馆 好词好句 歇后语 成语典故 故事馆 名言警句 对联')
 add('home', '懂 · 写汉字', '第三支柱：画甲骨、猜字谜、汉兜，把汉字认清楚、写明白。', 'https://diuci.com/dong/', '懂 写汉字 甲骨 字谜 汉兜')
 add('home', '玩 · 玩语文', '第四支柱：游戏乐园月冕与连词成句，玩着玩着就记住了。', 'https://diuci.com/wan/', '玩 玩语文 游戏 连词成句')
 add('home', '版权、来源与免责', '全站统一法律中心：内容许可、来源台账、隐私、准确性和侵权通知。', 'https://diuci.com/legal/', '法律 版权 来源 隐私 免责')
@@ -135,6 +136,34 @@ for (const [title, desc, url] of [
   ['按地点找词句', '长安、西湖、金陵等古地名相关词句。', 'https://ciju.diuci.com/places/'],
   ['按作者找词句', '李白、杜甫、苏轼、泰戈尔等作者。', 'https://ciju.diuci.com/authors/']
 ]) add('ciju', title, desc, url)
+
+const gushi = readJson('chinese-language-k12/data/gushi.json')
+const gushiThemeName = new Map((gushi.themes || []).map(t => [t.id, t.name]))
+for (const [title, desc, url, key] of [
+  ['故事馆', `${gushi.counts.stories} 篇成语故事、历史典故、神话寓言与古典小说片段，用人物、典籍、时代与路线串成故事关系网。`, 'https://ciju.diuci.com/gushi/', '故事馆 故事 成语故事 历史典故 神话 寓言'],
+  ['故事馆 · 全部故事', `按来源、时代、主题筛选全部 ${gushi.counts.stories} 篇故事。`, 'https://ciju.diuci.com/gushi/quanbu/', '故事馆 全部故事 筛选 主题 时代'],
+  ['故事馆 · 阅读路线', `${gushi.counts.trails} 条主题阅读路线，按顺序读故事并记录本机进度。`, 'https://ciju.diuci.com/gushi/lu/', '故事馆 阅读路线 路线'],
+  ['故事馆 · 人物档案', `${gushi.counts.figures} 位故事人物，按人物串起相关故事。`, 'https://ciju.diuci.com/gushi/renwu/', '故事馆 人物 人物档案'],
+  ['故事馆 · 典籍书架', `${gushi.counts.works} 部典籍与诗文别集，查看出自哪部书的故事。`, 'https://ciju.diuci.com/gushi/shu/', '故事馆 典籍 书架 史书 名著'],
+  ['故事馆 · 时代地图', '从上古、先秦、战国、秦末汉初、三国到唐、北宋，按时代浏览故事。', 'https://ciju.diuci.com/gushi/shidai/', '故事馆 时代地图 历史 朝代']
+]) add('ciju', title, desc, url, key)
+for (const st of gushi.stories || []) {
+  const cyWords = (st.chengyu || []).map(c => c.word)
+  const figs = (st.figureRefs || []).map(f => f.name)
+  const themes = (st.themes || []).map(id => gushiThemeName.get(id) || '')
+  const tags = ['故事馆', '故事', st.kind, st.era, st.source?.workTitle, ...cyWords, ...figs, ...themes].filter(Boolean).join(' ')
+  add('ciju', `${st.title} · 故事`, `${st.kind} · ${st.era} · ${st.hook}`, `https://ciju.diuci.com/gushi/${st.slug}/`, tags)
+}
+for (const tr of gushi.trails || []) {
+  const stepTitles = (tr.stepsResolved || []).map(x => x.title)
+  add('ciju', `阅读路线：${tr.title}`, `${tr.subtitle} · ${tr.intro}`, `https://ciju.diuci.com/gushi/lu/${tr.id}/`, ['故事馆', '阅读路线', tr.title, ...stepTitles].join(' '))
+}
+for (const fg of (gushi.figures || []).filter(f => f.storyCount >= gushi.pageThreshold)) {
+  add('ciju', `${fg.name} · 人物档案`, `${fg.era} · ${fg.oneLine}`, `https://ciju.diuci.com/gushi/renwu/${fg.id}/`, ['故事馆', '人物', fg.name, fg.era, ...(fg.aliases || [])].join(' '))
+}
+for (const wk of (gushi.works || []).filter(w => w.storyCount >= gushi.pageThreshold)) {
+  add('ciju', `${wk.title} · 典籍档案`, `${wk.workType} · ${wk.author} · ${wk.era} · ${wk.oneLine}`, `https://ciju.diuci.com/gushi/shu/${wk.id}/`, ['故事馆', '典籍', wk.title, wk.author, wk.era, wk.workType].join(' '))
+}
 
 const xiehouyu = readJson('chinese-language-k12/data/xiehouyu.json')
 for (const it of xiehouyu.items || []) {
@@ -270,6 +299,7 @@ const SOURCE_FILES = [
   'chinese-language-k12/data/poems.json', 'chinese-language-k12/data/rhetoric.json', 'chinese-language-k12/data/shenglv.json',
   'chinese-language-k12/data/mingju.json', 'chinese-language-k12/data/wenyan.json', 'chinese-language-k12/data/grammar.json',
   'chinese-language-k12/data/zibian.json', 'chinese-language-k12/data/jieqi.json', 'chinese-language-k12/data/ciju-public.json',
+  'chinese-language-k12/data/gushi.json',
   'chinese-language-k12/data/xiehouyu.json', 'chinese-language-k12/data/chengyu.json', 'chinese-language-k12/data/mingyan.json',
   'chinese-language-k12/data/duilian.json', 'chinese-character-riddle/data/riddles.json', 'chinese-character-riddle/data/lamps.json',
   'chinese-oracle-bone-script/data/characters.json', 'chinese-oracle-bone-script/data/stories.json', 'lian-site/src/data/corpus.json',
