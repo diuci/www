@@ -161,7 +161,6 @@ const out = {
     lineIds: ['shiwen', 'chengyu', 'ziyuan'],
   },
   stats: today.stats || {},
-  generatedAt: new Date().toISOString(),
 }
 fs.writeFileSync(path.join(ROOT, 'src', 'daily.json'), JSON.stringify(out) + '\n')
 const bytes = fs.statSync(path.join(ROOT, 'src', 'daily.json')).size
