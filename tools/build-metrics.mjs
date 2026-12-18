@@ -2,11 +2,17 @@
 // C-05 指标单源：从真源/构建快照生成 metrics.json，并同步 README/HANDOFF/PROJECT_SUMMARY 的当前口径区块。
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, collectMetrics, renderMetricsBlock, upsertMetricsBlock, docsUsingMetrics } from './metrics-lib.mjs'
+import { ROOT, DEPLOY, collectMetrics, renderMetricsBlock, upsertMetricsBlock, docsUsingMetrics } from './metrics-lib.mjs'
 
 const metrics = collectMetrics(ROOT)
 const file = path.join(ROOT, 'metrics.json')
-fs.writeFileSync(file, JSON.stringify(metrics, null, 2) + '\n')
+const body = JSON.stringify(metrics, null, 2) + '\n'
+fs.writeFileSync(file, body)
+// CI 单仓检出时只校验部署仓内的快照；本地更新指标时同步一份，避免新口径与 CI 校验脱节。
+if (path.resolve(ROOT) !== path.resolve(DEPLOY)) {
+  const deployFile = path.join(DEPLOY, 'metrics.json')
+  if (!fs.existsSync(deployFile) || fs.readFileSync(deployFile, 'utf8') !== body) fs.writeFileSync(deployFile, body)
+}
 const block = renderMetricsBlock(metrics)
 let synced = 0
 for (const doc of docsUsingMetrics(ROOT)) {
