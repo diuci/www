@@ -254,7 +254,7 @@ add('play', '对联拼配', `${playDuilianCount} 副对联四选一，上联配�
     add('play', '偏旁拼字', `${pianpang.length} 组常用字部件，看两到三个偏旁合体，四选一选出正确整字，答后看结构与记忆提示。`, 'https://play.diuci.com/pianpang/', '游戏 偏旁 拼字 部件 合体 汉字 四选一')
   } catch {}
   try {
-    const topics = readJson('_deploy/src/topics.json')
+    const topics = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/topics.json'), 'utf8'))
     for (const t of topics) add('home', `${t.title}主题学习包`, `${t.stage}主题学习包：${t.goal}`, `https://diuci.com/topics/${t.slug}/`, `主题 学习包 ${t.title} ${t.stage}`)
   } catch {}
 

@@ -22,7 +22,7 @@ const poemsRaw = read('chinese-language-k12/data/poems.json').poems
 const riddlesRaw = read('chinese-character-riddle/data/riddles.json').riddles
 const chengyuRaw = read('chinese-language-k12/data/chengyu.json').items
 const oracleRaw = read('chinese-oracle-bone-script/data/stories.json').items
-const today = read('_deploy/src/today.json')
+const today = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/today.json'), 'utf8'))
 
 const gushiBySlug = new Map(gushi.stories.map(s => [s.slug, s]))
 const figuresById = new Map(gushi.figures.map(f => [f.id, f]))
