@@ -54,8 +54,9 @@ for (const t of topics) {
   if (got !== want) problems.push(`${t.slug}: topics.json 互挂路线与 topic-trails.json 不一致（本地 ${got || '无'}，清单 ${want || '无'}）`)
 }
 // 图片资产：每主题一张本地 CC0 图片，必须同时有文件、图注与授权台账条目
-const ledgerFile = path.join(WORK, 'image-ledger.json')
-const ledger = fs.existsSync(ledgerFile) ? JSON.parse(fs.readFileSync(ledgerFile, 'utf8')) : { items: [] }
+// 台账随主站仓提交（本地项目根也保留同一份），保证 CI 检出单仓即可校验
+const ledgerFile = [path.join(ROOT, 'image-ledger.json'), path.join(WORK, 'image-ledger.json')].find(f => fs.existsSync(f))
+const ledger = ledgerFile ? JSON.parse(fs.readFileSync(ledgerFile, 'utf8')) : { items: [] }
 const ledgerByFile = new Map((ledger.items || []).map(x => [x.file, x]))
 for (const t of topics) {
   const im = t.image
