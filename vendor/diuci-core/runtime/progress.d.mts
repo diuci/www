@@ -19,7 +19,8 @@ export function setGameRecord(site: string, gameId: string, patch?: Record<strin
 export function getGameRecord(site: string, gameId: string): any
 export function touchDaily(site: string, activity?: string, now?: number): ProgressState
 export function encodeExport(site: string, state?: ProgressState): string
-export function decodeExport(code: string): { site: string; data: ProgressState; exportedAt: string } | null
+export function encodeExport2(site: string, state?: ProgressState, extra?: Record<string, any>): string
+export function decodeExport(code: string): { v?: number; site: string; data: ProgressState; extra?: Record<string, any>; exportedAt: string; archive?: any } | null
 export function emptyArchive(): any
 export function loadArchive(): any
 export function saveArchive(archive: any): any
@@ -27,4 +28,3 @@ export function mergeArchive(archive: any, decoded: any): any
 export function clearProgress(site: string): ProgressState
 export function bindFavoriteButtons(root?: Document | Element, site?: string): () => void
 export function bindLearning(root?: Document | Element, site?: string, options?: { recordVisit?: boolean }): () => void
-

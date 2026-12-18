@@ -202,6 +202,12 @@ export function renderNotFoundPage({
   const site = getSite(currentSite)
   const home = homeHref || site.href
   const links = extraLinks.map(item => `<a class="dc-chip" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')
+  const pillars = getGroups().map(group => `<a class="dc-chip" href="${escapeHtml(group.hub)}">${escapeHtml(group.label)} · ${escapeHtml(group.name)}</a>`).join('')
+  const recs = [
+    { href: getSite('k12').href, label: '读一篇古诗文' },
+    { href: 'https://ciju.diuci.com/gushi/', label: '读一个成语故事' },
+    { href: getSite('play').href, label: '玩一局语文游戏' }
+  ].map(item => `<a class="dc-chip" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')
   const mainHtml = `<section class="dc-not-found">
   <p class="dc-not-found-code" aria-hidden="true">404</p>
   <h1>${escapeHtml(title)}</h1>
@@ -212,6 +218,8 @@ export function renderNotFoundPage({
     <button class="dc-button" type="submit">全站搜索</button>
   </form>
   <div class="dc-not-found-links"><a class="dc-button" href="${escapeHtml(home)}">回${escapeHtml(site.label)}首页</a>${links}</div>
+  <div class="dc-not-found-group" aria-label="四支柱入口"><h2>四个学习入口</h2><div class="dc-not-found-links">${pillars}</div></div>
+  <div class="dc-not-found-group" aria-label="推荐去处"><h2>不知道去哪？先试这三个</h2><div class="dc-not-found-links">${recs}</div></div>
 </section>`
   return renderStandalonePage({
     title: `${title} | ${site.brandName} · 丢词夺理`,

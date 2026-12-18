@@ -43,12 +43,13 @@ import sites from '../vendor/diuci-core/config/sites.json'
 
     <div class="search-results-head">
       <p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词开始搜索。</p>
-      <span id="search-site-summary" class="search-site-summary" aria-hidden="true"></span>
+      <span id="search-site-summary" class="search-site-summary" aria-live="polite"></span>
     </div>
     <div id="search-results" class="search-results"></div>
     <div id="search-empty" class="search-empty" hidden>
       <h2>这回没搜到</h2>
-      <p>换个短一点的关键词，或者点上面的站点筛选再找找；也可以试试拼音（如 sushi）或繁体写法。</p>
+      <p>换个短一点的关键词，或者试试下面的办法；也可以试试拼音（如 sushi）或繁体写法。</p>
+      <div id="search-empty-actions" class="search-empty-actions"></div>
       <div class="search-quick search-quick-inline">
         <button type="button" data-query="明月">明月</button>
         <button type="button" data-query="苏轼">苏轼</button>
@@ -91,6 +92,12 @@ import sites from '../vendor/diuci-core/config/sites.json'
 .search-result mark{background:var(--wash-2,var(--wash-1));color:inherit;border-radius:3px;padding:0 1px}
 .search-result.is-active{border-color:var(--cinnabar);box-shadow:0 0 0 2px var(--wash-1)}
 .search-empty .search-quick-inline{margin:14px 0 0}
+.search-empty-actions{display:grid;gap:10px;max-width:720px;margin:16px auto 0;text-align:left}
+.search-empty-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.search-empty-row>b{flex:0 0 72px;color:var(--ink-soft);font-family:var(--round);font-size:13px;font-weight:600;line-height:36px}
+.search-empty-row .search-empty-btns{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.search-empty-btns button,.search-empty-btns a{display:inline-flex;align-items:center;min-height:36px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft);font-family:var(--round);font-size:14px;text-decoration:none;cursor:pointer}
+.search-empty-btns button:hover,.search-empty-btns a:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
 .result-title{min-width:0}
 .search-filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 14px}
 .search-filters::-webkit-scrollbar{display:none}

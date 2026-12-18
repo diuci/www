@@ -1,39 +1,49 @@
 {
   "version": 2,
-  "count": 16432,
-  "hash": "4645cc28114310e1b0fc2eae66aa3b98762b4cc5a072a853bcd30139e1694202",
-  "bytes": 5440803,
-  "gzip": 1062958,
+  "count": 17637,
+  "hash": "dd5da6bc5007fb06739d93e0aa9dee4e27f77e20150f5b2a8159ef55036aa7f0",
+  "bytes": 5780082,
+  "gzip": 1126465,
   "shardBase": "/search/shards/",
-  "sourcesHash": "22fd1470c83375904de49b86ed9a4dd927a9bb6950e4a64df48ecfe3a06a8522",
+  "siteNames": {
+    "home": "首页",
+    "k12": "学语文",
+    "ciju": "积累馆",
+    "jiagu": "画甲骨",
+    "lian": "连词成句",
+    "zimi": "猜字谜",
+    "handle": "汉兜",
+    "play": "游戏乐园"
+  },
+  "sourcesHash": "5882cbb8ed5339cc5940d6dcf816154d0c9d6252ef1d3b50098d2e0b4dee398a",
   "sites": {
     "home": 31,
-    "k12": 2332,
-    "ciju": 10346,
+    "k12": 3463,
+    "ciju": 10417,
     "jiagu": 413,
     "lian": 1192,
     "zimi": 1304,
     "handle": 807,
-    "play": 7
+    "play": 10
   },
   "shards": {
     "home": {
       "count": 31,
-      "bytes": 7843,
-      "gzip": 2340,
-      "hash": "95e88604ddb79bd4"
+      "bytes": 7982,
+      "gzip": 2421,
+      "hash": "a521b2baafe237dd"
     },
     "k12": {
-      "count": 2332,
-      "bytes": 679277,
-      "gzip": 100065,
-      "hash": "0d338d593801b299"
+      "count": 3463,
+      "bytes": 984065,
+      "gzip": 154291,
+      "hash": "ae3a7cee433e1b4b"
     },
     "ciju": {
-      "count": 10346,
-      "bytes": 3816185,
-      "gzip": 850038,
-      "hash": "62c5ad5dd6d7a201"
+      "count": 10417,
+      "bytes": 3849580,
+      "gzip": 860014,
+      "hash": "4729d9df0d8c5de3"
     },
     "jiagu": {
       "count": 413,
@@ -43,9 +53,9 @@
     },
     "lian": {
       "count": 1192,
-      "bytes": 344752,
-      "gzip": 40790,
-      "hash": "1e8c5842af165ebf"
+      "bytes": 344851,
+      "gzip": 40834,
+      "hash": "df5f1ce78841ae34"
     },
     "zimi": {
       "count": 1304,
@@ -60,10 +70,10 @@
       "hash": "97bc295c1135f30f"
     },
     "play": {
-      "count": 7,
-      "bytes": 1784,
-      "gzip": 836,
-      "hash": "6898905fee401a5b"
+      "count": 10,
+      "bytes": 2642,
+      "gzip": 1120,
+      "hash": "bff6bc19cf2cc243"
     }
   }
 }

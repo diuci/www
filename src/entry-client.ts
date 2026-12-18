@@ -8,5 +8,6 @@ const me = pathname === '/me'
 const topics = pathname === '/topics'
 const topic = pathname.startsWith('/topics/') ? pathname.slice('/topics/'.length) : ''
 const pillar = ['/xue', '/zan', '/dong', '/wan'].includes(pathname) ? pathname.slice(1) : ''
+const explore = pathname === '/explore'
 
-createSSRApp(App, { legal, search, pillar, me, topics, topic }).mount('#app')
+createSSRApp(App, { legal, search, pillar, me, topics, topic, explore }).mount('#app')

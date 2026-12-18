@@ -76,6 +76,39 @@ test('全站搜索页与八站索引完整', () => {
   for (const site of index.sites) assert.ok(meta.sites[site] > 0)
 })
 
+test('首页 2.0 每日探索、今日三步与七条故事线在 SSR 中完整呈现', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
+  for (const id of ['today-quest', 'today-trail', 'today', 'theme-week', 'story-lines', 'explore-cta', 'pillars']) {
+    assert.match(html, new RegExp(`id="${id}"`), `首页缺少模块 #${id}`)
+  }
+  assert.equal((html.match(/data-step-kind="/g) || []).length, 3)
+  assert.equal((html.match(/data-note-kind="/g) || []).length, 6)
+  assert.equal((html.match(/data-hero-kind="/g) || []).length, 3)
+  assert.match(html, /href="\/explore\/"/)
+  assert.match(html, /href="\/explore\/#lines"/)
+  assert.match(html, /href="\/explore\/#themes"/)
+  assert.match(html, /href="\/explore\/#routes"/)
+  assert.match(html, /id="continue-reading"/)
+  assert.ok((html.match(/class="week-card/g) || []).length === 7)
+  const dailyGz = zlib.gzipSync(fs.readFileSync(path.join(ROOT, 'src', 'daily.json')), { level: 9 })
+  assert.ok(dailyGz.length <= 60 * 1024, `daily.json gzip ${dailyGz.length} 超出 60KB 预算`)
+})
+
+test('探索中心静态页含 SEO、七日主题、五条故事线与七条路线', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'explore/index.html'), 'utf8')
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
+  assert.match(html, /rel="canonical" href="https:\/\/diuci\.com\/explore\/"/)
+  assert.match(html, /探索中心：从任意一个入口/)
+  for (const id of ['how', 'interest', 'time', 'themes', 'jieqi', 'lines', 'routes', 'tools']) assert.match(html, new RegExp(`id="${id}"`))
+  for (const theme of ['ziyuan', 'shiwen', 'gushi', 'renwu', 'youxi', 'qinzi', 'huikan']) assert.match(html, new RegExp(`id="theme-${theme}"`))
+  for (const line of ['shiwen', 'renwu', 'ziyuan', 'chengyu', 'wanfa']) assert.match(html, new RegExp(`id="line-${line}"`))
+  assert.equal((html.match(/class="explore-route-card"/g) || []).length, 7)
+  assert.equal((html.match(/class="[^"]*\binterest-card\b/g) || []).length, 5)
+  assert.equal((html.match(/class="[^"]*\btime-card\b/g) || []).length, 3)
+  assert.equal((html.match(/class="[^"]*\bterm-chip\b/g) || []).length, 24)
+  assert.match(sitemap, /<loc>https:\/\/diuci\.com\/explore\/<\/loc>/)
+})
+
 test('移动底栏为五格且页脚保留八站全量', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
   const tabCount = [...html.matchAll(/class="([^"]*)"/g)].filter(match => match[1].split(/\s+/).includes('dc-tab')).length

@@ -18,7 +18,7 @@ const sourceLinks = [
       <span class="legal-kicker">全站统一说明</span>
       <h1>版权、来源与免责</h1>
       <p>这里集中说明丢词夺理 · 大语文学习乐园八个站点的内容来源、许可边界、数据使用和纠错方式。各站的版权、来源、隐私与免责说明以本页为准。</p>
-      <p class="legal-updated">最后更新：2026 年 12 月 17 日</p>
+      <p class="legal-updated">最后更新：2026 年 12 月 18 日</p>
     </header>
 
     <nav class="legal-index" aria-label="法律中心目录">
@@ -27,6 +27,7 @@ const sourceLinks = [
       <a href="#sources">来源台账</a>
       <a href="#accuracy">准确性与使用边界</a>
       <a href="#privacy">隐私与本地数据</a>
+      <a href="#parents">家长与老师</a>
       <a href="#contact">纠错与侵权通知</a>
     </nav>
 
@@ -50,6 +51,7 @@ const sourceLinks = [
             <tr><td>字谜呈现层代码</td><td>CC BY 4.0</td><td>以 zimi-site 仓库 LICENSE 为准</td></tr>
             <tr><td>汉兜上游代码与成语等第三方数据</td><td>代码 MIT / Unicode License；繁简表为 MIT（tongwen-dict）；成语词形与读音上游权利未核验，已降级为无释义词形/读音并列入替换池</td><td>保留上游版权、数据来源和许可文件；不展示释义</td></tr>
             <tr><td>遗失月冕</td><td>项目原创代码、程序化像素画面与 WebAudio 实时合成音效/配乐；甲骨字形数据来自内容仓</td><td>不加载外部音频或图片文件；甲骨字形按内容仓台账标注来源与许可</td></tr>
+            <tr><td>主题配图与故事馆配图（30 张）</td><td>克利夫兰艺术博物馆 Open Access（CC0）</td><td>逐张记录作者、馆藏号、原始页面与许可，见图片与授权台账</td></tr>
           </tbody>
         </table>
       </div>
@@ -62,7 +64,7 @@ const sourceLinks = [
       <ul class="legal-links">
         <li v-for="item in sourceLinks" :key="item.href"><a :href="item.href" target="_blank" rel="noopener">{{ item.name }}</a></li>
       </ul>
-      <p>主要第三方来源包括 chinese-poetry、Unicode Unihan、汉兜上游、chinese-xinhua 成语资料、KLOBIP/OBIMD 与 Wikimedia Commons 甲骨拓片/参考图，以及各内容仓台账中逐条列明的来源。教材与课标文件只用于篇目、册次和考试范围等事实性整理，不复制教材正文以外的受保护编排。逐条来源、作者、许可与判定依据以各内容仓 PROVENANCE 和逐篇标注为准。</p>
+      <p>主要第三方来源包括 chinese-poetry、Unicode Unihan、汉兜上游、chinese-xinhua 成语资料、KLOBIP/OBIMD 与 Wikimedia Commons 甲骨拓片/参考图、克利夫兰艺术博物馆 Open Access 图片（CC0），以及各内容仓台账中逐条列明的来源。教材与课标文件只用于篇目、册次和考试范围等事实性整理，不复制教材正文以外的受保护编排。逐条来源、作者、许可与判定依据以各内容仓 PROVENANCE、图片与授权台账和逐篇标注为准。</p>
     </section>
 
     <section id="accuracy" class="legal-section">
@@ -74,17 +76,29 @@ const sourceLinks = [
     <section id="privacy" class="legal-section">
       <h2>5. 隐私与本地数据</h2>
       <ul>
-        <li>不提供账号注册，不主动建立用户身份档案。</li>
+        <li>不提供账号注册，不收集姓名、手机号、邮箱、学校等个人信息，也不收集儿童个人信息。</li>
         <li>主题偏好通过 <code>dc-theme</code> Cookie 在 .diuci.com 子域间同步；收藏计数与最近浏览条目的标题、链接、时间通过 <code>dc-learn</code> Cookie 在子域间同步，用于显示“上次学到哪”。</li>
         <li>学习进度、收藏、复习队列、游戏记录、设置和搜索历史保存在浏览器 localStorage；积累馆好词好句的检索数据缓存在 IndexedDB。</li>
-        <li>积累馆的 Service Worker 只缓存页面外壳、字体与脚本等运行资源，不用作访问追踪。</li>
+        <li>故事馆阅读进度、首页今日打卡、主题打卡、阅读设置（字号、行距、读法筛选）都只保存在当前设备的浏览器里，不上传、不需要登录；换设备不会同步。</li>
+        <li>如使用“导出码 / 导入码”迁移本机学习记录，内容仅在你主动复制、粘贴或保存时流转，本站服务器不接收、不保存。</li>
+        <li>积累馆的 Service Worker 只缓存页面外壳、运行资源、访问过的页面，以及你主动点“离线保存本路线”后存入本机的故事路线离线包；均保存在本机，不用作访问追踪，可在浏览器的站点数据中清理。</li>
         <li>“按你所在的地方找”只在你主动点击并授权后读取位置，距离计算在当前浏览器本地完成，不上传坐标。</li>
         <li>本站不加载第三方统计、广告或追踪脚本，也不把上述本地数据上传到本站服务器或出售。</li>
       </ul>
     </section>
 
+    <section id="parents" class="legal-section">
+      <h2>6. 家长与老师说明</h2>
+      <ul>
+        <li>本站面向儿童与青少年中文学习，但不提供社交、评论、上传、聊天或账号系统，孩子无需填写任何个人资料即可阅读和练习。</li>
+        <li>所有学习记录只存在当前设备；家长可在浏览器站点数据中清除，或在“我的”页面按需清理本机记录。</li>
+        <li>故事馆按“低年级亲子共读 / 中高年级自主阅读”标注读法建议；故事区分史书、神话传说与寓言小说，不把传说当史实。</li>
+        <li>内容以公版原文与本站自撰导读、问答为主，配图选用可商用 CC0 馆藏图片并逐张登记台账；发现不当内容可通过下方邮箱反馈。</li>
+      </ul>
+    </section>
+
     <section id="contact" class="legal-section">
-      <h2>6. 纠错与侵权通知</h2>
+      <h2>7. 纠错与侵权通知</h2>
       <p>发现内容错误、出处疑点或权利问题，请发送邮件至 <a href="mailto:hi@diuci.com">hi@diuci.com</a>，或到对应内容仓提交 Issue。</p>
       <p>请写明具体站点、页面或篇目、你认为正确的内容、依据，以及你希望如何处理。核实后会更正、下架、补充授权或保留处理记录。</p>
       <p class="legal-note">本页是站点版权与使用说明，不构成法律文件或法律意见。</p>

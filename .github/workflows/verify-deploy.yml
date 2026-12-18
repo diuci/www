@@ -42,9 +42,13 @@ jobs:
         with:
           repository: diuci/handle
           path: .deps/handle-site
+      - uses: actions/checkout@v5
+        with:
+          repository: diuci/play-site
+          path: .deps/play-site
       - name: 建立同级目录软链
         run: |
-          for d in chinese-language-k12 chinese-character-riddle chinese-oracle-bone-script lian-site handle-site; do
+          for d in chinese-language-k12 chinese-character-riddle chinese-oracle-bone-script lian-site handle-site play-site; do
             ln -sfn "$GITHUB_WORKSPACE/.deps/$d" "$GITHUB_WORKSPACE/../$d"
           done
 
@@ -83,4 +87,4 @@ jobs:
         run: npm run build && node tools/postbuild-seo.mjs && node tools/finalize-offline.mjs
 
       - name: 确认产物已同步
-        run: git diff --exit-code -- index.html legal search xue zan dong wan assets robots.txt sitemap.xml search-index.json search-index.json.gz search-index.meta.json vendor diuci-core.lock.json
+        run: git diff --exit-code -- index.html legal search xue zan dong wan literature classics sheets assets robots.txt sitemap.xml search-index.json search-index.json.gz search-index.meta.json vendor diuci-core.lock.json

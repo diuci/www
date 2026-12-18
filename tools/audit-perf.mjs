@@ -20,7 +20,7 @@ const pages = [
   ['ciju', '/'], ['ciju', '/chengyu/'], ['jiagu', '/stories/'], ['play', '/'], ['play', '/lost-moon/'], ['lian', '/'], ['handle', '/'], ['zimi', '/book/list']
 ]
 // 非游戏页预算（解码后字节 / 首屏时间）
-const BUDGET = { js: 650 * 1024, css: 220 * 1024, font: 220 * 1024, img: 900 * 1024, total: 2200 * 1024, lcp: 2500, cls: 0.05, tbt: 350, requests: 120 }
+const BUDGET = { js: 650 * 1024, css: 220 * 1024, font: 220 * 1024, img: 900 * 1024, total: 2200 * 1024, lcp: 2500, cls: 0.05, tbt: 350, requests: 120, thirdParty: 0 }
 
 async function ensureServers() {
   try {
@@ -107,6 +107,9 @@ for (const [site, route] of pages) {
         const longtasks = window.__perf.longtasks || []
         const tbt = longtasks.reduce((sum, t) => sum + Math.max(0, t.dur - 50), 0)
         const events = window.__perf.events || []
+        const thirdPartyUrls = [...new Set(resources.map(r => r.name).filter(u => {
+          try { return new URL(u).origin !== location.origin } catch { return false }
+        }))]
         return {
           lcp: Math.round(window.__perf.lcp || 0),
           lcpEl: window.__perf.lcpEl || '',
@@ -116,6 +119,8 @@ for (const [site, route] of pages) {
           domContentLoaded: nav ? Math.round(nav.domContentLoadedEventEnd) : 0,
           load: nav ? Math.round(nav.loadEventEnd) : 0,
           requests: resources.length + 1,
+          thirdParty: thirdPartyUrls.length,
+          thirdPartyUrls: thirdPartyUrls.slice(0, 5),
           bytes: Object.fromEntries(Object.entries(bytes).map(([k, v]) => [k, Math.round(v / 1024)])),
           totalKB: Math.round(Object.values(bytes).reduce((a, b) => a + b, 0) / 1024)
         }
@@ -131,7 +136,8 @@ for (const [site, route] of pages) {
         lcp: data.lcp > BUDGET.lcp,
         cls: data.cls > BUDGET.cls,
         tbt: data.tbt > BUDGET.tbt,
-        requests: data.requests > BUDGET.requests
+        requests: data.requests > BUDGET.requests,
+        thirdParty: data.thirdParty > 0
       }).filter(([, v]) => v).map(([k]) => k)
       results.push({ site, route, width, ...data, budget: isGame ? 'excluded-game' : BUDGET, overBudget: bad })
     } catch (error) {
@@ -144,9 +150,9 @@ for (const [site, route] of pages) {
 await browser.close()
 const output = args.json || path.join(ROOT, '_shots', 'perf-report.json')
 fs.writeFileSync(output, JSON.stringify({ generatedAt: new Date().toISOString(), budget: BUDGET, results }, null, 2))
-console.log('[perf] 页面宽度 | LCP | CLS | TBT | JS/CSS/字体/图片/总 KB | 请求 | 预算')
+console.log('[perf] 页面/宽度 | LCP | CLS | TBT | JS/CSS/字体/图片/总 KB | 请求 | 第三方 | 预算')
 for (const r of results) {
   if (r.error) { console.log(` - ${r.site}${r.route}@${r.width}: ERROR ${r.error}`); continue }
-  console.log(` - ${r.site}${r.route}@${r.width} | ${r.lcp}ms | ${r.cls} | ${r.tbt}ms | ${r.bytes.js}/${r.bytes.css}/${r.bytes.font}/${r.bytes.img}/${r.totalKB} | ${r.requests} | ${r.overBudget.length ? 'OVER:' + r.overBudget.join(',') : 'ok'}${r.budget === 'excluded-game' ? ' (game)' : ''}`)
+  console.log(` - ${r.site}${r.route}@${r.width} | ${r.lcp}ms | ${r.cls} | ${r.tbt}ms | ${r.bytes.js}/${r.bytes.css}/${r.bytes.font}/${r.bytes.img}/${r.totalKB} | ${r.requests} | ${r.thirdParty ?? '?'} | ${r.overBudget.length ? 'OVER:' + r.overBudget.join(',') : 'ok'}${r.budget === 'excluded-game' ? ' (game)' : ''}`)
 }
 if (args.budget === '1' && results.some(r => r.overBudget?.length || r.error)) process.exitCode = 1

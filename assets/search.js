@@ -14,6 +14,21 @@ const summaryEl = document.getElementById('search-site-summary')
 const historyEl = document.getElementById('search-history')
 const clearHistoryBtn = document.getElementById('search-clear-history')
 const shareBtn = document.getElementById('search-share')
+const emptyActionsEl = document.getElementById('search-empty-actions')
+
+const SITE_NAMES = { home: '主站', k12: '学语文', ciju: '积累馆', jiagu: '画甲骨', lian: '连词成句', zimi: '猜字谜', handle: '汉兜', play: '游戏乐园' }
+const SITE_HOMES = { home: 'https://diuci.com/', k12: 'https://k12.diuci.com/', ciju: 'https://ciju.diuci.com/', jiagu: 'https://jiagu.diuci.com/', lian: 'https://lian.diuci.com/', zimi: 'https://zimi.diuci.com/', handle: 'https://handle.diuci.com/', play: 'https://play.diuci.com/' }
+// 本地同义词（不调外部服务）：无结果或想换词时给可点的短建议
+const SYNONYMS = {
+  '想家': ['思乡', '故乡', '乡愁'], '思乡': ['乡愁', '想家', '故乡'], '思念': ['想家', '相思'],
+  '送别': ['离别', '友情', '朋友'], '友情': ['朋友', '知己', '送别'], '朋友': ['友情', '知己'],
+  '春天': ['春', '花', '东风'], '夏天': ['荷', '蝉'], '秋天': ['秋', '落叶', '重阳'], '冬天': ['雪', '梅'],
+  '月亮': ['明月', '中秋', '月'], '中秋': ['明月', '团圆'], '读书': ['学习', '劝学', '读书'],
+  '勇敢': ['勇气', '英雄', '壮志'], '爱国': ['家国', '丹心'], '母亲': ['母爱', '慈母'],
+  '老师': ['师', '劝学'], '成语': ['典故', '寓言'], '甲骨': ['字源', '汉字', '字形'],
+  '字谜': ['谜语', '猜字'], '节气': ['立春', '冬至'], '古诗': ['诗', '诗词'],
+  '努力': ['坚持', '劝学'], '开心': ['快乐', '欢喜'], '离别': ['送别', '朋友'],
+}
 
 // 常见繁体字 → 简体（繁简别名归一；长词优先）
 const TRAD = {
@@ -182,7 +197,70 @@ function score(item, terms) {
 }
 
 function siteName(id) {
-  return state.meta?.siteNames?.[id] || id
+  return state.meta?.siteNames?.[id] || SITE_NAMES[id] || id
+}
+
+function splitSuggestions(raw) {
+  const q = String(raw || '').trim()
+  const out = []
+  if (/\s/.test(q)) out.push(...q.split(/\s+/).filter(x => x.length >= 2))
+  else if (q.length >= 3) {
+    out.push(q.slice(0, -1), q.slice(1), q.slice(0, 2), q.slice(-2))
+    for (let i = 1; i < q.length - 1; i++) out.push(q.slice(i, i + 2))
+  }
+  return [...new Set(out)].filter(x => x.length >= 2 && x !== q).slice(0, 4)
+}
+function synonymSuggestions(raw) {
+  const q = normalizeQuery(raw)
+  const out = []
+  for (const [key, list] of Object.entries(SYNONYMS)) {
+    if (q === key || key.includes(q) || q.includes(key)) out.push(...list)
+  }
+  for (const list of Object.values(SYNONYMS)) if (list.includes(q)) out.push(...list)
+  return [...new Set(out)].filter(x => x && x !== q && x !== String(raw || '').trim()).slice(0, 5)
+}
+function emptyButton(text, query) {
+  const b = document.createElement('button')
+  b.type = 'button'
+  b.dataset.emptyQuery = query
+  b.textContent = text
+  return b
+}
+function renderEmptyActions(raw, query) {
+  if (!emptyActionsEl) return
+  emptyActionsEl.replaceChildren()
+  const addRow = (label, nodes) => {
+    if (!nodes.length) return
+    const row = document.createElement('div')
+    row.className = 'search-empty-row'
+    const b = document.createElement('b')
+    b.textContent = label
+    const wrap = document.createElement('div')
+    wrap.className = 'search-empty-btns'
+    wrap.append(...nodes)
+    row.append(b, wrap)
+    emptyActionsEl.append(row)
+  }
+  addRow('拆关键词', splitSuggestions(raw).map(w => emptyButton(w, w)))
+  addRow('换个说法', synonymSuggestions(raw).map(w => emptyButton(w, w)))
+  const meta = state.meta
+  if (meta?.shards) {
+    const siteBtns = Object.keys(meta.shards).filter(id => id !== 'home').map(id => {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.dataset.emptySite = id
+      b.textContent = '只搜' + siteName(id)
+      return b
+    })
+    if (state.site !== 'all') {
+      const all = document.createElement('button')
+      all.type = 'button'
+      all.dataset.emptyAll = '1'
+      all.textContent = '在全部八站再搜一次'
+      siteBtns.unshift(all)
+    }
+    addRow('去分站找', siteBtns)
+  }
 }
 
 function appendHighlighted(el, text, terms) {
@@ -287,10 +365,13 @@ async function runSearch() {
         || a.item.t.length - b.item.t.length
         || a.item.t.localeCompare(b.item.t, 'zh-CN'))
     const total = ranked.length
+    const siteCounts = new Map()
+    for (const row of ranked) siteCounts.set(row.item.s, (siteCounts.get(row.item.s) || 0) + 1)
     const matches = ranked.slice(0, MAX_RESULTS).map(row => row.item)
     state.results = matches
     if (!matches.length) {
-      statusEl.textContent = '没有找到匹配内容。'
+      statusEl.textContent = state.site === 'all' ? '没有找到匹配内容。' : `在${siteName(state.site)}没有找到匹配内容。`
+      renderEmptyActions(state.query, query)
       emptyEl.hidden = false
       return
     }
@@ -317,10 +398,11 @@ async function runSearch() {
       resultsEl.append(section)
     }
     statusEl.textContent = `共 ${total} 条，显示前 ${matches.length} 条。用 ↑ ↓ 选择，Enter 打开。`
-    if (summaryEl) summaryEl.textContent = [...groups.keys()].map(id => `${siteName(id)} ${groups.get(id).length}`).join(' · ')
+    if (summaryEl) summaryEl.textContent = `共 ${total} 条 · ` + [...siteCounts.entries()].map(([id, n]) => `${siteName(id)} ${n}`).join(' · ')
   } catch (error) {
     if (seq !== renderSeq) return
     statusEl.textContent = error.message || '搜索暂时不可用，请稍后再试。'
+    renderEmptyActions(state.query, query)
     emptyEl.hidden = false
   }
 }
@@ -373,6 +455,13 @@ if (input && form) {
       input.focus()
     })
   }
+  emptyActionsEl?.addEventListener('click', event => {
+    const btn = event.target.closest?.('button')
+    if (!btn) return
+    if (btn.dataset.emptyQuery) { setQuery(btn.dataset.emptyQuery, { submit: true }); input.focus(); return }
+    if (btn.dataset.emptySite) { setSite(btn.dataset.emptySite); return }
+    if (btn.dataset.emptyAll) { setSite('all'); return }
+  })
   clearHistoryBtn?.addEventListener('click', () => {
     state.history = []
     try { localStorage.removeItem(HISTORY_KEY) } catch {}

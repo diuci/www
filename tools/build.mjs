@@ -12,7 +12,7 @@ const BRAND = '丢词夺理 · 大语文学习乐园'
 const OG_IMAGE = ORIGIN + '/assets/og-cover.png'
 const title = BRAND + '｜读诗词，写汉字，说好句，玩语文'
 const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'today.json'), 'utf8')).stats || {}
-const description = `丢词夺理 · 大语文学习乐园：读诗词、写汉字、说好句、玩语文。${S.poems} 篇课内与课外古诗文、${S.ciju} 条公版好词好句、歇后语、成语典故、名言警句、对联，以及画甲骨、猜字谜、汉兜、连词成句、游戏乐园等中文学习站点。`
+const description = `丢词夺理 · 大语文学习乐园：读诗词、写汉字、说好句、玩语文。${S.poems} 篇课内与课外古诗文、${S.ciju} 条公版好词好句、歇后语、成语典故、故事馆、名言警句、对联，以及画甲骨、猜字谜、汉兜、连词成句、游戏乐园等中文学习站点。`
 
 await build({
   root: ROOT,
@@ -41,6 +41,9 @@ fs.copyFileSync(path.join(ROOT, 'src', 'style.css'), path.join(ROOT, 'assets', '
 fs.copyFileSync(path.join(ROOT, 'src', 'search.js'), path.join(ROOT, 'assets', 'search.js'))
 fs.copyFileSync(path.join(ROOT, 'src', 'og-cover.svg'), path.join(ROOT, 'assets', 'og-cover.svg'))
 fs.copyFileSync(path.join(ROOT, 'src', 'og-cover.png'), path.join(ROOT, 'assets', 'og-cover.png'))
+// 主题学习包配图（CC0 馆藏作品，台账见项目根 image-ledger.json）
+const imgSrc = path.join(ROOT, 'src', 'img')
+if (fs.existsSync(imgSrc)) fs.cpSync(imgSrc, path.join(ROOT, 'assets', 'img'), { recursive: true })
 
 const serverEntry = pathToFileURL(path.join(ROOT, '.build', 'server', 'entry-server.js')).href + `?t=${Date.now()}`
 const { render } = await import(serverEntry)
@@ -102,7 +105,7 @@ const legalHtml = pageHtml({
 })
 writePage('legal', legalHtml)
 
-const searchDescription = '一次搜索丢词夺理主站和七个分站的古诗文、好词好句、歇后语、成语典故、名言警句、对联、字谜、课文、甲骨字形与游戏内容。'
+const searchDescription = '一次搜索丢词夺理主站和七个分站的古诗文、好词好句、歇后语、成语典故、故事馆、名言警句、对联、字谜、课文、甲骨字形与游戏内容。'
 const searchHtml = pageHtml({
   appHtml: await render(false, true),
   title: '全站搜索',
@@ -122,6 +125,19 @@ const meHtml = pageHtml({
   jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: '我的学习档案', url: ORIGIN + '/me/', inLanguage: 'zh-CN', description: meDescription }]
 })
 writePage('me', meHtml)
+
+const exploreDescription = '丢词夺理探索中心：三种探索法、七日主题、五条跨站故事线、七条故事馆路线，以及主题学习包、学习单和全站搜索入口。'
+const exploreHtml = pageHtml({
+  appHtml: await render(false, false, '', false, false, '', true),
+  title: '探索中心 · 每日探索与故事线',
+  description: exploreDescription,
+  canonical: ORIGIN + '/explore/',
+  jsonLd: [
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: '探索中心', url: ORIGIN + '/explore/', inLanguage: 'zh-CN', description: exploreDescription, isPartOf: { '@type': 'WebSite', name: BRAND, url: ORIGIN + '/' } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '首页', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '探索中心', item: ORIGIN + '/explore/' }] }
+  ]
+})
+writePage('explore', exploreHtml)
 
 // ---- 主题学习包 /topics/（24 个）
 const topicsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'topics.json'), 'utf8'))
@@ -159,9 +175,9 @@ const topicPages = []
 
 const pillars = [
   { id: 'xue', name: '学语文 · 读诗词', title: '学语文 · 读诗词｜' + BRAND, description: `学语文：${(S.stages?.小学||0)+(S.stages?.初中||0)+(S.stages?.高中||0)} 篇课内必背 + ${S.stages?.课外||0} 篇课外名篇古诗文，按学段与册次整理原文、注释、译文、赏析、背诵清单与 A4 打印版；另有修辞卡片、声律启蒙、名句主题、文言词语、语言知识卡、诗人小传、词牌格律与蒙学文化专题。` },
-  { id: 'zan', name: '积累馆 · 说好句', title: '积累馆 · 说好句｜' + BRAND, description: `积累馆：${S.ciju} 条公版好词好句，按场景、心情、地点、作者与二十四节气查找；另有歇后语 ${S.xiehouyu} 条、成语典故 ${S.chengyu} 个、名言警句 ${S.mingyan} 条、对联 ${S.duilian} 副与每日好句仿写。每句标注作者、作品与年代，附使用建议与白话译文。` },
+  { id: 'zan', name: '积累馆 · 说好句', title: '积累馆 · 说好句｜' + BRAND, description: `积累馆：${S.ciju} 条公版好词好句，按场景、心情、地点、作者与二十四节气查找；另有歇后语 ${S.xiehouyu} 条、成语典故 ${S.chengyu} 个、故事馆 ${S.gushi || 0} 篇故事、名言警句 ${S.mingyan} 条、对联 ${S.duilian} 副与每日好句仿写。每句标注作者、作品与年代，附使用建议与白话译文。` },
   { id: 'dong', name: '懂汉字 · 写汉字', title: '懂汉字 · 写汉字｜' + BRAND, description: `懂汉字：画甲骨 ${S.jiaguChars} 个甲骨字与 ${S.stories} 篇字源故事、猜字谜 ${S.riddles} 篇字谜与 ${S.lamps} 条灯谜、汉兜四字词与诗句猜字，三个站点把汉字认清楚、写明白。` },
-  { id: 'wan', name: '玩语文 · 边玩边学', title: '玩语文 · 边玩边学｜' + BRAND, description: '玩语文：在游戏乐园挑战旗舰游戏月冕、飞花令、成语接龙、歇后语配对、对联拼配与拆字合体，在连词成句里把打乱的汉字连回课文。' }
+  { id: 'wan', name: '玩语文 · 边玩边学', title: '玩语文 · 边玩边学｜' + BRAND, description: '玩语文：在游戏乐园挑战旗舰游戏月冕、飞花令、成语接龙、歇后语配对、对联拼配、拆字合体、诗词接句、成语找错字与偏旁拼字，在连词成句里把打乱的汉字连回课文。' }
 ]
 const pillarPages = []
 for (const pillar of pillars) {
@@ -180,7 +196,10 @@ for (const pillar of pillars) {
   pillarPages.push({ loc: canonical })
 }
 
+const learnManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'learn-pages.json'), 'utf8'))
+const learnPages = (learnManifest.urls || []).map((slug) => ({ loc: ORIGIN + slug }))
+const extraPages = learnPages
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), renderRobots({ origin: ORIGIN }))
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderSitemap([{ loc: ORIGIN + '/' }, ...pillarPages, { loc: ORIGIN + '/legal/' }, { loc: ORIGIN + '/search/' }, { loc: ORIGIN + '/me/' }, ...topicPages]))
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderSitemap([{ loc: ORIGIN + '/' }, ...pillarPages, { loc: ORIGIN + '/legal/' }, { loc: ORIGIN + '/search/' }, { loc: ORIGIN + '/me/' }, { loc: ORIGIN + '/explore/' }, ...topicPages, ...extraPages]))
 const legalBytes = Buffer.byteLength(legalHtml), searchBytes = Buffer.byteLength(searchHtml)
 console.log(`[home] SSR 完成：首页 ${Buffer.byteLength(homeHtml)} 字节，四支柱页 ${pillarPages.length} 个，法律中心 ${legalBytes} 字节，搜索页 ${searchBytes} 字节`)

@@ -1,26 +1,1763 @@
 [
-  {"slug":"mingyue","title":"明月","subtitle":"一轮月色，照见千年心事","stage":"小学高段—高中","goal":"从望月、问月到借月抒怀，读懂月亮为何成了中国诗人最常用的意象。","steps":[{"title":"先读一首","text":"从《静夜思》《水调歌头》入手，注意“月”在句中的位置与情感。","href":"https://k12.diuci.com/"},{"title":"看意象地图","text":"在名句主题里找出含“月”的句子，比较思乡、怀人、旷达三种情绪。","href":"https://k12.diuci.com/mingju"},{"title":"积累好句","text":"去积累馆按场景找月夜相关好句，抄下三句并注出心情。","href":"https://ciju.diuci.com/"},{"title":"玩一局飞花令","text":"以“月”为令字，在 60 秒内默写含“月”的诗句。","href":"https://play.diuci.com/feihua/"},{"title":"拆一个字","text":"猜一条与“月”有关的字谜，体会部件组合。","href":"https://zimi.diuci.com/"},{"title":"回头看方法","text":"读一篇修辞卡片，用比喻或衬托说说“月”为何能写人。","href":"https://k12.diuci.com/rhetoric/"}],"quiz":[{"q":"“举头望明月，低头思故乡”主要借月表达什么？","a":"思乡之情；明月是团圆与故乡的共同象征。"},{"q":"“但愿人长久，千里共婵娟”中的“婵娟”指什么？","a":"指月亮，也代指美好的人间祝愿。"},{"q":"写月夜诗句时，除了“月亮”还可以用哪些词？","a":"玉盘、冰轮、蟾宫、桂魄等代称。"}]},
-  {"slug":"sixiang","title":"思乡","subtitle":"离开之后，才懂故乡的重量","stage":"小学—高中","goal":"梳理思乡诗常见触发物与表现手法。","steps":[{"title":"读三首思乡诗","text":"比较李白、王维、余光中（现代诗选读）写乡愁的不同方式。","href":"https://k12.diuci.com/"},{"title":"找触发物","text":"在名句主题里找明月、秋风、大雁、家书等思乡意象。","href":"https://k12.diuci.com/mingju"},{"title":"场景积累","text":"积累馆“思乡”相关好句写进本子，配一句自己的话。","href":"https://ciju.diuci.com/"},{"title":"飞花令练习","text":"用“乡”“家”“归”做令字，各写三句。","href":"https://play.diuci.com/feihua/"},{"title":"成语与典故","text":"读“莼鲈之思”相关成语，理解典故如何凝练乡愁。","href":"https://ciju.diuci.com/chengyu/"},{"title":"小练笔","text":"用“故乡的……像……”写一句，不超过 30 字。","href":"https://diuci.com/me/"}],"quiz":[{"q":"古诗中常用什么自然物寄托思乡？","a":"明月、大雁、秋风、流水、家书等。"},{"q":"“乡书何处达，归雁洛阳边”用了什么意象？","a":"归雁（鸿雁传书），把思念托付给北归的雁。"},{"q":"思乡诗常从哪个角度落笔？","a":"从远行者或家乡亲人双方落笔（对写法）。"}]},
-  {"slug":"chuntian","title":"春天","subtitle":"草木初生，诗意也发芽","stage":"小学—初中","goal":"积累春景名句，学会从颜色、声音、动作写春。","steps":[{"title":"读春天的诗","text":"从《春晓》《咏柳》《钱塘湖春行》感受不同春景。","href":"https://k12.diuci.com/"},{"title":"按场景找句","text":"在积累馆找踏青、赏花、晨景场景的好句。","href":"https://ciju.diuci.com/"},{"title":"看节气","text":"读立春、雨水、惊蛰、春分四节气，记物候与诗句。","href":"https://k12.diuci.com/jieqi/"},{"title":"声律对对子","text":"用《声律启蒙》里的春景对句练习朗读节奏。","href":"https://k12.diuci.com/shenglv/"},{"title":"成语接龙","text":"从“春暖花开”开始接龙，积累春景成语。","href":"https://play.diuci.com/chengyu/"},{"title":"写观察卡","text":"在档案页记下今天看到的一种春景。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“碧玉妆成一树高，万条垂下绿丝绦”写的是什么？","a":"柳树，把柳枝比作绿色丝带。"},{"q":"春景诗常调动哪些感官？","a":"视觉（颜色）、听觉（鸟鸣、春雨）、触觉（微风）。"},{"q":"立春通常在公历几月初？","a":"2 月上旬（2 月 3—5 日前后）。"}]},
-  {"slug":"biansai","title":"边塞","subtitle":"大漠长风，写出少年气与家国心","stage":"初中—高中","goal":"理解边塞诗的雄浑、苦寒与思归三层情绪。","steps":[{"title":"读边塞代表篇","text":"读王昌龄、岑参、高适、范仲淹相关边塞名篇。","href":"https://k12.diuci.com/"},{"title":"抓意象","text":"整理大漠、孤烟、长河、羌笛、角声、飞雪等意象。","href":"https://k12.diuci.com/mingju"},{"title":"积累好句","text":"在积累馆找豪迈与思归两路好句，对比语气。","href":"https://ciju.diuci.com/"},{"title":"玩成语","text":"用“黄沙百战”“金戈铁马”等积累边塞成语典故。","href":"https://play.diuci.com/chengyu/"},{"title":"对联练习","text":"在积累馆对联库找写景壮阔的对联，试对对子。","href":"https://ciju.diuci.com/duilian/"},{"title":"读文言词","text":"积累“烽、燧、戍、徼”等边塞相关文言词语。","href":"https://k12.diuci.com/wenyan/"}],"quiz":[{"q":"“但使龙城飞将在，不教胡马度阴山”表达了什么？","a":"对良将的渴慕与保家卫国的愿望。"},{"q":"边塞诗常见哪两类情感？","a":"豪迈报国与久戍思归、厌战思乡。"},{"q":"“大漠孤烟直，长河落日圆”的画面特点？","a":"构图开阔、线条简练，直与圆形成对比。"}]},
-  {"slug":"songbie","title":"送别","subtitle":"不必落泪，也能把离别写得辽阔","stage":"小学—高中","goal":"比较送别诗的安慰、不舍与勉励三种写法。","steps":[{"title":"读送别诗","text":"读《送元二使安西》《芙蓉楼送辛渐》《送杜少府之任蜀州》。","href":"https://k12.diuci.com/"},{"title":"找意象","text":"整理柳、酒、长亭、孤帆、落日等送别意象。","href":"https://k12.diuci.com/mingju"},{"title":"积累句子","text":"积累馆找送别场景好句，标出最打动你的一个字。","href":"https://ciju.diuci.com/"},{"title":"成语典故","text":"了解“折柳赠别”“阳关三叠”的来历。","href":"https://ciju.diuci.com/chengyu/"},{"title":"对联拼配","text":"用对联拼配练习上下联意境对仗。","href":"https://play.diuci.com/duilian/"},{"title":"诵读录音","text":"读一首送别诗，注意停顿与语气。","href":"https://k12.diuci.com/print"}],"quiz":[{"q":"“海内存知己，天涯若比邻”是什么风格的送别？","a":"豁达豪迈、以友情超越距离的安慰。"},{"q":"古人送别为何常折柳？","a":"“柳”谐音“留”，表达挽留；柳枝柔长也象征依依不舍。"},{"q":"“孤帆远影碧空尽”下一句是？","a":"唯见长江天际流。"}]},
-  {"slug":"shanshui","title":"山水","subtitle":"把眼睛交给山川，把心放回自然","stage":"小学—高中","goal":"学习山水诗移步换景和动静结合。","steps":[{"title":"读山水名篇","text":"读《望庐山瀑布》《山居秋暝》《饮湖上初晴后雨》。","href":"https://k12.diuci.com/"},{"title":"看空间顺序","text":"标出诗中远近、高低、视听变化。","href":"https://k12.diuci.com/mingju"},{"title":"积累好句","text":"积累馆找登山、溪边、雨后场景的好句。","href":"https://ciju.diuci.com/"},{"title":"看节气物候","text":"读清明、谷雨、白露、霜降里的山水气象。","href":"https://k12.diuci.com/jieqi/"},{"title":"看诗中有画","text":"用画甲骨工具写一个山水字，观察字形里的自然。","href":"https://jiagu.diuci.com/"},{"title":"小自测","text":"合上书，用四句话复述一首诗的景物与心情。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“空山不见人，但闻人语响”用了什么手法？","a":"以动衬静（以声衬静），突出山的幽静。"},{"q":"“山重水复疑无路，柳暗花明又一村”常用来比喻什么？","a":"困境中出现转机与希望。"},{"q":"山水诗中的“移步换景”是什么意思？","a":"随着观察位置移动，画面景物依次变化。"}]},
-  {"slug":"dushu","title":"读书","subtitle":"书卷多情似故人","stage":"小学—高中","goal":"积累劝学与读书诗，建立自己的读书方法。","steps":[{"title":"读劝学诗","text":"读《冬夜读书示子聿》《观书有感》等名篇。","href":"https://k12.diuci.com/"},{"title":"积累名言","text":"积累馆名言警句里找读书主题，抄三句。","href":"https://ciju.diuci.com/mingyan/"},{"title":"成语典故","text":"了解“囊萤映雪”“凿壁偷光”等苦读典故。","href":"https://ciju.diuci.com/chengyu/"},{"title":"文言词","text":"读文言词语卡，积累“谓”“尝”“乃”等常见词。","href":"https://k12.diuci.com/wenyan/"},{"title":"字词辨析","text":"做几组近义词辨析，提升表达准确度。","href":"https://k12.diuci.com/zibian/"},{"title":"写一句计划","text":"在档案页写下本周读书计划。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“问渠那得清如许？为有源头活水来”比喻什么？","a":"不断读书汲取新知，思想才保持清明。"},{"q":"“纸上得来终觉浅”下一句？","a":"绝知此事要躬行。"},{"q":"读书诗常把什么比作源头活水？","a":"持续不断的读书与新知。"}]},
-  {"slug":"meihua","title":"梅花","subtitle":"凌寒独自开，写的是花也是人","stage":"小学—高中","goal":"体会梅花的孤傲高洁意象与托物言志。","steps":[{"title":"读梅花诗","text":"读王安石《梅花》、陆游《卜算子·咏梅》、毛泽东《卜算子·咏梅》。","href":"https://k12.diuci.com/"},{"title":"比较情感","text":"比较孤独坚守与乐观报春两种梅花形象。","href":"https://k12.diuci.com/mingju"},{"title":"积累好句","text":"在积累馆找冬景、雪、梅相关好句。","href":"https://ciju.diuci.com/"},{"title":"节气串联","text":"读小寒、大寒、立春，观察梅花与节气的关系。","href":"https://k12.diuci.com/jieqi/"},{"title":"趣味游戏","text":"去猜字谜或拆字游戏，找带“木”部件的字。","href":"https://play.diuci.com/chaizi/"},{"title":"写一句托物","text":"选一种植物，用一句话写它的品格。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“不要人夸好颜色，只留清气满乾坤”写的是哪种花？","a":"墨梅（王冕《墨梅》），借梅自喻高洁。"},{"q":"“零落成泥碾作尘，只有香如故”出自哪里？","a":"陆游《卜算子·咏梅》。"},{"q":"托物言志是什么手法？","a":"借具体事物的特征寄托作者的志向品格。"}]},
-  {"slug":"changjiang","title":"长江","subtitle":"大江东去，一条江流过半部诗史","stage":"小学—高中","goal":"沿长江意象梳理送别、怀古与豪情。","steps":[{"title":"读长江名句","text":"读“孤帆远影碧空尽”“大江东去”“不尽长江滚滚来”。","href":"https://k12.diuci.com/"},{"title":"地理与诗情","text":"在积累馆“附近的诗句”找长江沿线诗句。","href":"https://ciju.diuci.com/"},{"title":"豪放词","text":"读《念奴娇·赤壁怀古》，感受江水与历史。","href":"https://k12.diuci.com/mingju"},{"title":"对联练习","text":"积累馆对联库找长江相关楹联，朗读对仗。","href":"https://ciju.diuci.com/duilian/"},{"title":"成语典故","text":"积累“大江东去”“中流击楫”等与水有关的成语。","href":"https://ciju.diuci.com/chengyu/"},{"title":"飞花令","text":"用“江”做令字，写出五句诗。","href":"https://play.diuci.com/feihua/"}],"quiz":[{"q":"“无边落木萧萧下”下一句是？","a":"不尽长江滚滚来（杜甫《登高》）。"},{"q":"“大江东去，浪淘尽”出自哪位词人？","a":"苏轼《念奴娇·赤壁怀古》。"},{"q":"长江在古诗中常象征什么？","a":"时间流逝、历史沧桑与开阔胸襟。"}]},
-  {"slug":"huanghe","title":"黄河","subtitle":"九曲黄河，奔涌着民族的底色","stage":"小学—高中","goal":"理解黄河意象的雄浑壮阔与家国情怀。","steps":[{"title":"读黄河诗句","text":"读“黄河远上白云间”“黄河之水天上来”等名句。","href":"https://k12.diuci.com/"},{"title":"看意象","text":"整理黄河、沙、浪、昆仑等壮阔意象。","href":"https://k12.diuci.com/mingju"},{"title":"边塞与豪情","text":"比较黄河在边塞诗与抒情诗里的不同气质。","href":"https://ciju.diuci.com/"},{"title":"成语积累","text":"积累“河清海晏”“中流砥柱”等与河有关的成语。","href":"https://ciju.diuci.com/chengyu/"},{"title":"对联库","text":"在积累馆对联里找写江河的对句。","href":"https://ciju.diuci.com/duilian/"},{"title":"朗读练习","text":"用打印页读一篇黄河相关诗文并标注重音。","href":"https://k12.diuci.com/print"}],"quiz":[{"q":"“黄河远上白云间”下一句？","a":"一片孤城万仞山（王之涣《凉州词》）。"},{"q":"“黄河之水天上来”下一句？","a":"奔流到海不复回（李白《将进酒》）。"},{"q":"黄河为什么常被称作母亲河？","a":"黄河流域是中华文明重要发祥地，孕育农耕文明。"}]},
-  {"slug":"muai","title":"母爱","subtitle":"临行密密缝，最深的爱在细节里","stage":"小学—初中","goal":"从细节描写体会亲情，学会写具体的小事。","steps":[{"title":"读《游子吟》","text":"圈出“密密缝”“迟迟归”等细节，体会动作里的情感。","href":"https://k12.diuci.com/"},{"title":"名句主题","text":"在名句主题里找写亲情的句子并朗读。","href":"https://k12.diuci.com/mingju"},{"title":"积累好句","text":"在积累馆找家常、离别、牵挂场景的句子。","href":"https://ciju.diuci.com/"},{"title":"成语典故","text":"了解“寸草春晖”的出处与含义。","href":"https://ciju.diuci.com/chengyu/"},{"title":"声律启蒙","text":"读《声律启蒙》对句，感受整齐节奏。","href":"https://k12.diuci.com/shenglv/"},{"title":"写一句话","text":"记录妈妈今天做过的一件小事，不加评价只写动作。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“谁言寸草心，报得三春晖”作者是谁？","a":"孟郊《游子吟》。"},{"q":"“寸草春晖”比喻什么？","a":"父母恩情深厚，子女难以报答。"},{"q":"写亲情最有效的方法是什么？","a":"抓具体动作、物件与场景细节，少用空泛形容词。"}]},
-  {"slug":"shaonian","title":"少年","subtitle":"鲜衣怒马，正是读书与立志时","stage":"小学—高中","goal":"从少年志向与惜时名句中汲取行动力。","steps":[{"title":"读少年诗","text":"读“少年易学老难成”“恰同学少年”等诗文。","href":"https://k12.diuci.com/"},{"title":"惜时名句","text":"积累馆找惜时与励志名言，选一句当座右铭。","href":"https://ciju.diuci.com/mingyan/"},{"title":"文言词","text":"积累“少、壮、暮、勉”等相关文言词。","href":"https://k12.diuci.com/wenyan/"},{"title":"成语接龙","text":"从“朝气蓬勃”开始接龙，积累少年气质成语。","href":"https://play.diuci.com/chengyu/"},{"title":"主题词句","text":"在名句主题里找青春、理想相关诗篇。","href":"https://k12.diuci.com/mingju"},{"title":"今日计划","text":"去学习档案页定下今天的三个小目标。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“少壮不努力”下一句？","a":"老大徒伤悲（汉乐府《长歌行》）。"},{"q":"“少年易学老难成”下一句？","a":"一寸光阴不可轻（朱熹）。"},{"q":"写惜时主题可用哪些意象？","a":"流水、白驹、朝露、飞梭等。"}]},
-  {"slug":"qiusi","title":"秋思","subtitle":"一叶落而知天下秋","stage":"小学—高中","goal":"从秋景、秋声、秋思三层读懂悲秋与颂秋。","steps":[{"title":"读秋诗","text":"读《山行》《天净沙·秋思》《秋词》。","href":"https://k12.diuci.com/"},{"title":"对比两路秋情","text":"比较“自古逢秋悲寂寥”与“我言秋日胜春朝”。","href":"https://k12.diuci.com/mingju"},{"title":"节气物候","text":"读立秋、白露、霜降，记录秋季物候。","href":"https://k12.diuci.com/jieqi/"},{"title":"积累好句","text":"积累馆找秋天、落叶、月夜场景的句子。","href":"https://ciju.diuci.com/"},{"title":"飞花令","text":"用“秋”做令字默写诗句。","href":"https://play.diuci.com/feihua/"},{"title":"写观察","text":"记录窗外的秋意变化。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“自古逢秋悲寂寥，我言秋日胜春朝”作者？","a":"刘禹锡《秋词》。"},{"q":"“天净沙·秋思”的作者是谁？","a":"马致远，元曲小令名篇。"},{"q":"“一叶落而知天下秋”体现什么观察方法？","a":"以小见大，从细微征兆推知整体变化。"}]},
-  {"slug":"tianyuan","title":"田园","subtitle":"稻花香里，慢下来读生活","stage":"小学—初中","goal":"体会田园诗的安宁、劳作与童趣。","steps":[{"title":"读田园诗","text":"读《归园田居》《四时田园杂兴》《西江月·夜行黄沙道中》。","href":"https://k12.diuci.com/"},{"title":"找画面","text":"给每首诗列三样景物和一种声音。","href":"https://k12.diuci.com/mingju"},{"title":"积累好句","text":"积累馆找菜市场、做饭、散步、乡村场景好句。","href":"https://ciju.diuci.com/"},{"title":"节气农事","text":"读芒种、小满、秋分里的农事活动。","href":"https://k12.diuci.com/jieqi/"},{"title":"拆字游戏","text":"拆字合体里认识与草木、田土有关的字。","href":"https://play.diuci.com/chaizi/"},{"title":"写一段", "text":"用“看见……听见……”写四行田园小景。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“稻花香里说丰年”下一句？","a":"听取蛙声一片（辛弃疾《西江月》）。"},{"q":"田园诗派代表诗人有哪些？","a":"陶渊明、王维、孟浩然、范成大等。"},{"q":"“童孙未解供耕织”下一句？","a":"也傍桑阴学种瓜（范成大）。"}]},
-  {"slug":"denggao","title":"登高","subtitle":"站得更高，才看见更远的自己","stage":"初中—高中","goal":"理解登高诗的视野、抱负与身世之感。","steps":[{"title":"读登高诗","text":"读《登鹳雀楼》《望岳》《登高》。","href":"https://k12.diuci.com/"},{"title":"分层次","text":"标出所见、所思、所感三层，理解情景交融。","href":"https://k12.diuci.com/mingju"},{"title":"积累好句","text":"积累馆找登顶、出发、山路场景好句。","href":"https://ciju.diuci.com/"},{"title":"对联拼配","text":"在游戏中练习上下联对仗与意境。","href":"https://play.diuci.com/duilian/"},{"title":"修辞卡片","text":"读夸张与对偶修辞卡，分析名句气势。","href":"https://k12.diuci.com/rhetoric/"},{"title":"朗读训练","text":"用打印页大声朗读两首登高诗。","href":"https://k12.diuci.com/print"}],"quiz":[{"q":"“会当凌绝顶，一览众山小”作者？","a":"杜甫《望岳》。"},{"q":"“无边落木萧萧下，不尽长江滚滚来”出自？","a":"杜甫《登高》。"},{"q":"登高诗常见的两种情感走向？","a":"开阔奋发与羁旅身世之悲。"}]},
-  {"slug":"aiguo","title":"爱国","subtitle":"赤子之心，落在字里行间","stage":"小学—高中","goal":"从古诗与近现代诗文中理解家国情怀。","steps":[{"title":"读爱国名篇","text":"读陆游、文天祥、龚自珍等爱国名篇名句。","href":"https://k12.diuci.com/"},{"title":"名句主题","text":"在名句主题里找爱国、责任主题句，做摘抄。","href":"https://k12.diuci.com/mingju"},{"title":"成语典故","text":"积累“精忠报国”“天下兴亡”等成语。","href":"https://ciju.diuci.com/chengyu/"},{"title":"文言词","text":"积累“忧、患、社稷、黎庶”等文言词。","href":"https://k12.diuci.com/wenyan/"},{"title":"声律与对联","text":"读豪迈风格对联，感受对仗气势。","href":"https://ciju.diuci.com/duilian/"},{"title":"写感悟","text":"用两句话写下你对“家国”的理解。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“王师北定中原日，家祭无忘告乃翁”作者？","a":"陆游《示儿》。"},{"q":"“人生自古谁无死？留取丹心照汗青”作者？","a":"文天祥《过零丁洋》。"},{"q":"“落红不是无情物，化作春泥更护花”表达什么？","a":"即使离开也仍愿奉献力量（龚自珍《己亥杂诗》）。"}]},
-  {"slug":"youqing","title":"友情","subtitle":"海内存知己，天涯若比邻","stage":"小学—高中","goal":"理解古诗中友情的表达方式与交往之道。","steps":[{"title":"读友情诗","text":"读《送杜少府之任蜀州》《赠汪伦》《闻王昌龄左迁龙标遥有此寄》。","href":"https://k12.diuci.com/"},{"title":"比较写法","text":"比较直接抒情与借景寄情两种写法。","href":"https://k12.diuci.com/mingju"},{"title":"积累句子","text":"积累馆找聚会、送别、想念朋友场景好句。","href":"https://ciju.diuci.com/"},{"title":"成语典故","text":"积累“高山流水”“管鲍之交”等友情典故。","href":"https://ciju.diuci.com/chengyu/"},{"title":"歇后语配对","text":"玩一局歇后语配对，练口语表达。","href":"https://play.diuci.com/xiehouyu/"},{"title":"给朋友写一句","text":"仿写一句送别或祝福。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“桃花潭水深千尺”下一句？","a":"不及汪伦送我情（李白《赠汪伦》）。"},{"q":"“高山流水”典故讲的是哪两人的友谊？","a":"俞伯牙与钟子期。"},{"q":"“我寄愁心与明月，随君直到夜郎西”作者？","a":"李白《闻王昌龄左迁龙标遥有此寄》。"}]},
-  {"slug":"shijian","title":"时间","subtitle":"光阴不语，却在诗里走得很响","stage":"小学—高中","goal":"认识惜时主题与时间意象，制定可执行的小计划。","steps":[{"title":"读惜时诗","text":"读《长歌行》《题西林壁》外的惜时名篇如《金缕衣》《劝学》。","href":"https://k12.diuci.com/"},{"title":"时间意象","text":"整理流水、朝露、白驹、日晷等时间意象。","href":"https://k12.diuci.com/mingju"},{"title":"名言警句","text":"积累馆名言里找惜时名句三则。","href":"https://ciju.diuci.com/mingyan/"},{"title":"成语接龙","text":"接龙“争分夺秒”，积累时间相关成语。","href":"https://play.diuci.com/chengyu/"},{"title":"语文知识卡","text":"复习语言知识卡，整理表示时间的词语。","href":"https://k12.diuci.com/grammar/"},{"title":"定一个小目标","text":"在档案页记下今天要完成的一件事。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“少壮不努力，老大徒伤悲”出自？","a":"汉乐府《长歌行》。"},{"q":"“一寸光阴一寸金”下一句？","a":"寸金难买寸光阴。"},{"q":"古诗常借什么写时间流逝？","a":"流水、日影、秋叶、白发等。"}]},
-  {"slug":"hehua","title":"荷花","subtitle":"出淤泥而不染，夏日最清的一笔","stage":"小学—初中","goal":"积累荷花意象，练习从形色香多角度描写。","steps":[{"title":"读荷花诗文","text":"读《晓出净慈寺送林子方》《爱莲说》。","href":"https://k12.diuci.com/"},{"title":"形色香","text":"从形状、颜色、香气、姿态四个角度做观察卡。","href":"https://k12.diuci.com/mingju"},{"title":"积累好句","text":"积累馆找夏天、荷塘场景好句。","href":"https://ciju.diuci.com/"},{"title":"节气串联","text":"读小暑、大暑物候，了解夏季花信。","href":"https://k12.diuci.com/jieqi/"},{"title":"修辞卡片","text":"读比喻与拟人卡，改写一句荷花描写。","href":"https://k12.diuci.com/rhetoric/"},{"title":"小练笔","text":"写三句荷塘观察日记。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“接天莲叶无穷碧”下一句？","a":"映日荷花别样红（杨万里）。"},{"q":"《爱莲说》作者是谁？","a":"周敦颐（宋）。"},{"q":"“出淤泥而不染”用荷花比喻什么品格？","a":"身处污浊环境仍保持高洁品格。"}]},
-  {"slug":"xuejing","title":"雪景","subtitle":"忽如一夜春风来，千树万树梨花开","stage":"小学—高中","goal":"欣赏雪景诗奇妙的比喻与留白。","steps":[{"title":"读雪诗","text":"读《江雪》《逢雪宿芙蓉山主人》《白雪歌送武判官归京》。","href":"https://k12.diuci.com/"},{"title":"找比喻","text":"圈出雪景诗中的比喻，比较本体与喻体。","href":"https://k12.diuci.com/rhetoric/"},{"title":"积累好句","text":"积累馆找冬天下雪、热饮、围炉场景好句。","href":"https://ciju.diuci.com/"},{"title":"节气","text":"读小雪、大雪、冬至，了解雪与节令。","href":"https://k12.diuci.com/jieqi/"},{"title":"猜字谜","text":"在猜字谜里找与冰雪有关的字谜。","href":"https://zimi.diuci.com/"},{"title":"朗读","text":"选一首雪景诗，读出静与冷的意境。","href":"https://k12.diuci.com/print"}],"quiz":[{"q":"“孤舟蓑笠翁，独钓寒江雪”作者？","a":"柳宗元《江雪》。"},{"q":"“忽如一夜春风来”下一句？","a":"千树万树梨花开（岑参）。"},{"q":"“遥知不是雪，为有暗香来”写的是什么花？","a":"梅花（王安石《梅花》）。"}]},
-  {"slug":"jiu","title":"酒","subtitle":"一杯浊酒，盛着豪情与离愁","stage":"初中—高中","goal":"梳理酒意象在送别、思乡、豪放中的不同作用。","steps":[{"title":"读酒诗","text":"读“劝君更尽一杯酒”“明月几时有”“白日放歌须纵酒”。","href":"https://k12.diuci.com/"},{"title":"分辨情绪","text":"把酒诗分成送别、思乡、豪迈、忧思四类。","href":"https://k12.diuci.com/mingju"},{"title":"积累句子","text":"积累馆找聚会、独饮、饯行场景好句。","href":"https://ciju.diuci.com/"},{"title":"成语典故","text":"了解“青梅煮酒”“杯酒释兵权”等典故成语。","href":"https://ciju.diuci.com/chengyu/"},{"title":"名句接龙","text":"用飞花令以“酒”为令字默写诗句。","href":"https://play.diuci.com/feihua/"},{"title":"文言词","text":"积累“樽、觞、酌、酣”等文言词。","href":"https://k12.diuci.com/wenyan/"}],"quiz":[{"q":"“劝君更尽一杯酒”下一句？","a":"西出阳关无故人（王维）。"},{"q":"“明月几时有？把酒问青天”作者？","a":"苏轼《水调歌头》。"},{"q":"“白日放歌须纵酒”下一句？","a":"青春作伴好还乡（杜甫）。"}]},
-  {"slug":"liu","title":"柳","subtitle":"万条垂下绿丝绦，一枝一叶总关情","stage":"小学—初中","goal":"认识柳在春景与送别中的双重意象。","steps":[{"title":"读咏柳诗","text":"读《咏柳》《绝句·两个黄鹂鸣翠柳》《送元二使安西》。","href":"https://k12.diuci.com/"},{"title":"看比喻","text":"比较咏柳诗中把柳比作什么。","href":"https://k12.diuci.com/rhetoric/"},{"title":"积累好句","text":"积累馆找春天杨柳、河堤场景好句。","href":"https://ciju.diuci.com/"},{"title":"对联拼配","text":"在游戏中找含柳的对联，感受对仗。","href":"https://play.diuci.com/duilian/"},{"title":"拆字游戏","text":"拆一拆带“木”的字，理解形旁表义。","href":"https://play.diuci.com/chaizi/"},{"title":"观察记录","text":"观察一棵树，写下三行变化。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“碧玉妆成一树高”下一句？","a":"万条垂下绿丝绦（贺知章《咏柳》）。"},{"q":"古人折柳送别的原因是什么？","a":"“柳”与“留”谐音，表达挽留与不舍。"},{"q":"“羌笛何须怨杨柳”的“杨柳”指什么？","a":"既指杨柳曲，也暗含离别之情。"}]},
-  {"slug":"hongyan","title":"鸿雁","subtitle":"云中谁寄锦书来","stage":"初中—高中","goal":"理解鸿雁传书意象与书信文化。","steps":[{"title":"读雁诗","text":"读“乡书何处达？归雁洛阳边”“雁字回时，月满西楼”。","href":"https://k12.diuci.com/"},{"title":"意象整理","text":"汇总鸿雁与思乡、书信、季节的关系。","href":"https://k12.diuci.com/mingju"},{"title":"积累好句","text":"积累馆找思乡、秋天、远行场景好句。","href":"https://ciju.diuci.com/"},{"title":"成语典故","text":"了解“鸿雁传书”“鱼雁尺素”的典故。","href":"https://ciju.diuci.com/chengyu/"},{"title":"文言词","text":"读文言词语卡，认识“书、简、札、笺”。","href":"https://k12.diuci.com/wenyan/"},{"title":"飞花令","text":"以“雁”为令字，默写三句诗。","href":"https://play.diuci.com/feihua/"}],"quiz":[{"q":"“乡书何处达”下一句？","a":"归雁洛阳边（王湾《次北固山下》）。"},{"q":"“雁字回时，月满西楼”作者？","a":"李清照《一剪梅》。"},{"q":"鸿雁在古诗中常象征什么？","a":"书信、思乡、季节更替与相思。"}]},
-  {"slug":"xinnian","title":"新年","subtitle":"爆竹声中一岁除，春风送暖入屠苏","stage":"小学—初中","goal":"了解传统年节诗词与节日民俗。","steps":[{"title":"读年节诗","text":"读《元日》《除夜雪》《青玉案·元夕》。","href":"https://k12.diuci.com/"},{"title":"节日文化","text":"去节气专题了解立春与春节时间关系。","href":"https://k12.diuci.com/jieqi/"},{"title":"积累好句","text":"积累馆找除夕、团圆、烟火场景好句。","href":"https://ciju.diuci.com/"},{"title":"对联库","text":"挑一副春联，分析上下联对仗与平仄。","href":"https://ciju.diuci.com/duilian/"},{"title":"歇后语","text":"玩一局歇后语配对，积累生活化表达。","href":"https://play.diuci.com/xiehouyu/"},{"title":"写新年愿望","text":"用一句对偶句写下新年愿望。","href":"https://diuci.com/me/"}],"quiz":[{"q":"“爆竹声中一岁除”下一句？","a":"春风送暖入屠苏（王安石《元日》）。"},{"q":"“千门万户曈曈日”下一句？","a":"总把新桃换旧符。"},{"q":"“新桃换旧符”反映什么民俗？","a":"贴春联、换桃符，辞旧迎新。"}]}
+  {
+    "slug": "mingyue",
+    "title": "明月",
+    "subtitle": "一轮月色，照见千年心事",
+    "stage": "小学高段—高中",
+    "goal": "从望月、问月到借月抒怀，读懂月亮为何成了中国诗人最常用的意象。",
+    "steps": [
+      {
+        "title": "先读一首",
+        "text": "从《静夜思》《水调歌头》入手，注意“月”在句中的位置与情感。",
+        "href": "https://k12.diuci.com/poems/%E5%88%9D%E4%B8%AD/%E4%B9%9D%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E6%B0%B4%E8%B0%83%E6%AD%8C%E5%A4%B4"
+      },
+      {
+        "title": "看意象地图",
+        "text": "在名句主题里找出含“月”的句子，比较思乡、怀人、旷达三种情绪。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累好句",
+        "text": "去积累馆按场景找月夜相关好句，抄下三句并注出心情。",
+        "href": "https://ciju.diuci.com/scenes/?id=zhongqiu"
+      },
+      {
+        "title": "玩一局飞花令",
+        "text": "以“月”为令字，在 60 秒内默写含“月”的诗句。",
+        "href": "https://play.diuci.com/feihua/"
+      },
+      {
+        "title": "拆一个字",
+        "text": "猜一条与“月”有关的字谜，体会部件组合。",
+        "href": "https://zimi.diuci.com/book/daily/"
+      },
+      {
+        "title": "回头看方法",
+        "text": "读一篇修辞卡片，用比喻或衬托说说“月”为何能写人。",
+        "href": "https://k12.diuci.com/rhetoric/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“举头望明月，低头思故乡”主要借月表达什么？",
+        "a": "思乡之情；明月是团圆与故乡的共同象征。"
+      },
+      {
+        "q": "“但愿人长久，千里共婵娟”中的“婵娟”指什么？",
+        "a": "指月亮，也代指美好的人间祝愿。",
+        "options": [
+          "太阳",
+          "月亮",
+          "星星"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "写月夜诗句时，除了“月亮”还可以用哪些词？",
+        "a": "玉盘、冰轮、蟾宫、桂魄等代称。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/mingyue.jpg",
+      "alt": "月下把杯图：高士在月下举杯",
+      "caption": "南宋 马远（传）《月下把杯图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.162
+    }
+  },
+  {
+    "slug": "sixiang",
+    "title": "思乡",
+    "subtitle": "离开之后，才懂故乡的重量",
+    "stage": "小学—高中",
+    "goal": "梳理思乡诗常见触发物与表现手法。",
+    "steps": [
+      {
+        "title": "读三首思乡诗",
+        "text": "比较李白、王维、余光中（现代诗选读）写乡愁的不同方式。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%B8%80%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E9%9D%99%E5%A4%9C%E6%80%9D"
+      },
+      {
+        "title": "找触发物",
+        "text": "在名句主题里找明月、秋风、大雁、家书等思乡意象。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "场景积累",
+        "text": "积累馆“思乡”相关好句写进本子，配一句自己的话。",
+        "href": "https://ciju.diuci.com/scenes/?id=yidi"
+      },
+      {
+        "title": "飞花令练习",
+        "text": "用“乡”“家”“归”做令字，各写三句。",
+        "href": "https://play.diuci.com/feihua/"
+      },
+      {
+        "title": "成语与典故",
+        "text": "读“莼鲈之思”相关成语，理解典故如何凝练乡愁。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "小练笔",
+        "text": "用“故乡的……像……”写一句，不超过 30 字。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "古诗中常用什么自然物寄托思乡？",
+        "a": "明月、大雁、秋风、流水、家书等。"
+      },
+      {
+        "q": "“乡书何处达，归雁洛阳边”用了什么意象？",
+        "a": "归雁（鸿雁传书），把思念托付给北归的雁。",
+        "options": [
+          "归雁",
+          "荷花",
+          "蝉声"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "思乡诗常从哪个角度落笔？",
+        "a": "从远行者或家乡亲人双方落笔（对写法）。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/sixiang.jpg",
+      "alt": "查士标山水册中的望月图",
+      "caption": "清 查士标《山水册·望月》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.24
+    }
+  },
+  {
+    "slug": "chuntian",
+    "title": "春天",
+    "subtitle": "草木初生，诗意也发芽",
+    "stage": "小学—初中",
+    "goal": "积累春景名句，学会从颜色、声音、动作写春。",
+    "steps": [
+      {
+        "title": "读春天的诗",
+        "text": "从《春晓》《咏柳》《钱塘湖春行》感受不同春景。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%B8%80%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E6%98%A5%E6%99%93"
+      },
+      {
+        "title": "按场景找句",
+        "text": "在积累馆找踏青、赏花、晨景场景的好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=chuchun"
+      },
+      {
+        "title": "看节气",
+        "text": "读立春、雨水、惊蛰、春分四节气，记物候与诗句。",
+        "href": "https://k12.diuci.com/jieqi/"
+      },
+      {
+        "title": "声律对对子",
+        "text": "用《声律启蒙》里的春景对句练习朗读节奏。",
+        "href": "https://k12.diuci.com/shenglv/"
+      },
+      {
+        "title": "成语接龙",
+        "text": "从“春暖花开”开始接龙，积累春景成语。",
+        "href": "https://play.diuci.com/chengyu/"
+      },
+      {
+        "title": "写观察卡",
+        "text": "在档案页记下今天看到的一种春景。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“碧玉妆成一树高，万条垂下绿丝绦”写的是什么？",
+        "a": "柳树，把柳枝比作绿色丝带。",
+        "options": [
+          "柳树",
+          "桃花",
+          "青草"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "春景诗常调动哪些感官？",
+        "a": "视觉（颜色）、听觉（鸟鸣、春雨）、触觉（微风）。"
+      },
+      {
+        "q": "立春通常在公历几月初？",
+        "a": "2 月上旬（2 月 3—5 日前后）。",
+        "options": [
+          "1 月上旬",
+          "2 月上旬",
+          "4 月中旬"
+        ],
+        "answer": 1
+      }
+    ],
+    "trails": [
+      {
+        "id": "trail-guwen-chengyu",
+        "title": "古文里的成语：读名篇，认成语",
+        "reason": "春风得意的“春风”不只是天气，也是诗人考中后的好心情。"
+      }
+    ],
+    "image": {
+      "src": "/assets/img/topics/chuntian.jpg",
+      "alt": "髡残春景山水：春山新绿",
+      "caption": "清 髡残《春景山水》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 2.118
+    }
+  },
+  {
+    "slug": "biansai",
+    "title": "边塞",
+    "subtitle": "大漠长风，写出少年气与家国心",
+    "stage": "初中—高中",
+    "goal": "理解边塞诗的雄浑、苦寒与思归三层情绪。",
+    "steps": [
+      {
+        "title": "读边塞代表篇",
+        "text": "读王昌龄、岑参、高适、范仲淹相关边塞名篇。",
+        "href": "https://k12.diuci.com/poems/%E5%88%9D%E4%B8%AD/%E5%85%AB%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E4%BD%BF%E8%87%B3%E5%A1%9E%E4%B8%8A"
+      },
+      {
+        "title": "抓意象",
+        "text": "整理大漠、孤烟、长河、羌笛、角声、飞雪等意象。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累好句",
+        "text": "在积累馆找豪迈与思归两路好句，对比语气。",
+        "href": "https://ciju.diuci.com/places/?id=bianguan"
+      },
+      {
+        "title": "玩成语",
+        "text": "用“黄沙百战”“金戈铁马”等积累边塞成语典故。",
+        "href": "https://play.diuci.com/chengyu/"
+      },
+      {
+        "title": "对联练习",
+        "text": "在积累馆对联库找写景壮阔的对联，试对对子。",
+        "href": "https://ciju.diuci.com/duilian/"
+      },
+      {
+        "title": "读文言词",
+        "text": "积累“烽、燧、戍、徼”等边塞相关文言词语。",
+        "href": "https://k12.diuci.com/wenyan/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“但使龙城飞将在，不教胡马度阴山”表达了什么？",
+        "a": "对良将的渴慕与保家卫国的愿望。",
+        "options": [
+          "对良将的渴慕与保家卫国的愿望",
+          "对隐居生活的向往",
+          "对科举失意的抱怨"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "边塞诗常见哪两类情感？",
+        "a": "豪迈报国与久戍思归、厌战思乡。"
+      },
+      {
+        "q": "“大漠孤烟直，长河落日圆”的画面特点？",
+        "a": "构图开阔、线条简练，直与圆形成对比。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/biansai.jpg",
+      "alt": "三骑射雁：塞外骑手弯弓射雁",
+      "caption": "宋 佚名《三骑射雁图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.111
+    }
+  },
+  {
+    "slug": "songbie",
+    "title": "送别",
+    "subtitle": "不必落泪，也能把离别写得辽阔",
+    "stage": "小学—高中",
+    "goal": "比较送别诗的安慰、不舍与勉励三种写法。",
+    "steps": [
+      {
+        "title": "读送别诗",
+        "text": "读《送元二使安西》《芙蓉楼送辛渐》《送杜少府之任蜀州》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E5%85%AD%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E9%80%81%E5%85%83%E4%BA%8C%E4%BD%BF%E5%AE%89%E8%A5%BF"
+      },
+      {
+        "title": "找意象",
+        "text": "整理柳、酒、长亭、孤帆、落日等送别意象。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累句子",
+        "text": "积累馆找送别场景好句，标出最打动你的一个字。",
+        "href": "https://ciju.diuci.com/scenes/?id=songbie"
+      },
+      {
+        "title": "成语典故",
+        "text": "了解“折柳赠别”“阳关三叠”的来历。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "对联拼配",
+        "text": "用对联拼配练习上下联意境对仗。",
+        "href": "https://play.diuci.com/duilian/"
+      },
+      {
+        "title": "诵读录音",
+        "text": "读一首送别诗，注意停顿与语气。",
+        "href": "https://k12.diuci.com/print"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“海内存知己，天涯若比邻”是什么风格的送别？",
+        "a": "豁达豪迈、以友情超越距离的安慰。"
+      },
+      {
+        "q": "古人送别为何常折柳？",
+        "a": "“柳”谐音“留”，表达挽留；柳枝柔长也象征依依不舍。",
+        "options": [
+          "“柳”与“留”谐音，表达挽留与不舍",
+          "柳树是最早发芽的树",
+          "古人认为柳枝可以驱邪"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“孤帆远影碧空尽”下一句是？",
+        "a": "唯见长江天际流。",
+        "options": [
+          "唯见长江天际流",
+          "烟花三月下扬州",
+          "春风不度玉门关"
+        ],
+        "answer": 0
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/songbie.jpg",
+      "alt": "秋山行旅：旅人行走在秋山之间",
+      "caption": "元 盛懋《秋山行旅图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.213
+    }
+  },
+  {
+    "slug": "shanshui",
+    "title": "山水",
+    "subtitle": "把眼睛交给山川，把心放回自然",
+    "stage": "小学—高中",
+    "goal": "学习山水诗移步换景和动静结合。",
+    "steps": [
+      {
+        "title": "读山水名篇",
+        "text": "读《望庐山瀑布》《山居秋暝》《饮湖上初晴后雨》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%BA%94%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E5%B1%B1%E5%B1%85%E7%A7%8B%E6%9A%9D"
+      },
+      {
+        "title": "看空间顺序",
+        "text": "标出诗中远近、高低、视听变化。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累好句",
+        "text": "积累馆找登山、溪边、雨后场景的好句。",
+        "href": "https://ciju.diuci.com/places/?id=lushan"
+      },
+      {
+        "title": "看节气物候",
+        "text": "读清明、谷雨、白露、霜降里的山水气象。",
+        "href": "https://k12.diuci.com/jieqi/"
+      },
+      {
+        "title": "看诗中有画",
+        "text": "用画甲骨工具写一个山水字，观察字形里的自然。",
+        "href": "https://jiagu.diuci.com/stories/"
+      },
+      {
+        "title": "小自测",
+        "text": "合上书，用四句话复述一首诗的景物与心情。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“空山不见人，但闻人语响”用了什么手法？",
+        "a": "以动衬静（以声衬静），突出山的幽静。",
+        "options": [
+          "以动衬静（以声衬静）",
+          "夸张",
+          "拟人"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“山重水复疑无路，柳暗花明又一村”常用来比喻什么？",
+        "a": "困境中出现转机与希望。",
+        "options": [
+          "困境中出现转机与希望",
+          "山水风景永远不变",
+          "走错路也能看到风景"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "山水诗中的“移步换景”是什么意思？",
+        "a": "随着观察位置移动，画面景物依次变化。"
+      }
+    ],
+    "trails": [
+      {
+        "id": "trail-guren-xiangxiang",
+        "title": "古人的想象：天、地、海和太阳",
+        "reason": "盘古开天、精卫填海，古人的想象里有最高的山、最深的海。"
+      }
+    ],
+    "image": {
+      "src": "/assets/img/topics/shanshui.jpg",
+      "alt": "梅清仿古山水：峰峦叠翠",
+      "caption": "清 梅清《仿古山水图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.512
+    }
+  },
+  {
+    "slug": "dushu",
+    "title": "读书",
+    "subtitle": "书卷多情似故人",
+    "stage": "小学—高中",
+    "goal": "积累劝学与读书诗，建立自己的读书方法。",
+    "steps": [
+      {
+        "title": "读劝学诗",
+        "text": "读《冬夜读书示子聿》《观书有感》等名篇。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%BA%94%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E8%A7%82%E4%B9%A6%E6%9C%89%E6%84%9F"
+      },
+      {
+        "title": "积累名言",
+        "text": "积累馆名言警句里找读书主题，抄三句。",
+        "href": "https://ciju.diuci.com/mingyan/"
+      },
+      {
+        "title": "成语典故",
+        "text": "了解“囊萤映雪”“凿壁偷光”等苦读典故。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "文言词",
+        "text": "读文言词语卡，积累“谓”“尝”“乃”等常见词。",
+        "href": "https://k12.diuci.com/wenyan/"
+      },
+      {
+        "title": "字词辨析",
+        "text": "做几组近义词辨析，提升表达准确度。",
+        "href": "https://k12.diuci.com/zibian/"
+      },
+      {
+        "title": "写一句计划",
+        "text": "在档案页写下本周读书计划。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“问渠那得清如许？为有源头活水来”比喻什么？",
+        "a": "不断读书汲取新知，思想才保持清明。"
+      },
+      {
+        "q": "“纸上得来终觉浅”下一句？",
+        "a": "绝知此事要躬行。",
+        "options": [
+          "绝知此事要躬行",
+          "为有源头活水来",
+          "纸上得来终觉浅"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "读书诗常把什么比作源头活水？",
+        "a": "持续不断的读书与新知。"
+      }
+    ],
+    "trails": [
+      {
+        "id": "trail-sanguo-zhenjia",
+        "title": "三国：史书与演义，读法不一样",
+        "reason": "吕蒙读书让鲁肃刮目相看，看看学习怎样改变一个人。"
+      },
+      {
+        "id": "trail-guwen-chengyu",
+        "title": "古文里的成语：读名篇，认成语",
+        "reason": "胸有成竹、春风得意都来自名篇，读故事也读原文。"
+      }
+    ],
+    "image": {
+      "src": "/assets/img/topics/dushu.jpg",
+      "alt": "陈洪绶仿古册：高士在溪边茅屋读书",
+      "caption": "明 陈洪绶《仿古册·溪亭读书》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 0.884
+    }
+  },
+  {
+    "slug": "meihua",
+    "title": "梅花",
+    "subtitle": "凌寒独自开，写的是花也是人",
+    "stage": "小学—高中",
+    "goal": "体会梅花的孤傲高洁意象与托物言志。",
+    "steps": [
+      {
+        "title": "读梅花诗",
+        "text": "读王安石《梅花》、陆游《卜算子·咏梅》、毛泽东《卜算子·咏梅》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%BA%8C%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E6%A2%85%E8%8A%B1"
+      },
+      {
+        "title": "比较情感",
+        "text": "比较孤独坚守与乐观报春两种梅花形象。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累好句",
+        "text": "在积累馆找冬景、雪、梅相关好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=mianhua"
+      },
+      {
+        "title": "节气串联",
+        "text": "读小寒、大寒、立春，观察梅花与节气的关系。",
+        "href": "https://k12.diuci.com/jieqi/"
+      },
+      {
+        "title": "趣味游戏",
+        "text": "去猜字谜或拆字游戏，找带“木”部件的字。",
+        "href": "https://play.diuci.com/chaizi/"
+      },
+      {
+        "title": "写一句托物",
+        "text": "选一种植物，用一句话写它的品格。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“不要人夸好颜色，只留清气满乾坤”写的是哪种花？",
+        "a": "墨梅（王冕《墨梅》），借梅自喻高洁。",
+        "options": [
+          "墨梅",
+          "桃花",
+          "菊花"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“零落成泥碾作尘，只有香如故”出自哪里？",
+        "a": "陆游《卜算子·咏梅》。",
+        "options": [
+          "陆游《卜算子·咏梅》",
+          "王安石《梅花》",
+          "林逋《山园小梅》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "托物言志是什么手法？",
+        "a": "借具体事物的特征寄托作者的志向品格。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/meihua.jpg",
+      "alt": "王冕月下墨梅：月色中的梅枝",
+      "caption": "元 王冕《月下墨梅图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 0.581
+    }
+  },
+  {
+    "slug": "changjiang",
+    "title": "长江",
+    "subtitle": "大江东去，一条江流过半部诗史",
+    "stage": "小学—高中",
+    "goal": "沿长江意象梳理送别、怀古与豪情。",
+    "steps": [
+      {
+        "title": "读长江名句",
+        "text": "读“孤帆远影碧空尽”“大江东去”“不尽长江滚滚来”。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%B8%89%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E6%9C%9B%E5%A4%A9%E9%97%A8%E5%B1%B1"
+      },
+      {
+        "title": "地理与诗情",
+        "text": "在积累馆“附近的诗句”找长江沿线诗句。",
+        "href": "https://ciju.diuci.com/places/?id=changjiang"
+      },
+      {
+        "title": "豪放词",
+        "text": "读《念奴娇·赤壁怀古》，感受江水与历史。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "对联练习",
+        "text": "积累馆对联库找长江相关楹联，朗读对仗。",
+        "href": "https://ciju.diuci.com/duilian/"
+      },
+      {
+        "title": "成语典故",
+        "text": "积累“大江东去”“中流击楫”等与水有关的成语。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "飞花令",
+        "text": "用“江”做令字，写出五句诗。",
+        "href": "https://play.diuci.com/feihua/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“无边落木萧萧下”下一句是？",
+        "a": "不尽长江滚滚来（杜甫《登高》）。",
+        "options": [
+          "不尽长江滚滚来",
+          "唯见长江天际流",
+          "春风又绿江南岸"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“大江东去，浪淘尽”出自哪位词人？",
+        "a": "苏轼《念奴娇·赤壁怀古》。",
+        "options": [
+          "苏轼",
+          "辛弃疾",
+          "李白"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "长江在古诗中常象征什么？",
+        "a": "时间流逝、历史沧桑与开阔胸襟。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/changjiang.jpg",
+      "alt": "谢时臣巫峡云涛：长江三峡云水翻涌",
+      "caption": "明 谢时臣《巫峡云涛图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 0.377
+    }
+  },
+  {
+    "slug": "huanghe",
+    "title": "黄河",
+    "subtitle": "九曲黄河，奔涌着民族的底色",
+    "stage": "小学—高中",
+    "goal": "理解黄河意象的雄浑壮阔与家国情怀。",
+    "steps": [
+      {
+        "title": "读黄河诗句",
+        "text": "读“黄河远上白云间”“黄河之水天上来”等名句。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E5%9B%9B%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E5%87%89%E5%B7%9E%E8%AF%8D"
+      },
+      {
+        "title": "看意象",
+        "text": "整理黄河、沙、浪、昆仑等壮阔意象。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "边塞与豪情",
+        "text": "比较黄河在边塞诗与抒情诗里的不同气质。",
+        "href": "https://ciju.diuci.com/places/?id=huanghe"
+      },
+      {
+        "title": "成语积累",
+        "text": "积累“河清海晏”“中流砥柱”等与河有关的成语。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "对联库",
+        "text": "在积累馆对联里找写江河的对句。",
+        "href": "https://ciju.diuci.com/duilian/"
+      },
+      {
+        "title": "朗读练习",
+        "text": "用打印页读一篇黄河相关诗文并标注重音。",
+        "href": "https://k12.diuci.com/print"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“黄河远上白云间”下一句？",
+        "a": "一片孤城万仞山（王之涣《凉州词》）。",
+        "options": [
+          "一片孤城万仞山",
+          "春风不度玉门关",
+          "黄河入海流"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“黄河之水天上来”下一句？",
+        "a": "奔流到海不复回（李白《将进酒》）。",
+        "options": [
+          "奔流到海不复回",
+          "唯见长江天际流",
+          "轻舟已过万重山"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "黄河为什么常被称作母亲河？",
+        "a": "黄河流域是中华文明重要发祥地，孕育农耕文明。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/huanghe.jpg",
+      "alt": "梅清九龙潭：山间飞瀑",
+      "caption": "清 梅清《九龙潭图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 0.483
+    }
+  },
+  {
+    "slug": "muai",
+    "title": "母爱",
+    "subtitle": "临行密密缝，最深的爱在细节里",
+    "stage": "小学—初中",
+    "goal": "从细节描写体会亲情，学会写具体的小事。",
+    "steps": [
+      {
+        "title": "读《游子吟》",
+        "text": "圈出“密密缝”“迟迟归”等细节，体会动作里的情感。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%BA%94%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E6%B8%B8%E5%AD%90%E5%90%9F"
+      },
+      {
+        "title": "名句主题",
+        "text": "在名句主题里找写亲情的句子并朗读。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累好句",
+        "text": "在积累馆找家常、离别、牵挂场景的句子。",
+        "href": "https://ciju.diuci.com/scenes/?id=shiqin"
+      },
+      {
+        "title": "成语典故",
+        "text": "了解“寸草春晖”的出处与含义。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "声律启蒙",
+        "text": "读《声律启蒙》对句，感受整齐节奏。",
+        "href": "https://k12.diuci.com/shenglv/"
+      },
+      {
+        "title": "写一句话",
+        "text": "记录妈妈今天做过的一件小事，不加评价只写动作。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“谁言寸草心，报得三春晖”作者是谁？",
+        "a": "孟郊《游子吟》。",
+        "options": [
+          "孟郊《游子吟》",
+          "孟浩然《春晓》",
+          "王维《相思》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“寸草春晖”比喻什么？",
+        "a": "父母恩情深厚，子女难以报答。"
+      },
+      {
+        "q": "写亲情最有效的方法是什么？",
+        "a": "抓具体动作、物件与场景细节，少用空泛形容词。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/muai.jpg",
+      "alt": "清代版画中的母亲与孩子",
+      "caption": "清 佚名《母与子》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 0.576
+    }
+  },
+  {
+    "slug": "shaonian",
+    "title": "少年",
+    "subtitle": "鲜衣怒马，正是读书与立志时",
+    "stage": "小学—高中",
+    "goal": "从少年志向与惜时名句中汲取行动力。",
+    "steps": [
+      {
+        "title": "读少年诗",
+        "text": "读“少年易学老难成”“恰同学少年”等诗文。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E5%85%AD%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E9%95%BF%E6%AD%8C%E8%A1%8C"
+      },
+      {
+        "title": "惜时名句",
+        "text": "积累馆找惜时与励志名言，选一句当座右铭。",
+        "href": "https://ciju.diuci.com/mingyan/"
+      },
+      {
+        "title": "文言词",
+        "text": "积累“少、壮、暮、勉”等相关文言词。",
+        "href": "https://k12.diuci.com/wenyan/"
+      },
+      {
+        "title": "成语接龙",
+        "text": "从“朝气蓬勃”开始接龙，积累少年气质成语。",
+        "href": "https://play.diuci.com/chengyu/"
+      },
+      {
+        "title": "主题词句",
+        "text": "在名句主题里找青春、理想相关诗篇。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "今日计划",
+        "text": "去学习档案页定下今天的三个小目标。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“少壮不努力”下一句？",
+        "a": "老大徒伤悲（汉乐府《长歌行》）。",
+        "options": [
+          "老大徒伤悲",
+          "白首方悔读书迟",
+          "岁月不待人"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“少年易学老难成”下一句？",
+        "a": "一寸光阴不可轻（朱熹）。",
+        "options": [
+          "一寸光阴不可轻",
+          "光阴似箭催人老",
+          "少年辛苦终身事"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "写惜时主题可用哪些意象？",
+        "a": "流水、白驹、朝露、飞梭等。"
+      }
+    ],
+    "trails": [
+      {
+        "id": "trail-shishuo-shaonian",
+        "title": "《世说新语》里的少年与名士",
+        "reason": "王戎七岁看李、咏雪里的谢道韫，都是《世说新语》里机敏的少年。"
+      }
+    ],
+    "image": {
+      "src": "/assets/img/topics/shaonian.jpg",
+      "alt": "苏汉臣百子嬉戏图：孩童在庭院玩耍",
+      "caption": "宋 苏汉臣《百子嬉戏图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.199
+    }
+  },
+  {
+    "slug": "qiusi",
+    "title": "秋思",
+    "subtitle": "一叶落而知天下秋",
+    "stage": "小学—高中",
+    "goal": "从秋景、秋声、秋思三层读懂悲秋与颂秋。",
+    "steps": [
+      {
+        "title": "读秋诗",
+        "text": "读《山行》《天净沙·秋思》《秋词》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%B8%89%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E5%B1%B1%E8%A1%8C"
+      },
+      {
+        "title": "对比两路秋情",
+        "text": "比较“自古逢秋悲寂寥”与“我言秋日胜春朝”。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "节气物候",
+        "text": "读立秋、白露、霜降，记录秋季物候。",
+        "href": "https://k12.diuci.com/jieqi/"
+      },
+      {
+        "title": "积累好句",
+        "text": "积累馆找秋天、落叶、月夜场景的句子。",
+        "href": "https://ciju.diuci.com/scenes/?id=yeshi"
+      },
+      {
+        "title": "飞花令",
+        "text": "用“秋”做令字默写诗句。",
+        "href": "https://play.diuci.com/feihua/"
+      },
+      {
+        "title": "写观察",
+        "text": "记录窗外的秋意变化。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“自古逢秋悲寂寥，我言秋日胜春朝”作者？",
+        "a": "刘禹锡《秋词》。"
+      },
+      {
+        "q": "“天净沙·秋思”的作者是谁？",
+        "a": "马致远，元曲小令名篇。",
+        "options": [
+          "马致远",
+          "关汉卿",
+          "白朴"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“一叶落而知天下秋”体现什么观察方法？",
+        "a": "以小见大，从细微征兆推知整体变化。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/qiusi.jpg",
+      "alt": "李安忠秋林雾舍：秋雾中的村舍",
+      "caption": "宋 李安忠《秋林雾舍图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.202
+    }
+  },
+  {
+    "slug": "tianyuan",
+    "title": "田园",
+    "subtitle": "稻花香里，慢下来读生活",
+    "stage": "小学—初中",
+    "goal": "体会田园诗的安宁、劳作与童趣。",
+    "steps": [
+      {
+        "title": "读田园诗",
+        "text": "读《归园田居》《四时田园杂兴》《西江月·夜行黄沙道中》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E5%85%AD%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E8%BF%87%E6%95%85%E4%BA%BA%E5%BA%84"
+      },
+      {
+        "title": "找画面",
+        "text": "给每首诗列三样景物和一种声音。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累好句",
+        "text": "积累馆找菜市场、做饭、散步、乡村场景好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=guyuan"
+      },
+      {
+        "title": "节气农事",
+        "text": "读芒种、小满、秋分里的农事活动。",
+        "href": "https://k12.diuci.com/jieqi/"
+      },
+      {
+        "title": "拆字游戏",
+        "text": "拆字合体里认识与草木、田土有关的字。",
+        "href": "https://play.diuci.com/chaizi/"
+      },
+      {
+        "title": "写一段",
+        "text": "用“看见……听见……”写四行田园小景。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“稻花香里说丰年”下一句？",
+        "a": "听取蛙声一片（辛弃疾《西江月》）。",
+        "options": [
+          "听取蛙声一片",
+          "旧时茅店社林边",
+          "路转溪桥忽见"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "田园诗派代表诗人有哪些？",
+        "a": "陶渊明、王维、孟浩然、范成大等。"
+      },
+      {
+        "q": "“童孙未解供耕织”下一句？",
+        "a": "也傍桑阴学种瓜（范成大）。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/tianyuan.jpg",
+      "alt": "陶泓春夕归耕：农人傍晚归村",
+      "caption": "明 陶泓《春夕归耕图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.058
+    }
+  },
+  {
+    "slug": "denggao",
+    "title": "登高",
+    "subtitle": "站得更高，才看见更远的自己",
+    "stage": "初中—高中",
+    "goal": "理解登高诗的视野、抱负与身世之感。",
+    "steps": [
+      {
+        "title": "读登高诗",
+        "text": "读《登鹳雀楼》《望岳》《登高》。",
+        "href": "https://k12.diuci.com/poems/%E5%88%9D%E4%B8%AD/%E4%B8%83%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E6%9C%9B%E5%B2%B3"
+      },
+      {
+        "title": "分层次",
+        "text": "标出所见、所思、所感三层，理解情景交融。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累好句",
+        "text": "积累馆找登顶、出发、山路场景好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=dengshan"
+      },
+      {
+        "title": "对联拼配",
+        "text": "在游戏中练习上下联对仗与意境。",
+        "href": "https://play.diuci.com/duilian/"
+      },
+      {
+        "title": "修辞卡片",
+        "text": "读夸张与对偶修辞卡，分析名句气势。",
+        "href": "https://k12.diuci.com/rhetoric/"
+      },
+      {
+        "title": "朗读训练",
+        "text": "用打印页大声朗读两首登高诗。",
+        "href": "https://k12.diuci.com/print"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“会当凌绝顶，一览众山小”作者？",
+        "a": "杜甫《望岳》。",
+        "options": [
+          "杜甫《望岳》",
+          "李白《夜宿山寺》",
+          "王之涣《登鹳雀楼》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“无边落木萧萧下，不尽长江滚滚来”出自？",
+        "a": "杜甫《登高》。",
+        "options": [
+          "杜甫《登高》",
+          "杜甫《春望》",
+          "王维《九月九日忆山东兄弟》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "登高诗常见的两种情感走向？",
+        "a": "开阔奋发与羁旅身世之悲。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/denggao.jpg",
+      "alt": "沈周虎丘十二景之登云阁",
+      "caption": "明 沈周《虎丘十二景·登云阁》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.274
+    }
+  },
+  {
+    "slug": "aiguo",
+    "title": "爱国",
+    "subtitle": "赤子之心，落在字里行间",
+    "stage": "小学—高中",
+    "goal": "从古诗与近现代诗文中理解家国情怀。",
+    "steps": [
+      {
+        "title": "读爱国名篇",
+        "text": "读陆游、文天祥、龚自珍等爱国名篇名句。",
+        "href": "https://k12.diuci.com/poems/%E5%88%9D%E4%B8%AD/%E5%85%AB%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E6%98%A5%E6%9C%9B"
+      },
+      {
+        "title": "名句主题",
+        "text": "在名句主题里找爱国、责任主题句，做摘抄。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "成语典故",
+        "text": "积累“精忠报国”“天下兴亡”等成语。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "文言词",
+        "text": "积累“忧、患、社稷、黎庶”等文言词。",
+        "href": "https://k12.diuci.com/wenyan/"
+      },
+      {
+        "title": "声律与对联",
+        "text": "读豪迈风格对联，感受对仗气势。",
+        "href": "https://ciju.diuci.com/duilian/"
+      },
+      {
+        "title": "写感悟",
+        "text": "用两句话写下你对“家国”的理解。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“王师北定中原日，家祭无忘告乃翁”作者？",
+        "a": "陆游《示儿》。",
+        "options": [
+          "陆游《示儿》",
+          "辛弃疾《破阵子》",
+          "文天祥《过零丁洋》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“人生自古谁无死？留取丹心照汗青”作者？",
+        "a": "文天祥《过零丁洋》。",
+        "options": [
+          "文天祥《过零丁洋》",
+          "陆游《示儿》",
+          "龚自珍《己亥杂诗》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“落红不是无情物，化作春泥更护花”表达什么？",
+        "a": "即使离开也仍愿奉献力量（龚自珍《己亥杂诗》）。"
+      }
+    ],
+    "trails": [
+      {
+        "id": "trail-zhanguo-fengyun",
+        "title": "战国风云：从一囊锥子到一块玉璧",
+        "reason": "完璧归赵、渑池之会讲的是把国家尊严放在个人得失之前。"
+      }
+    ],
+    "image": {
+      "src": "/assets/img/topics/aiguo.jpg",
+      "alt": "闵贞苏武牧羊图：苏武持节放牧",
+      "caption": "清 闵贞《苏武牧羊图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 0.644
+    }
+  },
+  {
+    "slug": "youqing",
+    "title": "友情",
+    "subtitle": "海内存知己，天涯若比邻",
+    "stage": "小学—高中",
+    "goal": "理解古诗中友情的表达方式与交往之道。",
+    "steps": [
+      {
+        "title": "读友情诗",
+        "text": "读《送杜少府之任蜀州》《赠汪伦》《闻王昌龄左迁龙标遥有此寄》。",
+        "href": "https://k12.diuci.com/poems/%E5%88%9D%E4%B8%AD/%E5%85%AB%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C%E8%AF%BE%E5%A4%96%E8%AF%B5%E8%AF%BB/%E9%80%81%E6%9D%9C%E5%B0%91%E5%BA%9C%E4%B9%8B%E4%BB%BB%E8%9C%80%E5%B7%9E"
+      },
+      {
+        "title": "比较写法",
+        "text": "比较直接抒情与借景寄情两种写法。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累句子",
+        "text": "积累馆找聚会、送别、想念朋友场景好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=pengyoujucan"
+      },
+      {
+        "title": "成语典故",
+        "text": "积累“高山流水”“管鲍之交”等友情典故。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "歇后语配对",
+        "text": "玩一局歇后语配对，练口语表达。",
+        "href": "https://play.diuci.com/xiehouyu/"
+      },
+      {
+        "title": "给朋友写一句",
+        "text": "仿写一句送别或祝福。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“桃花潭水深千尺”下一句？",
+        "a": "不及汪伦送我情（李白《赠汪伦》）。"
+      },
+      {
+        "q": "“高山流水”典故讲的是哪两人的友谊？",
+        "a": "俞伯牙与钟子期。",
+        "options": [
+          "俞伯牙与钟子期",
+          "管仲与鲍叔牙",
+          "刘备与诸葛亮"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“我寄愁心与明月，随君直到夜郎西”作者？",
+        "a": "李白《闻王昌龄左迁龙标遥有此寄》。",
+        "options": [
+          "李白",
+          "王维",
+          "杜甫"
+        ],
+        "answer": 0
+      }
+    ],
+    "trails": [
+      {
+        "id": "trail-zhanguo-fengyun",
+        "title": "战国风云：从一囊锥子到一块玉璧",
+        "reason": "负荆请罪里廉颇认错、蔺相如让路，是朋友之间最难得的一份担当。"
+      },
+      {
+        "id": "trail-sanguo-zhenjia",
+        "title": "三国：史书与演义，读法不一样",
+        "reason": "三顾茅庐是刘备对人才的诚意，也可以和将相和对照着读。"
+      }
+    ],
+    "image": {
+      "src": "/assets/img/topics/youqing.jpg",
+      "alt": "刘松年听琴图：高士听琴",
+      "caption": "宋 刘松年《听琴图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.041
+    }
+  },
+  {
+    "slug": "shijian",
+    "title": "时间",
+    "subtitle": "光阴不语，却在诗里走得很响",
+    "stage": "小学—高中",
+    "goal": "认识惜时主题与时间意象，制定可执行的小计划。",
+    "steps": [
+      {
+        "title": "读惜时诗",
+        "text": "读《长歌行》《题西林壁》外的惜时名篇如《金缕衣》《劝学》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E5%85%AD%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E9%95%BF%E6%AD%8C%E8%A1%8C"
+      },
+      {
+        "title": "时间意象",
+        "text": "整理流水、朝露、白驹、日晷等时间意象。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "名言警句",
+        "text": "积累馆名言里找惜时名句三则。",
+        "href": "https://ciju.diuci.com/mingyan/"
+      },
+      {
+        "title": "成语接龙",
+        "text": "接龙“争分夺秒”，积累时间相关成语。",
+        "href": "https://play.diuci.com/chengyu/"
+      },
+      {
+        "title": "语文知识卡",
+        "text": "复习语言知识卡，整理表示时间的词语。",
+        "href": "https://k12.diuci.com/grammar/"
+      },
+      {
+        "title": "定一个小目标",
+        "text": "在档案页记下今天要完成的一件事。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“少壮不努力，老大徒伤悲”出自？",
+        "a": "汉乐府《长歌行》。",
+        "options": [
+          "汉乐府《长歌行》",
+          "《论语》",
+          "曹操《短歌行》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“一寸光阴一寸金”下一句？",
+        "a": "寸金难买寸光阴。",
+        "options": [
+          "寸金难买寸光阴",
+          "千金难买少年时",
+          "光阴似箭催人老"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "古诗常借什么写时间流逝？",
+        "a": "流水、日影、秋叶、白发等。"
+      }
+    ],
+    "trails": [
+      {
+        "id": "trail-chuhan-fengyun",
+        "title": "楚汉风云：六个瞬间读懂楚汉相争",
+        "reason": "破釜沉舟抓住战机、暗度陈仓出其不意，读读楚汉相争里的两次关键决断。"
+      },
+      {
+        "id": "trail-yuyan-tixing",
+        "title": "寓言里的五个提醒",
+        "reason": "守株待兔和刻舟求剑都在提醒我们：时机变了，老办法不一定还管用。"
+      }
+    ],
+    "image": {
+      "src": "/assets/img/topics/shijian.jpg",
+      "alt": "丁云鹏晓日天柱：晨阳照在山峰上",
+      "caption": "明 丁云鹏《晓日天柱图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 0.291
+    }
+  },
+  {
+    "slug": "hehua",
+    "title": "荷花",
+    "subtitle": "出淤泥而不染，夏日最清的一笔",
+    "stage": "小学—初中",
+    "goal": "积累荷花意象，练习从形色香多角度描写。",
+    "steps": [
+      {
+        "title": "读荷花诗文",
+        "text": "读《晓出净慈寺送林子方》《爱莲说》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%BA%8C%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E6%99%93%E5%87%BA%E5%87%80%E6%85%88%E5%AF%BA%E9%80%81%E6%9E%97%E5%AD%90%E6%96%B9"
+      },
+      {
+        "title": "形色香",
+        "text": "从形状、颜色、香气、姿态四个角度做观察卡。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累好句",
+        "text": "积累馆找夏天、荷塘场景好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=tinghe"
+      },
+      {
+        "title": "节气串联",
+        "text": "读小暑、大暑物候，了解夏季花信。",
+        "href": "https://k12.diuci.com/jieqi/"
+      },
+      {
+        "title": "修辞卡片",
+        "text": "读比喻与拟人卡，改写一句荷花描写。",
+        "href": "https://k12.diuci.com/rhetoric/"
+      },
+      {
+        "title": "小练笔",
+        "text": "写三句荷塘观察日记。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“接天莲叶无穷碧”下一句？",
+        "a": "映日荷花别样红（杨万里）。",
+        "options": [
+          "映日荷花别样红",
+          "莲叶何田田",
+          "小荷才露尖尖角"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "《爱莲说》作者是谁？",
+        "a": "周敦颐（宋）。",
+        "options": [
+          "周敦颐",
+          "朱熹",
+          "欧阳修"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“出淤泥而不染”用荷花比喻什么品格？",
+        "a": "身处污浊环境仍保持高洁品格。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/hehua.jpg",
+      "alt": "荷塘翠鸟：粉荷与翠鸟",
+      "caption": "清 佚名《荷塘翠鸟图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.248
+    }
+  },
+  {
+    "slug": "xuejing",
+    "title": "雪景",
+    "subtitle": "忽如一夜春风来，千树万树梨花开",
+    "stage": "小学—高中",
+    "goal": "欣赏雪景诗奇妙的比喻与留白。",
+    "steps": [
+      {
+        "title": "读雪诗",
+        "text": "读《江雪》《逢雪宿芙蓉山主人》《白雪歌送武判官归京》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%BA%8C%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E6%B1%9F%E9%9B%AA"
+      },
+      {
+        "title": "找比喻",
+        "text": "圈出雪景诗中的比喻，比较本体与喻体。",
+        "href": "https://k12.diuci.com/rhetoric/"
+      },
+      {
+        "title": "积累好句",
+        "text": "积累馆找冬天下雪、热饮、围炉场景好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=chuxue"
+      },
+      {
+        "title": "节气",
+        "text": "读小雪、大雪、冬至，了解雪与节令。",
+        "href": "https://k12.diuci.com/jieqi/"
+      },
+      {
+        "title": "猜字谜",
+        "text": "在猜字谜里找与冰雪有关的字谜。",
+        "href": "https://zimi.diuci.com/book/daily/"
+      },
+      {
+        "title": "朗读",
+        "text": "选一首雪景诗，读出静与冷的意境。",
+        "href": "https://k12.diuci.com/print"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“孤舟蓑笠翁，独钓寒江雪”作者？",
+        "a": "柳宗元《江雪》。",
+        "options": [
+          "柳宗元《江雪》",
+          "白居易《问刘十九》",
+          "刘长卿《逢雪宿芙蓉山主人》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“忽如一夜春风来”下一句？",
+        "a": "千树万树梨花开（岑参）。"
+      },
+      {
+        "q": "“遥知不是雪，为有暗香来”写的是什么花？",
+        "a": "梅花（王安石《梅花》）。",
+        "options": [
+          "梅花",
+          "桃花",
+          "梨花"
+        ],
+        "answer": 0
+      }
+    ],
+    "trails": [
+      {
+        "id": "trail-shishuo-shaonian",
+        "title": "《世说新语》里的少年与名士",
+        "reason": "《咏雪》里一句“未若柳絮因风起”，写尽雪天的轻盈。"
+      }
+    ],
+    "image": {
+      "src": "/assets/img/topics/xuejing.jpg",
+      "alt": "查士标山水册雪景图",
+      "caption": "清 查士标《山水册·雪景》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.239
+    }
+  },
+  {
+    "slug": "jiu",
+    "title": "酒",
+    "subtitle": "一杯浊酒，盛着豪情与离愁",
+    "stage": "初中—高中",
+    "goal": "梳理酒意象在送别、思乡、豪放中的不同作用。",
+    "steps": [
+      {
+        "title": "读酒诗",
+        "text": "读“劝君更尽一杯酒”“明月几时有”“白日放歌须纵酒”。",
+        "href": "https://k12.diuci.com/poems/%E5%88%9D%E4%B8%AD/%E5%85%AB%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E9%A5%AE%E9%85%92"
+      },
+      {
+        "title": "分辨情绪",
+        "text": "把酒诗分成送别、思乡、豪迈、忧思四类。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累句子",
+        "text": "积累馆找聚会、独饮、饯行场景好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=yinjiu"
+      },
+      {
+        "title": "成语典故",
+        "text": "了解“青梅煮酒”“杯酒释兵权”等典故成语。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "名句接龙",
+        "text": "用飞花令以“酒”为令字默写诗句。",
+        "href": "https://play.diuci.com/feihua/"
+      },
+      {
+        "title": "文言词",
+        "text": "积累“樽、觞、酌、酣”等文言词。",
+        "href": "https://k12.diuci.com/wenyan/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“劝君更尽一杯酒”下一句？",
+        "a": "西出阳关无故人（王维）。"
+      },
+      {
+        "q": "“明月几时有？把酒问青天”作者？",
+        "a": "苏轼《水调歌头》。",
+        "options": [
+          "苏轼《水调歌头》",
+          "李白《将进酒》",
+          "欧阳修《醉翁亭记》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“白日放歌须纵酒”下一句？",
+        "a": "青春作伴好还乡（杜甫）。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/jiu.jpg",
+      "alt": "清代版画中秋日饮酒、冬日吟诗的场景",
+      "caption": "清 苏州版画《秋饮冬吟》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 0.479
+    }
+  },
+  {
+    "slug": "liu",
+    "title": "柳",
+    "subtitle": "万条垂下绿丝绦，一枝一叶总关情",
+    "stage": "小学—初中",
+    "goal": "认识柳在春景与送别中的双重意象。",
+    "steps": [
+      {
+        "title": "读咏柳诗",
+        "text": "读《咏柳》《绝句·两个黄鹂鸣翠柳》《送元二使安西》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%BA%8C%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E5%92%8F%E6%9F%B3"
+      },
+      {
+        "title": "看比喻",
+        "text": "比较咏柳诗中把柳比作什么。",
+        "href": "https://k12.diuci.com/rhetoric/"
+      },
+      {
+        "title": "积累好句",
+        "text": "积累馆找春天杨柳、河堤场景好句。",
+        "href": "https://ciju.diuci.com/places/?id=baqiao"
+      },
+      {
+        "title": "对联拼配",
+        "text": "在游戏中找含柳的对联，感受对仗。",
+        "href": "https://play.diuci.com/duilian/"
+      },
+      {
+        "title": "拆字游戏",
+        "text": "拆一拆带“木”的字，理解形旁表义。",
+        "href": "https://play.diuci.com/chaizi/"
+      },
+      {
+        "title": "观察记录",
+        "text": "观察一棵树，写下三行变化。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“碧玉妆成一树高”下一句？",
+        "a": "万条垂下绿丝绦（贺知章《咏柳》）。",
+        "options": [
+          "万条垂下绿丝绦",
+          "二月春风似剪刀",
+          "不知细叶谁裁出"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "古人折柳送别的原因是什么？",
+        "a": "“柳”与“留”谐音，表达挽留与不舍。"
+      },
+      {
+        "q": "“羌笛何须怨杨柳”的“杨柳”指什么？",
+        "a": "既指杨柳曲，也暗含离别之情。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/liu.jpg",
+      "alt": "宋代柳岸图：水边垂柳",
+      "caption": "宋 佚名《柳岸图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.164
+    }
+  },
+  {
+    "slug": "hongyan",
+    "title": "鸿雁",
+    "subtitle": "云中谁寄锦书来",
+    "stage": "初中—高中",
+    "goal": "理解鸿雁传书意象与书信文化。",
+    "steps": [
+      {
+        "title": "读雁诗",
+        "text": "读“乡书何处达？归雁洛阳边”“雁字回时，月满西楼”。",
+        "href": "https://k12.diuci.com/poems/%E5%88%9D%E4%B8%AD/%E4%B8%83%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C/%E6%AC%A1%E5%8C%97%E5%9B%BA%E5%B1%B1%E4%B8%8B"
+      },
+      {
+        "title": "意象整理",
+        "text": "汇总鸿雁与思乡、书信、季节的关系。",
+        "href": "https://k12.diuci.com/mingju"
+      },
+      {
+        "title": "积累好句",
+        "text": "积累馆找思乡、秋天、远行场景好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=sixiang"
+      },
+      {
+        "title": "成语典故",
+        "text": "了解“鸿雁传书”“鱼雁尺素”的典故。",
+        "href": "https://ciju.diuci.com/chengyu/"
+      },
+      {
+        "title": "文言词",
+        "text": "读文言词语卡，认识“书、简、札、笺”。",
+        "href": "https://k12.diuci.com/wenyan/"
+      },
+      {
+        "title": "飞花令",
+        "text": "以“雁”为令字，默写三句诗。",
+        "href": "https://play.diuci.com/feihua/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“乡书何处达”下一句？",
+        "a": "归雁洛阳边（王湾《次北固山下》）。",
+        "options": [
+          "归雁洛阳边",
+          "明月何时照我还",
+          "家书抵万金"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“雁字回时，月满西楼”作者？",
+        "a": "李清照《一剪梅》。",
+        "options": [
+          "李清照《一剪梅》",
+          "苏轼《水调歌头》",
+          "柳永《雨霖铃》"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "鸿雁在古诗中常象征什么？",
+        "a": "书信、思乡、季节更替与相思。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/hongyan.jpg",
+      "alt": "马麟飞雁山水：远山与飞雁",
+      "caption": "宋 马麟《飞雁山水图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.204
+    }
+  },
+  {
+    "slug": "xinnian",
+    "title": "新年",
+    "subtitle": "爆竹声中一岁除，春风送暖入屠苏",
+    "stage": "小学—初中",
+    "goal": "了解传统年节诗词与节日民俗。",
+    "steps": [
+      {
+        "title": "读年节诗",
+        "text": "读《元日》《除夜雪》《青玉案·元夕》。",
+        "href": "https://k12.diuci.com/poems/%E5%B0%8F%E5%AD%A6/%E4%B8%89%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C/%E5%85%83%E6%97%A5"
+      },
+      {
+        "title": "节日文化",
+        "text": "去节气专题了解立春与春节时间关系。",
+        "href": "https://k12.diuci.com/jieqi/"
+      },
+      {
+        "title": "积累好句",
+        "text": "积累馆找除夕、团圆、烟火场景好句。",
+        "href": "https://ciju.diuci.com/scenes/?id=kuanian"
+      },
+      {
+        "title": "对联库",
+        "text": "挑一副春联，分析上下联对仗与平仄。",
+        "href": "https://ciju.diuci.com/duilian/"
+      },
+      {
+        "title": "歇后语",
+        "text": "玩一局歇后语配对，积累生活化表达。",
+        "href": "https://play.diuci.com/xiehouyu/"
+      },
+      {
+        "title": "写新年愿望",
+        "text": "用一句对偶句写下新年愿望。",
+        "href": "https://diuci.com/me/"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“爆竹声中一岁除”下一句？",
+        "a": "春风送暖入屠苏（王安石《元日》）。",
+        "options": [
+          "春风送暖入屠苏",
+          "总把新桃换旧符",
+          "千门万户曈曈日"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“千门万户曈曈日”下一句？",
+        "a": "总把新桃换旧符。",
+        "options": [
+          "总把新桃换旧符",
+          "春风送暖入屠苏",
+          "爆竹声中一岁除"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "“新桃换旧符”反映什么民俗？",
+        "a": "贴春联、换桃符，辞旧迎新。"
+      }
+    ],
+    "trails": [],
+    "image": {
+      "src": "/assets/img/topics/xinnian.jpg",
+      "alt": "李士达石湖村新年图：村民过新年",
+      "caption": "明 李士达《石湖村新年图》",
+      "credit": "克利夫兰艺术博物馆藏 · CC0",
+      "ratio": 1.624
+    }
+  }
 ]

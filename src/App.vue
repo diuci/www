@@ -1,57 +1,170 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { SiteHeader, SiteFooter, MobileTabBar } from '../vendor/diuci-core/components/index.mjs'
 import LegalView from './LegalView.vue'
 import SearchView from './SearchView.vue'
 import PillarView from './PillarView.vue'
 import MeView from './MeView.vue'
 import TopicsView from './TopicsView.vue'
-import todayData from './today.json'
+import ExploreView from './ExploreView.vue'
+import dailyRaw from './daily.json'
+import { composeDay, fallbackDay, beijingDateKey, dayIndexFromKey, dateLabel } from './daily.mjs'
+import { loadArchive, readLearnCookie } from '../vendor/diuci-core/runtime/progress.mjs'
 
-withDefaults(defineProps<{ legal?: boolean; search?: boolean; pillar?: string; me?: boolean; topics?: boolean; topic?: string }>(), { legal: false, search: false, pillar: '', me: false, topics: false, topic: '' })
+withDefaults(defineProps<{ legal?: boolean; search?: boolean; pillar?: string; me?: boolean; topics?: boolean; topic?: string; explore?: boolean }>(), { legal: false, search: false, pillar: '', me: false, topics: false, topic: '', explore: false })
 
-// 今日四件事：按北京时间日期确定性挑选，无后端、无闪烁。
-function ymdCN() {
-  const d = new Date(Date.now() + 8 * 3600 * 1000)
-  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
+const dailyData: any = dailyRaw
+const mounted = ref(false)
+const todayKey = ref('')
+let timer: number | undefined
+function syncDate() {
+  todayKey.value = beijingDateKey()
+  mounted.value = true
 }
-const daySeed = ref(ymdCN())
-onMounted(() => { daySeed.value = ymdCN() })
-const todayItems = computed(() => {
-  const day = Math.floor(daySeed.value / 86400000)
-  const data = todayData as any
-  const q = data.quotes[day % data.quotes.length]
-  const poem = data.poems[day % data.poems.length]
-  const riddle = data.riddles[day % data.riddles.length]
-  const term = data.terms[day % data.terms.length]
-  const ling = data.lingzi[day % data.lingzi.length]
-  return [
-    { key: 'quote', label: '今日好句', text: q.quote, meta: `${q.author || '佚名'} ·《${q.title || ''}》`, href: q.url, action: '读原诗' },
-    { key: 'ling', label: '今日飞花令', text: `令字：${ling}`, meta: '60 秒内写出含这个字的诗句', href: `https://play.diuci.com/feihua/?zi=${encodeURIComponent(ling)}`, action: '去接令' },
-    { key: 'riddle', label: '今日字谜', text: riddle.title, meta: `${riddle.type} · 难度 ${riddle.difficulty}`, href: riddle.url, action: '猜一猜' },
-    day % 2 === 0
-      ? { key: 'term', label: '今日节气', text: term?.name || '二十四节气', meta: `${term?.season || ''} · ${term?.date || ''}`, href: term?.url || 'https://k12.diuci.com/jieqi/', action: '看三候' }
-      : { key: 'poem', label: '每日一诗', text: `《${poem.title}》`, meta: `${poem.dynasty || ''} ${poem.author || '佚名'}`.trim(), href: poem.url, action: '读全诗' }
-  ]
+const isFallback = computed(() => !mounted.value || !todayKey.value)
+const day = computed<any>(() => (isFallback.value ? fallbackDay(dailyData) : composeDay(dailyData, todayKey.value)))
+
+function posClass(kind: string) {
+  return kind === 'poem' ? 'verse-card' : kind === 'riddle' ? 'riddle-card' : 'oracle-card'
+}
+function stepAction(step: any) {
+  if (step.kind === 'story') return '去读故事 →'
+  if (step.kind === 'idiom') return '看成语 →'
+  if (step.kind === 'glyph') return '认这个字 →'
+  return '去玩一局 →'
+}
+const kicker = computed(() => {
+  if (isFallback.value) return '丢词夺理 · 大语文学习乐园 · 每日探索'
+  const d = day.value
+  return `${d.dateLabel} ${d.weekLabel} · 今日主题 · ${d.theme?.label || ''}`
+})
+const termLine = computed(() => {
+  if (isFallback.value) return '每天换一组内容，不用注册，点开就能开始。'
+  const d = day.value
+  return `节气近${d.term?.name || ''} · ${d.term?.pheno || ''}`
+})
+const dateBadge = computed(() => (isFallback.value ? '每日更新' : `${day.value.dateLabel} ${day.value.weekLabel}`))
+
+// 今日三步勾选与近 7 日足迹：只存本机 diuci.home.explore.v1，最多保留最近 14 天。
+const EXPLORE_KEY = 'diuci.home.explore.v1'
+type ExploreDay = { stepsDone?: number[]; trailSlug?: string }
+const exploreState = ref<Record<string, ExploreDay>>({})
+const exploreReady = ref(false)
+function dayKeyOffset(key: string, offset: number) {
+  const [y, m, d] = key.split('-').map(Number)
+  const dt = new Date(Date.UTC(y, m - 1, d + offset))
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`
+}
+function readExplore(): Record<string, ExploreDay> {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EXPLORE_KEY) || '{}')
+    const out: Record<string, ExploreDay> = {}
+    if (!raw || typeof raw !== 'object') return out
+    const keys = Object.keys(raw).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-14)
+    for (const k of keys) {
+      const v = raw[k] || {}
+      out[k] = { stepsDone: Array.isArray(v.stepsDone) ? v.stepsDone.filter((n: any) => [0, 1, 2].includes(Number(n))).map(Number) : [] }
+    }
+    return out
+  } catch { return {} }
+}
+function syncExplore() { exploreState.value = readExplore(); exploreReady.value = true }
+function saveExplore() {
+  try { localStorage.setItem(EXPLORE_KEY, JSON.stringify(exploreState.value)) } catch {}
+}
+const doneSteps = computed<number[]>(() => (!isFallback.value && exploreState.value[day.value.dateKey]?.stepsDone) || [])
+const doneCount = computed(() => doneSteps.value.length)
+function stepDone(i: number) { return doneSteps.value.includes(i) }
+function toggleStep(i: number) {
+  if (isFallback.value) return
+  const key = day.value.dateKey
+  const cur = new Set(exploreState.value[key]?.stepsDone || [])
+  if (cur.has(i)) cur.delete(i); else cur.add(i)
+  const next: Record<string, ExploreDay> = { ...exploreState.value, [key]: { stepsDone: [...cur].sort() } }
+  const kept: Record<string, ExploreDay> = {}
+  for (const k of Object.keys(next).sort().slice(-14)) kept[k] = next[k]
+  exploreState.value = kept
+  saveExplore()
+}
+const hasExplore = computed(() => Object.values(exploreState.value).some(v => (v.stepsDone || []).length > 0))
+function clearExplore() { exploreState.value = {}; try { localStorage.removeItem(EXPLORE_KEY) } catch {} }
+const footprint = computed(() => {
+  const baseKey = isFallback.value ? '' : day.value.dateKey
+  const rows: any[] = []
+  if (!baseKey) return rows
+  for (let off = -6; off <= 0; off++) {
+    const key = dayKeyOffset(baseKey, off)
+    const n = (exploreState.value[key]?.stepsDone || []).length
+    const label = `${dateLabel(key)}：完成 ${n}/3 步`
+    rows.push({ key, n, label, short: key.slice(5).replace('-', '/'), today: off === 0 })
+  }
+  return rows
+})
+const tomorrowPreview = computed(() => {
+  if (isFallback.value) return ''
+  const next = composeDay(dailyData, dayKeyOffset(day.value.dateKey, 1))
+  return `明天是「${next.theme.label}」：故事《${next.story.title}》、诗《${next.hero[0].title.replace(/[《》]/g, '')}》、甲骨「${next.hero[2].title}」`
+})
+const trailWeek = computed(() => {
+  if (isFallback.value) return []
+  const base = day.value.dateKey
+  const pools = dailyData.pools
+  return Array.from({ length: 7 }, (_, i) => {
+    const key = dayKeyOffset(base, i)
+    const idx = dayIndexFromKey(key)
+    const t = pools.trails[idx % pools.trails.length]
+    return { key, label: i === 0 ? '今天' : `${dateLabel(key)}`, title: t.title, sub: t.sub, url: t.url, isToday: i === 0 }
+  })
 })
 
-const stats: any = (todayData as any).stats || {}
+// 继续上次：读取第一方 dc-learn 最近浏览或 /me/ 已导入档案（不跨子域读 ciju localStorage）。
+const continueItem = ref<any>(null)
+function syncContinue() {
+  try {
+    const cookie = readLearnCookie()
+    const last = cookie && cookie.last
+    if (last && last.u) {
+      continueItem.value = { title: last.title || last.i || '上次的内容', url: last.u, site: last.s || '' }
+      return
+    }
+    const archive = loadArchive() as any
+    let best: any = null
+    for (const [site, st] of Object.entries(archive.sites || {}) as any) {
+      for (const r of (st.recent || [])) {
+        if (r && r.url && (!best || (r.visitedAt || 0) > (best.visitedAt || 0))) best = { ...r, site }
+      }
+    }
+    continueItem.value = best ? { title: best.title || best.id || '上次的内容', url: best.url, site: best.site || '' } : null
+  } catch { continueItem.value = null }
+}
+function onStorage(e: StorageEvent) { if (e.key === EXPLORE_KEY) syncExplore() }
+
+onMounted(() => {
+  syncDate()
+  timer = window.setInterval(syncDate, 60000)
+  window.addEventListener('focus', syncDate)
+  syncExplore()
+  syncContinue()
+  window.addEventListener('storage', onStorage)
+  window.addEventListener('dc:progress', syncContinue)
+})
+onBeforeUnmount(() => {
+  if (timer) window.clearInterval(timer)
+  window.removeEventListener('focus', syncDate)
+  window.removeEventListener('storage', onStorage)
+  window.removeEventListener('dc:progress', syncContinue)
+})
+
+const stats: any = dailyData.stats || {}
 const fmtN = (n: any) => Number(n || 0).toLocaleString('en-US')
 const stage = stats.stages || {}
-const inClass = Number(stage['小学'] || 0) + Number(stage['初中'] || 0) + Number(stage['高中'] || 0)
 
 const pillars = computed(() => [
   { id: 'xue', no: '01', mark: '学', name: '学语文', blurb: '读诗词', desc: `${stats.poems || 0} 篇课内与课外古诗文，原文、注释、译文、赏析和背诵范围按学段排好，还配修辞、声律、文言词语、诗人小传、词牌格律与蒙学文化专题。`, meta: '学语文 · k12.diuci.com', href: '/xue/' },
-  { id: 'zan', no: '02', mark: '攒', name: '积累馆', blurb: '说好句', desc: `${fmtN(stats.ciju)} 条公版好词好句，加歇后语 ${stats.xiehouyu} 条、成语典故 ${stats.chengyu} 个、名言警句 ${stats.mingyan} 条、对联 ${stats.duilian} 副；按场景、心情、地点、作者与节气收拾停当。`, meta: '积累馆 · ciju.diuci.com', href: '/zan/' },
+  { id: 'zan', no: '02', mark: '攒', name: '积累馆', blurb: '说好句', desc: `${fmtN(stats.ciju)} 条公版好词好句，加歇后语 ${stats.xiehouyu} 条、成语典故 ${stats.chengyu} 个、故事馆 ${stats.gushi || 0} 篇故事、名言警句 ${stats.mingyan} 条、对联 ${stats.duilian} 副；按场景、心情、地点、作者与节气收拾停当。`, meta: '积累馆 · ciju.diuci.com', href: '/zan/' },
   { id: 'dong', no: '03', mark: '懂', name: '懂汉字', blurb: '写汉字', desc: '画甲骨看字形来处，猜字谜拆开部件，再用汉兜练语感。', meta: '画甲骨 · 猜字谜 · 汉兜', href: '/dong/' },
   { id: 'wan', no: '04', mark: '玩', name: '玩语文', blurb: '玩语文', desc: '连词成句把课文连起来，游戏乐园里有月冕、飞花令、成语接龙、歇后语配对、对联拼配与拆字合体。', meta: '游戏乐园 · 连词成句', href: '/wan/' }
 ])
-
-const notes = [
-  { type: '今日一句', text: '行到水穷处，坐看云起时。', meta: '王维 ·《终南别业》', href: '/search/?q=行到水穷处' },
-  { type: '字里小知识', text: '“休”字，像一个人靠在树旁歇一会儿。', meta: '去画甲骨，看看古文字', href: 'https://jiagu.diuci.com/' },
-  { type: '今日小挑战', text: '三过其门，打一个字。', meta: '先想一想，再去看谜底', href: 'https://zimi.diuci.com/' }
-]
 
 const entries = computed(() => [
   {
@@ -71,6 +184,7 @@ const entries = computed(() => [
       { label: '成语典故', note: `${stats.chengyu || 0} 个`, href: 'https://ciju.diuci.com/chengyu/' },
       { label: '名言警句', note: `${stats.mingyan || 0} 条`, href: 'https://ciju.diuci.com/mingyan/' },
       { label: '对联库', note: `${stats.duilian || 0} 副`, href: 'https://ciju.diuci.com/duilian/' },
+      { label: '故事馆', note: `${stats.gushi || 0} 篇故事`, href: 'https://ciju.diuci.com/gushi/' },
       { label: '每日好句 · 仿写', note: '今日一句', href: 'https://ciju.diuci.com/daily/' }
     ]
   },
@@ -119,18 +233,20 @@ const siteMap = [
   <SearchView v-else-if="search" />
   <MeView v-else-if="me" />
   <TopicsView v-else-if="topics || topic" :slug="topic" />
+  <ExploreView v-else-if="explore" />
   <PillarView v-else-if="pillar" :pillar="pillar" />
   <template v-else>
-    <header class="hero">
+    <header class="hero daily-hero" :style="{ '--day-accent': day.theme?.accent || 'var(--cinnabar)' }" :data-date="day.dateKey || ''">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <span class="eyebrow"><span class="dot"></span>丢词夺理 · 大语文学习乐园</span>
-          <h1>读诗词，写汉字，<br>说好句，<span class="accent">玩语文。</span></h1>
-          <p class="hero-sub">四个支柱，八个站点，一个中文乐园。</p>
-          <p class="hero-p">从课本里的古诗文出发：把字写明白，把句子攒起来，把语文玩进去。不用注册，点开就能开始。</p>
+          <p class="daily-kicker"><time class="daily-badge" :datetime="day.dateKey || undefined">{{ dateBadge }}</time><span>{{ kicker }}</span></p>
+          <h1>{{ day.headline[0] }}</h1>
+          <p class="hero-sub">{{ day.headline[1] }}</p>
+          <p class="hero-p">{{ termLine }}</p>
           <div class="hero-btns">
-            <a class="btn btn-p" href="#pillars">看看四个支柱 <span>→</span></a>
-            <a class="btn btn-s" href="/search/">全站搜一搜</a>
+            <a class="btn btn-p" href="#today-quest">开始今天的三步 <span>→</span></a>
+            <a class="btn btn-s" href="/explore/">探索中心</a>
           </div>
           <div class="hero-quick">
             <span>想直接开始？</span>
@@ -138,43 +254,203 @@ const siteMap = [
             <a href="https://ciju.diuci.com/#random">找一句</a>
             <a href="https://zimi.diuci.com/">猜字谜</a>
             <a href="https://jiagu.diuci.com/">画甲骨</a>
+            <a href="/search/">全站搜一搜</a>
           </div>
         </div>
 
-        <div class="hero-collage" aria-label="字谜、诗句和甲骨卡片">
+        <div class="hero-collage daily-collage" aria-label="今日诗、字谜和甲骨卡片">
           <span class="doodle doodle-ring"></span>
           <span class="doodle doodle-cross"></span>
-          <article class="paper-card riddle-card">
+          <article v-for="(card, i) in day.hero" :key="card.kind" class="paper-card hero-card" :class="[posClass(card.kind), `hero-card-${card.kind}`]" :data-hero-kind="card.kind">
             <span class="tape"></span>
-            <small>字谜卡 · 01</small>
-            <h2>三过其门</h2>
-            <p>打一个字</p>
-            <a href="https://zimi.diuci.com/">去看看谜底 <span>↗</span></a>
+            <small>{{ card.label }} · 0{{ (Number(i) + 1) }}</small>
+            <template v-if="card.kind === 'poem'">
+              <h2>{{ card.title }}</h2>
+              <blockquote>{{ card.text }}</blockquote>
+              <footer class="paper-meta">{{ card.meta }}</footer>
+            </template>
+            <template v-else-if="card.kind === 'riddle'">
+              <h2>{{ card.title }}</h2>
+              <p>{{ card.text }}</p>
+              <p class="card-hint">{{ card.meta }}</p>
+            </template>
+            <template v-else>
+              <div class="oracle-mark">{{ card.title }}</div>
+              <p>{{ card.text }}</p>
+            </template>
+            <a :href="card.url">{{ card.action }} <span>↗</span></a>
           </article>
-          <article class="paper-card verse-card">
-            <span class="tape"></span>
-            <small>诗句卡 · 02</small>
-            <blockquote>明月出天山，<br>苍茫云海间。</blockquote>
-            <footer>李白 ·《关山月》</footer>
-          </article>
-          <article class="paper-card oracle-card">
-            <span class="tape"></span>
-            <small>甲骨卡 · 03</small>
-            <div class="oracle-mark">休</div>
-            <p>一个人，在树旁休息。</p>
-            <a href="https://jiagu.diuci.com/">动笔画一画 <span>↗</span></a>
-          </article>
-          <span class="collage-caption">今天的中文乐园，营业中</span>
+          <span class="collage-caption">{{ isFallback ? '每日探索 · 编辑精选' : '今天的中文乐园，营业中' }}</span>
         </div>
       </div>
     </header>
 
     <main class="dc-page-in" id="main-content" tabindex="-1">
+      <section class="sec quest-section" id="today-quest" aria-labelledby="quest-title" :style="{ '--day-accent': day.theme?.accent || 'var(--cinnabar)' }">
+        <div class="wrap">
+          <div class="section-heading split-heading">
+            <div><span class="sec-k">今 日 探 索</span><h2 id="quest-title">今天的语文，<br>分三步走完</h2></div>
+            <p>{{ isFallback ? '页面准备好后，这里会换成今天的三步：读一个故事、记一个成语或认一个字，再玩一局。' : `今天主题是「${day.theme?.label}」：${day.theme?.tagline} ${day.quest.title}，全程约 ${day.quest.totalMinutes} 分钟。` }}</p>
+          </div>
+          <div class="quest-meter">
+            <span class="quest-count">今日已完成 <b>{{ doneCount }}</b> / 3 步</span>
+            <div class="footprints" role="group" aria-label="近 7 日探索足迹">
+              <span v-for="f in footprint" :key="f.key" class="footprint" :class="{ 'has': f.n > 0, 'full': f.n >= 3, 'is-today': f.today }" :title="f.label" :aria-label="f.label" tabindex="0"><i>{{ f.short }}</i></span>
+            </div>
+            <button v-if="hasExplore" type="button" class="link-btn" data-clear-explore @click="clearExplore">清空本机足迹</button>
+          </div>
+          <div class="quest-grid">
+            <article v-for="(step, i) in day.quest.steps" :key="step.kind + step.title" class="quest-card" :class="[`step-${step.kind}`, { 'is-done': stepDone(Number(i)) }]" :data-step-kind="step.kind">
+              <div class="quest-card-head">
+                <span class="quest-no">0{{ Number(i) + 1 }}</span>
+                <button type="button" class="quest-check" :class="{ 'is-on': stepDone(Number(i)) }" :aria-pressed="stepDone(Number(i))" :aria-label="`${stepDone(Number(i)) ? '已完成' : '标记完成'}：${step.label} ${step.title}`" @click="toggleStep(Number(i))">{{ stepDone(Number(i)) ? '✓ 已完成' : '标记完成' }}</button>
+              </div>
+              <a class="quest-link" :href="step.url">
+                <span class="quest-label">{{ step.label }} · {{ step.meta }}</span>
+                <h3>{{ step.title }}</h3>
+                <p class="quest-text">{{ step.text }}</p>
+                <p class="quest-reason">{{ step.reason }}</p>
+                <span class="quest-go">{{ stepAction(step) }}</span>
+              </a>
+            </article>
+          </div>
+          <div v-if="doneCount === 3" class="quest-complete" role="status">
+            <div><b>今天的三步走完了！</b><p>明天会换成新的一组内容：{{ tomorrowPreview }}。</p></div>
+            <div class="quest-complete-actions"><a class="btn btn-p" href="https://ciju.diuci.com/gushi/">去故事馆继续读 <span>→</span></a><a class="btn btn-s" href="/me/">打开学习档案</a></div>
+          </div>
+          <p v-else-if="doneCount > 0" class="quest-tip">已完成 {{ doneCount }} / 3 步，剩下的可以接着来；勾选只记在这台设备上。</p>
+          <p v-else class="quest-tip">做完一步就点一下「标记完成」，刷新也不会丢；勾选只记在这台设备上。</p>
+        </div>
+      </section>
+
+      <section class="sec trail-section" id="today-trail" aria-labelledby="trail-title">
+        <div class="wrap">
+          <div class="section-heading split-heading">
+            <div><span class="sec-k">今 日 故 事 线</span><h2 id="trail-title">从一篇故事出发，<br>走一条完整的路</h2></div>
+            <p>七条故事线每天轮换，同一条路可以分几天慢慢走；读过的故事，故事馆会帮你记着。<a class="text-link" href="/explore/#routes">看全部 7 条路线 →</a></p>
+          </div>
+          <div class="trail-panel">
+            <div class="trail-head">
+              <span class="trail-tag">今日故事线 · 第 {{ day.trail.no }} / {{ dailyData.pools.trails.length }} 条</span>
+              <h3>{{ day.trail.title }}</h3>
+              <p class="trail-sub">{{ day.trail.sub }}</p>
+              <p class="trail-intro">{{ day.trail.intro }}</p>
+              <div class="trail-meta"><span>共 {{ day.trail.steps.length }} 站</span><span>约 {{ day.trail.mins }} 分钟</span></div>
+              <a class="btn btn-p" :href="day.trail.url">走完整条路线 <span>→</span></a>
+            </div>
+            <ol class="trail-steps">
+              <li v-for="(st, i) in day.trail.steps" :key="st.slug">
+                <a :href="st.url">
+                  <span class="trail-step-no">{{ Number(i) + 1 }}</span>
+                  <span class="trail-step-body"><b>{{ st.title }}</b><span>{{ st.hook }}</span><small>{{ st.kind }} · {{ st.era }} · 约 {{ st.min }} 分钟</small></span>
+                  <span class="trail-step-go">→</span>
+                </a>
+              </li>
+            </ol>
+          </div>
+          <div v-if="trailWeek.length" class="trail-week" aria-label="未来七天故事线日历">
+            <span class="trail-week-label">未来七天故事线</span>
+            <div class="trail-week-list">
+              <a v-for="w in trailWeek" :key="w.key" class="trail-week-day" :class="{ 'is-today': w.isToday }" :href="w.url" :title="w.sub">
+                <span>{{ w.label }}</span><b>{{ w.title }}</b>
+              </a>
+            </div>
+          </div>
+          <p v-else class="trail-week-fallback">七条路线每天轮换，页面准备好后会显示今天和未来六天的路线；也可以直接去 <a class="text-link" href="/explore/#routes">探索中心看全部路线 →</a></p>
+        </div>
+      </section>
+
+      <section class="sec notes-section" id="today" aria-labelledby="notes-title">
+        <div class="wrap">
+          <div class="section-heading split-heading">
+            <div><span class="sec-k">今 日 小 纸 条</span><h2 id="notes-title">六格小纸条，<br>今天的内容都在这儿</h2></div>
+            <p>按北京时间每天自动换一组：一首诗、一句好句、一个成语故事、一则字谜、一个甲骨字和一局游戏。<a class="text-link" href="/topics/">24 个主题学习包 →</a> <a class="text-link" href="/me/">我的学习档案 →</a> <a class="text-link" href="/explore/">探索中心 →</a></p>
+          </div>
+          <div class="daily-notes-grid">
+            <a v-for="n in day.notes" :key="n.kind" class="daily-note" :class="`note-${n.kind}`" :href="n.url" :data-note-kind="n.kind">
+              <span class="note-tag">{{ n.label }}</span>
+              <b class="note-title">{{ n.title }}</b>
+              <p>{{ n.text }}</p>
+              <span class="note-meta">{{ n.meta }}</span>
+              <span class="note-go">{{ n.action }} →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec week-section" id="theme-week" aria-labelledby="week-title">
+        <div class="wrap">
+          <div class="section-heading split-heading">
+            <div><span class="sec-k">七 日 主 题</span><h2 id="week-title">一周七天，<br>每天换一种读法</h2></div>
+            <p>从周一到周日，字源、诗文、故事、人物、游戏、亲子共读和一周回看轮着来。今天是「{{ day.theme?.label || '每日探索' }}」。<a class="text-link" href="/explore/#themes">看七日怎么玩 →</a></p>
+          </div>
+          <div class="week-grid">
+            <a v-for="t in day.week" :key="t.id" class="week-card" :class="{ 'is-today': t.active }" :style="{ '--th': t.accent }" :href="`/explore/#theme-${t.id}`">
+              <span class="week-dow">周{{ '一二三四五六日'[t.dow - 1] }}</span>
+              <b>{{ t.label }}</b>
+              <span class="week-tag">{{ t.tagline }}</span>
+              <em v-if="t.active">今天</em>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec lines-section" id="story-lines" aria-labelledby="lines-title">
+        <div class="wrap">
+          <div class="section-heading split-heading">
+            <div><span class="sec-k">更 多 故 事 线</span><h2 id="lines-title">五条主题路线，<br>顺着兴趣慢慢走</h2></div>
+            <p>每条路线把 4–5 个页面串成一条线，点进去就能一站一站读下去。<a class="text-link" href="/explore/#lines">去探索中心看全部 →</a></p>
+          </div>
+          <div class="continue-strip" id="continue-reading">
+            <span class="continue-icon" aria-hidden="true">续</span>
+            <div class="continue-copy">
+              <span class="sec-k">接 着 上 次</span>
+              <template v-if="continueItem">
+                <b>继续上次：{{ continueItem.title }}</b>
+                <p>{{ continueItem.site ? `来自「${continueItem.site}」的最近浏览` : '来自本机最近浏览' }} · 记录只存在这台设备上</p>
+              </template>
+              <template v-else>
+                <b>还没有最近浏览记录</b>
+                <p>在任一站点读一篇、玩一局，这里会接着上次；也可以到学习档案汇总各站进度。</p>
+              </template>
+            </div>
+            <div class="continue-actions">
+              <a v-if="continueItem" class="btn btn-p" :href="continueItem.url">继续上次 <span>→</span></a>
+              <a class="btn btn-s" href="/me/">我的学习档案</a>
+              <a v-if="!continueItem" class="btn btn-s" href="https://ciju.diuci.com/gushi/">去故事馆</a>
+            </div>
+          </div>
+          <div class="line-grid">
+            <article v-for="line in day.lines" :key="line.id" class="line-card">
+              <h3>{{ line.title }}</h3>
+              <p>{{ line.blurb }}</p>
+              <ul>
+                <li v-for="s in line.stops" :key="s.url"><a :href="s.url"><b>{{ s.title }}</b><span>{{ s.text }}</span></a></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec explore-cta-section" id="explore-cta">
+        <div class="wrap explore-cta-box">
+          <div>
+            <span class="sec-k">探 索 中 心</span>
+            <h2>不知道读什么？从主题、故事线或七日主题挑一个入口。</h2>
+          </div>
+          <div class="explore-cta-links">
+            <a class="btn btn-p" href="/explore/">进探索中心 <span>→</span></a>
+            <a class="btn btn-s" href="/topics/">24 个主题学习包</a>
+            <a class="btn btn-s" href="/sheets/">打印学习单</a>
+          </div>
+        </div>
+      </section>
+
       <section class="sec pillars-section" id="pillars">
         <div class="wrap">
           <div class="section-heading split-heading">
             <div><span class="sec-k">四 个 支 柱</span><h2>读、攒、懂、玩，<br>总有一条路适合今天</h2></div>
-            <p>四个支柱、八个站点，一个中文乐园。先选一个方向走进去，或者往下翻翻今天的小纸条。</p>
+            <p>四个支柱、八个站点，一个中文乐园。先选一个方向走进去，或者直接挑上面的今日内容开始。</p>
           </div>
           <div class="pillar-grid">
             <a v-for="pillar in pillars" :key="pillar.id" class="pillar-card" :class="`pillar-card-${pillar.id}`" :href="pillar.href">
@@ -182,23 +458,6 @@ const siteMap = [
               <span class="pillar-card-title"><b>{{ pillar.name }}</b><small>{{ pillar.blurb }}</small></span>
               <span class="pillar-card-desc">{{ pillar.desc }}</span>
               <span class="pillar-card-foot"><small>{{ pillar.meta }}</small><span class="pillar-card-go">走进去 →</span></span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec notes-section" id="today">
-        <div class="wrap">
-          <div class="section-heading split-heading">
-            <div><span class="sec-k">今 日 四 件 事</span><h2>每天四小步，<br>把语文慢慢攒起来</h2></div>
-            <p>按北京时间每天自动换一组：一句好句、一个飞花令、一则字谜，再加一首诗或一个节气。<a class="text-link" href="/topics/">24 个主题学习包 →</a> <a class="text-link" href="/me/">我的学习档案 →</a></p>
-          </div>
-          <div class="note-grid today-grid">
-            <a v-for="note in todayItems" :key="note.key" :href="note.href" class="note-card">
-              <span class="note-pin"></span>
-              <small>{{ note.label }}</small>
-              <p>{{ note.text }}</p>
-              <footer><span>{{ note.meta }}</span><b>{{ note.action }} →</b></footer>
             </a>
           </div>
         </div>

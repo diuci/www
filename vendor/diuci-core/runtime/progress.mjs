@@ -7,6 +7,7 @@ export const PROGRESS_KEY = 'diuci.progress.v1'
 export const ARCHIVE_KEY = 'diuci.archive.v1'
 export const LEARN_COOKIE = 'dc-learn'
 const EXPORT_PREFIX = 'DCP1-'
+const EXPORT2_PREFIX = 'DCP2-'
 const REVIEW_DAYS = [1, 3, 7]
 const DAY = 86400000
 
@@ -288,20 +289,58 @@ export function encodeExport(site, state = loadProgress(site)) {
   return EXPORT_PREFIX + toBase64Url(JSON.stringify(payload))
 }
 
+function cleanExtra(raw) {
+  if (!raw || typeof raw !== 'object') return {}
+  const out = {}
+  if (Array.isArray(raw.stories)) out.stories = raw.stories.map(x => String(x).slice(0, 80)).filter(Boolean).slice(0, 300)
+  if (raw.topics && typeof raw.topics === 'object') {
+    const topics = {}
+    for (const [slug, val] of Object.entries(raw.topics).slice(0, 40)) {
+      if (!val || typeof val !== 'object') continue
+      const cleanSlug = String(slug).replace(/[^a-z0-9_-]/gi, '').slice(0, 40)
+      if (!cleanSlug) continue
+      topics[cleanSlug] = {
+        done: Array.isArray(val.done) ? val.done.map(x => String(x).slice(0, 40)).slice(0, 12) : [],
+        updatedAt: Number(val.updatedAt) || 0,
+        completedAt: Number(val.completedAt) || 0
+      }
+    }
+    out.topics = topics
+  }
+  if (raw.note) out.note = String(raw.note).slice(0, 200)
+  return out
+}
+
+export function encodeExport2(site, state = loadProgress(site), extra = {}) {
+  const domain = normalizeSite(site)
+  const payload = { app: 'diuci.progress', v: 2, site: domain, exportedAt: new Date().toISOString(), data: normalizeState(state, domain), extra: cleanExtra(extra) }
+  return EXPORT2_PREFIX + toBase64Url(JSON.stringify(payload))
+}
+
 export function decodeExport(code) {
   const raw = String(code || '').trim()
-  if (raw.startsWith(EXPORT_PREFIX)) {
+  if (raw.startsWith(EXPORT_PREFIX) || raw.startsWith(EXPORT2_PREFIX)) {
     try {
-      const parsed = JSON.parse(fromBase64Url(raw.slice(EXPORT_PREFIX.length)))
-      if (parsed?.app !== 'diuci.progress' || parsed?.v !== 1 || !parsed?.data) throw new Error('bad payload')
-      return { site: normalizeSite(parsed.site), data: normalizeState(parsed.data, parsed.site), exportedAt: parsed.exportedAt || '' }
+      const isV2 = raw.startsWith(EXPORT2_PREFIX)
+      const parsed = JSON.parse(fromBase64Url(raw.slice(isV2 ? EXPORT2_PREFIX.length : EXPORT_PREFIX.length)))
+      if (parsed?.app !== 'diuci.progress' || (isV2 ? parsed?.v !== 2 : parsed?.v !== 1) || !parsed?.data) throw new Error('bad payload')
+      return { v: isV2 ? 2 : 1, site: normalizeSite(parsed.site), data: normalizeState(parsed.data, parsed.site), extra: isV2 ? cleanExtra(parsed.extra) : {}, exportedAt: parsed.exportedAt || '' }
     } catch (e) {
       return null
     }
   }
   try {
     const parsed = JSON.parse(raw)
-    if (parsed?.app === 'diuci.progress' && parsed?.data) return { site: normalizeSite(parsed.site), data: normalizeState(parsed.data, parsed.site), exportedAt: parsed.exportedAt || '' }
+    if (parsed?.app === 'diuci.archive' && parsed?.archive?.sites) {
+      // 完整 JSON 档案也可直接粘贴导入：逐站合并
+      const sites = parsed.archive.sites
+      let last = emptyArchive()
+      for (const [site, st] of Object.entries(sites)) {
+        last = mergeArchive(last, { site, data: normalizeState(st, site), extra: cleanExtra(st?.extra), exportedAt: parsed.exportedAt || '' })
+      }
+      return { v: 2, site: Object.keys(sites)[0] || 'home', data: normalizeState(Object.values(sites)[0], Object.keys(sites)[0] || 'home'), extra: {}, archive: last, exportedAt: parsed.exportedAt || '' }
+    }
+    if (parsed?.app === 'diuci.progress' && parsed?.data) return { v: 1, site: normalizeSite(parsed.site), data: normalizeState(parsed.data, parsed.site), extra: {}, exportedAt: parsed.exportedAt || '' }
   } catch (e) {}
   return null
 }
@@ -324,10 +363,24 @@ export function saveArchive(archive) {
 
 export function mergeArchive(archive, decoded) {
   const next = archive && archive.v === 1 ? { ...archive, sites: { ...(archive.sites || {}) } } : emptyArchive()
+  if (decoded?.archive?.sites) {
+    for (const [site, st] of Object.entries(decoded.archive.sites)) next.sites[site] = st
+    return saveArchive(next)
+  }
   const site = normalizeSite(decoded?.site)
   const incoming = normalizeState(decoded?.data, site)
   const current = normalizeState(next.sites[site], site)
-  const merged = { ...current, favorites: { ...current.favorites }, reviews: { ...current.reviews }, games: { ...current.games }, settings: { ...current.settings }, recent: [] }
+  const prevExtra = cleanExtra(next.sites[site]?.extra)
+  const incomingExtra = cleanExtra(decoded?.extra)
+  const extra = {
+    stories: [...new Set([...(prevExtra.stories || []), ...(incomingExtra.stories || [])])].slice(-300),
+    topics: { ...(prevExtra.topics || {}) }
+  }
+  for (const [slug, val] of Object.entries(incomingExtra.topics || {})) {
+    const prev = extra.topics[slug]
+    if (!prev || (val.updatedAt || 0) >= (prev.updatedAt || 0)) extra.topics[slug] = val
+  }
+  if (incomingExtra.note) extra.note = incomingExtra.note
   for (const [key, value] of Object.entries(incoming.favorites)) {
     const prev = merged.favorites[key]
     if (!prev || (value.addedAt || 0) >= (prev.addedAt || 0)) merged.favorites[key] = value
@@ -349,7 +402,7 @@ export function mergeArchive(archive, decoded) {
   merged.recent = [...byKey.values()].sort((a, b) => (b.visitedAt || 0) - (a.visitedAt || 0)).slice(0, 30)
   merged.updatedAt = Math.max(current.updatedAt || 0, incoming.updatedAt || 0)
   merged.daily = (incoming.updatedAt || 0) >= (current.updatedAt || 0) ? incoming.daily : current.daily
-  next.sites[site] = merged
+  next.sites[site] = { ...merged, extra }
   return saveArchive(next)
 }
 

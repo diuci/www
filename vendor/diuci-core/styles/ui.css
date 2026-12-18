@@ -280,3 +280,7 @@ html body li {
   a{text-decoration:none;color:inherit}
   .dc-page-in{animation:none!important}
 }
+
+/* ── 统一 404：四支柱与三推荐 ────────────────────────────────────── */
+.dc-not-found-group{display:grid;gap:8px;justify-items:center;margin-top:4px}
+.dc-not-found-group h2{margin:0;font-size:15px;color:var(--ink-soft);font-weight:600}
