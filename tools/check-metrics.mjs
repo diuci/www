@@ -2,12 +2,12 @@
 // C-05 指标守卫：metrics.json 必须与真源一致；README/HANDOFF/PROJECT_SUMMARY 的当前口径区块必须与 metrics.json 生成结果逐字一致。
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, collectMetrics, renderMetricsBlock, docsUsingMetrics } from './metrics-lib.mjs'
+import { ROOT, DEPLOY, collectMetrics, renderMetricsBlock, docsUsingMetrics } from './metrics-lib.mjs'
 
 const errors = []
-const metricsFile = path.join(ROOT, 'metrics.json')
+const metricsFile = [path.join(ROOT, 'metrics.json'), path.join(DEPLOY, 'metrics.json')].find(f => fs.existsSync(f))
 let stored = null
-if (!fs.existsSync(metricsFile)) {
+if (!metricsFile) {
   errors.push('metrics.json: 文件不存在，请先运行 npm run metrics')
 } else {
   try { stored = JSON.parse(fs.readFileSync(metricsFile, 'utf8')) } catch (e) { errors.push(`metrics.json: JSON 无法解析（${e.message}）`) }

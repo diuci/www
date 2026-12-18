@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-18",
+  "counts": {
+    "poems": 1200,
+    "poemStages": {
+      "primary": 109,
+      "middle": 121,
+      "high": 83,
+      "extra": 887
+    },
+    "ciju": {
+      "public": 6337,
+      "verifiedPublic": 5917,
+      "newQuotes": 420,
+      "offArchive": 1993
+    },
+    "xiehouyu": 1500,
+    "chengyu": 1000,
+    "mingyan": 1000,
+    "duilian": 500,
+    "gushi": {
+      "stories": 40,
+      "trails": 7,
+      "figures": 42,
+      "works": 18
+    },
+    "jiagu": {
+      "chars": 261,
+      "stories": 150
+    },
+    "riddles": 1000,
+    "lamps": 300,
+    "lian": {
+      "playable": 1191
+    },
+    "handle": {
+      "polyphoneCards": 300,
+      "shapeCards": 200
+    },
+    "games": 9,
+    "search": {
+      "index": 17637,
+      "shards": 8,
+      "bytes": 5780082,
+      "gzip": 1126465,
+      "bySite": {
+        "home": 31,
+        "k12": 3463,
+        "ciju": 10417,
+        "jiagu": 413,
+        "lian": 1192,
+        "zimi": 1304,
+        "handle": 807,
+        "play": 10
+      }
+    }
+  }
+}
