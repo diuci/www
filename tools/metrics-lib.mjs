@@ -12,14 +12,18 @@ const readJson = (base, rel) => JSON.parse(fs.readFileSync(path.join(base, rel),
 const n = v => Number(v || 0)
 
 export function collectMetrics(base = ROOT) {
-  const today = readJson(base, '_deploy/src/today.json').stats || {}
-  const search = readJson(base, '_deploy/search-index.meta.json')
-  const cijuPublic = readJson(base, 'chinese-language-k12/data/ciju-public.json')
-  const gushi = readJson(base, 'chinese-language-k12/data/gushi.json')
-  const lian = readJson(base, 'lian-site/src/data/corpus.json')
-  const handle = readJson(base, 'handle-site/public/hanzi-cards.json')
-  const jiagu = readJson(base, 'chinese-oracle-bone-script/data/characters.json')
-  const jiaguStories = readJson(base, 'chinese-oracle-bone-script/data/stories.json')
+  // 本地多仓并列（项目根/_deploy + 同级内容仓）与 CI 单仓检出（仓库根即主站、同级软链内容仓）都支持
+  const hasSubDeploy = fs.existsSync(path.join(base, '_deploy'))
+  const deployBase = hasSubDeploy ? path.join(base, '_deploy') : base
+  const workBase = hasSubDeploy ? base : path.dirname(base)
+  const today = readJson(deployBase, 'src/today.json').stats || {}
+  const search = readJson(deployBase, 'search-index.meta.json')
+  const cijuPublic = readJson(workBase, 'chinese-language-k12/data/ciju-public.json')
+  const gushi = readJson(workBase, 'chinese-language-k12/data/gushi.json')
+  const lian = readJson(workBase, 'lian-site/src/data/corpus.json')
+  const handle = readJson(workBase, 'handle-site/public/hanzi-cards.json')
+  const jiagu = readJson(workBase, 'chinese-oracle-bone-script/data/characters.json')
+  const jiaguStories = readJson(workBase, 'chinese-oracle-bone-script/data/stories.json')
   const counts = {
     poems: n(today.poems),
     poemStages: {
