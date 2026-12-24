@@ -37,7 +37,9 @@ const stories = gushi.stories.map(s => ({
   works: (s.workIds || []).map(id => worksById.get(id)).filter(w => w && w.storyCount >= gushi.pageThreshold).map(w => ({ id: w.id, title: w.title, url: `${C}/gushi/shu/${w.id}/` })),
 }))
 
-const poemList = poemsRaw.filter(p => p.title && p._path && p.linesPunct && p.linesPunct.length).map(p => ({
+// 「今日诗」只轮诗词曲：散文/文言文篇目（form = 文言/文/小品）不放进来，避免《陈涉世家》这类段落被当成诗
+const PROSE_FORMS = new Set(['文言', '文', '小品'])
+const poemList = poemsRaw.filter(p => p.title && p._path && p.linesPunct && p.linesPunct.length && !PROSE_FORMS.has(p.form)).map(p => ({
   t: p.title, a: p.author || '佚名', d: p.dynasty || '', line: clip(String(p.linesPunct[0] || '').replace(/\s+/g, ' ').trim(), 36),
   stage: p.stage || '', url: `${K}/${String(p._path).replace(/\.md$/, '')}`,
 }))

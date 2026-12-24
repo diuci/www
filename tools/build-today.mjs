@@ -39,8 +39,10 @@ const quotes = (mingju.entries || []).filter(e => e.quote && e.url).map(e => ({
 const terms = (jieqi.items || []).map(it => ({
   id: it.id, name: it.name, season: it.season, date: it.date, url: `https://k12.diuci.com/jieqi/${it.id}`,
 }))
+// 「今日诗」只轮诗词曲：散文/文言文篇目（form = 文言/文/小品）不放进来，避免《陈涉世家》这类段落被当成诗
+const PROSE_FORMS = new Set(['文言', '文', '小品'])
 const EXCLUDED = new Set()
-const poemList = poems.filter(p => !EXCLUDED.has(p.id) && p.title && p._path).map(p => ({
+const poemList = poems.filter(p => !EXCLUDED.has(p.id) && p.title && p._path && !PROSE_FORMS.has(p.form)).map(p => ({
   title: p.title, author: p.author || '佚名', dynasty: p.dynasty || '', url: `https://k12.diuci.com/${String(p._path).replace(/\.md$/, '')}`,
 }))
 const riddleList = riddles.map(r => {
