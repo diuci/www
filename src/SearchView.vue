@@ -60,7 +60,7 @@ import sites from '../vendor/diuci-core/config/sites.json'
   </main>
 </template>
 
-<style scoped>
+<style>
 .global-search-page{max-width:960px;padding-block:36px 56px}
 .search-hero{text-align:center;margin-bottom:24px}
 .search-kicker{display:inline-block;color:var(--cinnabar);font-family:var(--round);font-size:14px;letter-spacing:.1em;margin-bottom:10px}

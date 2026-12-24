@@ -374,9 +374,9 @@ onMounted(refresh)
 .me-site-list span{color:var(--ink-soft);flex:1;min-width:140px}
 .me-site-list small{color:var(--ink-faint)}
 .me-label{display:block;font-size:13.5px;color:var(--ink-soft);margin:12px 0 6px;font-family:var(--round)}
-.me-textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:10px 12px;font:inherit;font-size:15px;resize:vertical}
+.me-textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
 .me-actions,.me-inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.me-select{min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink);padding:4px 14px;font:inherit;font-size:14px}
+.me-select{min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink);padding:4px 14px;font:inherit;font-size:16px}
 .me-capacity{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-faint)}
 .me-capacity.is-warn{color:var(--cinnabar)}
 .me-message{margin:10px 0 0;color:var(--cinnabar);font-size:14px;line-height:1.7}

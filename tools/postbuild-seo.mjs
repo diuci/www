@@ -28,7 +28,7 @@ const SITES = [
 function walk(dir, out = [], depth = 0) {
   if (depth > 9 || !fs.existsSync(dir)) return out
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (ent.name.startsWith('.') || ['node_modules', 'assets', 'vendor', 'data', 'images', 'img'].includes(ent.name)) continue
+    if (ent.name.startsWith('.') || ['node_modules', 'assets', 'vendor', 'data', 'images', 'img', 'src'].includes(ent.name)) continue
     const p = path.join(dir, ent.name)
     if (ent.isDirectory()) walk(p, out, depth + 1)
     else out.push(p)
