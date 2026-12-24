@@ -322,3 +322,22 @@ html body select {
 /* ── 统一 404：四方向与三推荐 ────────────────────────────────────── */
 .dc-not-found-group{display:grid;gap:8px;justify-items:center;margin-top:4px}
 .dc-not-found-group h2{margin:0;font-size:16px;color:var(--ink-soft);font-weight:600;font-family:var(--dc-font-heading)}
+/* ── 内容页「好玩模板」（v2.1，B3）：统一的内容页头部（头图/眉题/标题/导语/≤2 一级操作）
+   与页尾「换个花样玩」三张卡。九个内容站共用同一套类名，无 JS 也完整可读。 */
+.dc-content-head{display:grid;gap:14px;max-width:760px;margin:0 auto 28px;padding:26px 24px 24px;border-radius:var(--dc-card-radius);background:var(--card-grad,var(--card-bg));border:1px solid var(--line);position:relative;overflow:hidden}
+.dc-content-head::after{content:'';position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;background:var(--dc-g-wash,var(--wash-2));pointer-events:none}
+.dc-content-head .dc-eyebrow{font-family:var(--round);font-size:var(--dc-fs-small);color:var(--ink-soft);letter-spacing:.08em}
+.dc-content-head h1{margin:0}
+.dc-content-head .dc-deck{margin:0;color:var(--ink-soft);font-size:var(--dc-fs-body);line-height:var(--dc-lh-body)}
+.dc-content-head .dc-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:var(--dc-fs-small);color:var(--ink-soft)}
+.dc-content-head .dc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.dc-content-head .dc-actions > a,
+.dc-content-head .dc-actions > button{min-height:var(--dc-control-h);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 22px;border-radius:999px;font-family:var(--dc-font-heading);font-size:var(--dc-fs-control);text-decoration:none}
+.dc-fun-box{margin:36px auto 0;max-width:760px;padding:24px;border-radius:var(--dc-card-radius);border:1.5px dashed var(--line);background:var(--surface-2,var(--surface))}
+.dc-fun-box h2{margin:0 0 14px;font-size:var(--dc-fs-h3)}
+.dc-fun-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dc-fun-grid a{display:flex;flex-direction:column;gap:4px;min-height:76px;justify-content:center;padding:12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card-bg,var(--surface));text-decoration:none;color:var(--ink);font-family:var(--dc-font-heading);font-size:var(--dc-fs-control);transition:transform .16s ease,border-color .2s}
+.dc-fun-grid a:hover{transform:translateY(-2px);border-color:var(--cinnabar)}
+.dc-fun-grid a small{font-family:var(--dc-font-body);font-size:var(--dc-fs-small);color:var(--ink-soft);font-weight:400}
+@media (max-width:640px){.dc-fun-grid{grid-template-columns:1fr}.dc-content-head{padding:20px 18px}}
+@media (prefers-reduced-motion:reduce){.dc-fun-grid a{transition:none}}

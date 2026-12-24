@@ -101,6 +101,7 @@ export function renderHeader({ currentSite = 'home' } = {}) {
       <button type="submit" aria-label="提交全站搜索" title="全站搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${CHROME_ICONS.search}"/></svg></button>
     </form>
     <button class="dc-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dcMenu" aria-label="全部站点"><svg class="i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="${CHROME_ICONS.bars}"/></svg><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="${CHROME_ICONS.x}"/></svg></button>
+    <button class="dc-textsize-btn" id="textSizeBtn" type="button" aria-label="切换大字模式" title="大字模式" aria-pressed="false">大字</button>
     <button class="dc-theme-btn" id="themeBtn" type="button" aria-label="切换深色模式" title="切换深色模式">${themeIcon()}</button>
   </div>
   <nav class="dc-menu" id="dcMenu" hidden aria-label="全部站点"><div class="dc-menu-in">

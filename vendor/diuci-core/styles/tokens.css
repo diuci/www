@@ -159,10 +159,10 @@ html.dark{
   color-scheme:dark;
 }
 
-/* 顶栏圆钮的统一尺寸：桌面 40px，窄屏 38px（热区由 ::before 外扩到 48px）。 */
+/* 顶栏圆钮的统一尺寸（v2.1）：桌面与窄屏都是 44px 实框，触控热区 ≥ 44px；三颗圆钮（菜单/大字/主题）一致。 */
 :root{
-  --btn-round:40px;
-  --btn-round-sm:38px;
+  --btn-round:44px;
+  --btn-round-sm:44px;
 }
 @media (max-width:1080px){
   :root{--dc-gutter:20px}
@@ -231,5 +231,26 @@ html.dark{
     --on-accent:#1a1610;
     --dc-focus:#f0a48f;
     color-scheme:dark;
+  }
+}
+/* ── 大字模式（v2.1，B4 儿童可用性）：顶栏「大字」按钮切换 html[data-text-size="large"]。
+   只放大阅读字号与标题，不改布局宽度；配合 48px 按钮与 1.9 行高，小朋友/长辈都更好读。 */
+:root[data-text-size="large"]{
+  --dc-fs-body:20px;
+  --dc-lh-body:1.9;
+  --dc-fs-small:17px;
+  --dc-fs-control:17px;
+  --dc-fs-h1:clamp(36px,4.4vw,54px);
+  --dc-fs-h2:clamp(29px,3.3vw,41px);
+  --dc-fs-h3:25px;
+  --dc-fs-display:clamp(42px,5.6vw,70px);
+}
+@media (max-width:768px){
+  :root[data-text-size="large"]{
+    --dc-fs-body:19px;
+    --dc-fs-h1:36px;
+    --dc-fs-h2:29px;
+    --dc-fs-h3:23px;
+    --dc-fs-display:42px;
   }
 }

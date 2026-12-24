@@ -49,6 +49,7 @@ onMounted(() => { cleanup = mountChrome() })
         <svg class="i-bars" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.bars" /></svg>
         <svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.x" /></svg>
       </button>
+      <button id="textSizeBtn" class="dc-textsize-btn" type="button" aria-label="切换大字模式" title="大字模式" aria-pressed="false">大字</button>
       <button id="themeBtn" class="dc-theme-btn" type="button" aria-label="切换深色模式" title="切换深色模式">
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path :d="icons.sun" /></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.moon" /></svg>

@@ -238,5 +238,16 @@ const others = computed(() => (Object.values(pillars) as Pillar[]).filter(item =
         </div>
       </div>
     </section>
+
+    <section class="wrap" aria-label="换个花样玩">
+      <div class="dc-fun-box">
+        <h2>换个花样玩</h2>
+        <div class="dc-fun-grid">
+          <a href="/#today">今天玩什么<small>六张小纸条，挑一张看看</small></a>
+          <a href="/explore/">随便逛逛<small>不知道读什么、玩什么？从这里进</small></a>
+          <a href="/topics/">玩透一个小主题<small>十五分钟，六步玩透</small></a>
+        </div>
+      </div>
+    </section>
   </main>
 </template>

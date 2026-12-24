@@ -200,8 +200,41 @@ export function mountNavGroups() {
   return () => cleanups.forEach(fn => fn())
 }
 
+/** 大字模式（v2.1）：顶栏「大字」按钮在普通/大字字号间切换。
+ *  状态写 cookie（domain=.diuci.com，全站共享）并回退 localStorage；
+ *  根标记 html[data-text-size="large"]，字号全部走 tokens.css 变量。 */
+export function mountTextSize() {
+  const root = document.documentElement
+  const button = document.getElementById('textSizeBtn')
+  const cookieName = 'dc-text-size'
+  let on = false
+  try {
+    const hit = document.cookie.split(/;\s*/).find(c => c.startsWith(cookieName + '='))
+    on = hit ? decodeURIComponent(hit.slice(cookieName.length + 1)) === 'large' : false
+  } catch (e) {}
+  if (!on) { try { on = localStorage.getItem(cookieName) === 'large' } catch (e) {} }
+
+  function sync() {
+    root.setAttribute('data-text-size', on ? 'large' : 'normal')
+    if (button) {
+      button.setAttribute('aria-pressed', on ? 'true' : 'false')
+      button.setAttribute('aria-label', on ? '切换普通字号' : '切换大字模式')
+      button.title = on ? '普通字号' : '大字模式'
+    }
+  }
+  if (button) button.addEventListener('click', () => {
+    on = !on
+    try { localStorage.setItem(cookieName, on ? 'large' : 'normal') } catch (e) {}
+    try { document.cookie = cookieName + '=' + (on ? 'large' : 'normal') + ';domain=.diuci.com;path=/;max-age=31536000;SameSite=Lax;secure' } catch (e) {}
+    sync()
+  })
+  sync()
+  return { root }
+}
+
 export function mountChrome() {
   mountTheme()
+  mountTextSize()
   mountContentTarget()
   const offMenu = mountMenu()
   const offGroups = mountNavGroups()

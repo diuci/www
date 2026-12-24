@@ -27,7 +27,11 @@
     "coverage": "node tools/coverage-report.mjs",
     "finalize:offline": "node tools/finalize-offline.mjs",
     "final:audit": "node tools/final-audit.mjs",
-    "verify": "npm run typecheck && npm run check && npm run test && npm run build && npm run check"
+    "verify": "npm run typecheck && npm run check && npm run test && npm run build && npm run check",
+    "check:copy": "node tools/check-copy.mjs",
+    "check:age": "node tools/check-age.mjs",
+    "check:kid-ux": "node tools/check-kid-ux.mjs",
+    "audit:kids": "node tools/check-copy.mjs && node tools/check-age.mjs && node tools/check-kid-ux.mjs"
   },
   "dependencies": {
     "vue": "^3.5.13"

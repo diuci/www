@@ -382,3 +382,15 @@ html.dark .dc-theme-btn .i-moon{display:block}
   .dc-tab:active{transform:none}
   .dc-seal,.dc-nav-gicon{transition:none}
 }
+/* ── 大字模式按钮（v2.1）：与主题钮同尺寸同圆，写「大字」两字，按下变朱砂。 */
+.dc-textsize-btn{
+  position:relative;width:var(--btn-round);height:var(--btn-round);flex:0 0 var(--btn-round);border-radius:50%;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  display:grid;place-items:center;padding:0;font-family:var(--round);font-size:14px;font-weight:700;line-height:1;letter-spacing:.02em;
+  transition:transform .2s ease,background .25s,border-color .25s,color .25s;
+}
+.dc-textsize-btn:hover{transform:scale(1.08);border-color:var(--cinnabar)}
+.dc-textsize-btn:active{transform:scale(.96)}
+.dc-textsize-btn::before{content:'';position:absolute;inset:-5px;border-radius:inherit}
+.dc-textsize-btn[aria-pressed="true"]{background:var(--cinnabar);border-color:var(--cinnabar);color:var(--on-accent)}
+@media (max-width:768px){.dc-textsize-btn{font-size:13px}}
