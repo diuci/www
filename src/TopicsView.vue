@@ -93,7 +93,7 @@ const storyHref = computed(() => {
   const first = current.value?.trails?.[0]
   return first ? trailHref(first.id) : 'https://ciju.diuci.com/gushi/quanbu/'
 })
-const storyAction = computed(() => (current.value?.trails?.length ? '去故事馆走对应路线 →' : '去故事馆全部故事里找 →'))
+const storyAction = computed(() => (current.value?.trails?.length ? '去故事馆走对应故事线 →' : '去故事馆全部故事里找 →'))
 </script>
 
 <template>
@@ -101,10 +101,10 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
     <div class="wrap">
       <template v-if="current">
         <nav class="topics-crumb" aria-label="面包屑">
-          <a href="/">首页</a><span aria-hidden="true">/</span><a href="/topics/">主题学习包</a><span aria-hidden="true">/</span><span>{{ current.title }}</span>
+          <a href="/">首页</a><span aria-hidden="true">/</span><a href="/topics/">主题探索包</a><span aria-hidden="true">/</span><span>{{ current.title }}</span>
         </nav>
         <header class="topics-head">
-          <span class="eyebrow"><span class="dot"></span>主题学习包 · {{ current.stage }}</span>
+          <span class="eyebrow"><span class="dot"></span>主题探索包 · {{ current.stage }}</span>
           <h1>{{ current.title }}</h1>
           <p class="topics-sub">{{ current.subtitle }}</p>
           <p class="topics-goal">{{ current.goal }}</p>
@@ -123,19 +123,19 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
         <section class="topics-progress" aria-label="本主题学习进度">
           <div class="topics-progress-copy">
             <span class="sec-k">本 机 进 度</span>
-            <b>{{ isComplete ? '这个主题已学完' : isStarted ? '正在学这个主题' : '还没有开始' }}</b>
-            <p>已完成 {{ doneCount }} / {{ stepTotal }} 步 · 记录只存在这台设备上，换设备不会自动同步。</p>
+            <b>{{ isComplete ? '这个主题已玩透' : isStarted ? '正在玩这个主题' : '还没有开始' }}</b>
+            <p>已完成 {{ doneCount }} / {{ stepTotal }} 步 · 只记在这台设备上，换设备不会自动同步。</p>
           </div>
           <div class="topics-progress-side">
-            <div class="topics-bar" role="progressbar" :aria-valuenow="doneCount" aria-valuemin="0" :aria-valuemax="stepTotal" :aria-label="`${current.title}学习进度`"><i :style="{ width: `${stepTotal ? Math.round(doneCount / stepTotal * 100) : 0}%` }"></i></div>
-            <a v-if="!isComplete" class="btn btn-p topics-start" href="#steps" @click.prevent="startTopic">{{ isStarted ? '继续学习' : '开始学习' }} <span aria-hidden="true">↓</span></a>
-            <span v-else class="topics-done-tag">已完成</span>
+            <div class="topics-bar" role="progressbar" :aria-valuenow="doneCount" aria-valuemin="0" :aria-valuemax="stepTotal" :aria-label="`${current.title}游玩进度`"><i :style="{ width: `${stepTotal ? Math.round(doneCount / stepTotal * 100) : 0}%` }"></i></div>
+            <a v-if="!isComplete" class="btn btn-p topics-start" href="#steps" @click.prevent="startTopic">{{ isStarted ? '继续玩' : '开始玩' }} <span aria-hidden="true">↓</span></a>
+            <span v-else class="topics-done-tag">已玩透</span>
           </div>
         </section>
 
         <section aria-labelledby="steps-title" id="steps">
-          <h2 id="steps-title">15 分钟学习顺序</h2>
-          <p class="topics-steps-tip">每读完一站，就点一下「标记完成」；顺序可以自己调整，不用一次做完。</p>
+          <h2 id="steps-title">15 分钟游玩顺序</h2>
+          <p class="topics-steps-tip">每逛完一站，就点一下「标记完成」；顺序可以自己调整，不用一次做完。</p>
           <ol class="topics-steps">
             <li v-for="(s, i) in current.steps" :key="i" :class="{ 'is-done': stepDone(i) }">
               <span class="topics-no">{{ String(Number(i) + 1).padStart(2, '0') }}</span>
@@ -156,26 +156,26 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
         <section class="topics-done-box" :class="{ 'is-complete': isComplete }" aria-live="polite">
           <template v-if="isComplete">
             <div>
-              <span class="sec-k">六 步 全 完 成</span>
-              <b>太好了，这个主题走完了一整圈！</b>
-              <p>先回头测一测，再挑一条故事路线或去故事馆找同主题的故事读。</p>
+              <span class="sec-k">六 步 全 玩 透</span>
+              <b>太棒了，这个主题整圈玩完了！</b>
+              <p>先回头挑战三问小挑战，再挑一条故事线去故事馆找同主题的故事读。</p>
             </div>
             <div class="topics-done-actions">
-              <a class="btn btn-p" href="#quiz">回头测一测 <span aria-hidden="true">↓</span></a>
+              <a class="btn btn-p" href="#quiz">去三问小挑战 <span aria-hidden="true">↓</span></a>
               <a class="btn btn-s" :href="storyHref">{{ storyAction }}</a>
             </div>
           </template>
           <template v-else>
             <div class="topics-done-copy">
               <b>还差 {{ stepTotal - doneCount }} 步</b>
-              <p>全部完成后，这里会出现「回头测一测」和故事馆同主题入口。</p>
+              <p>六步都点完，这里会出现「三问小挑战」和故事馆同主题入口。</p>
             </div>
             <a class="btn btn-s" :href="storyHref">{{ storyAction }}</a>
           </template>
         </section>
 
         <section v-if="current.trails?.length" class="topics-trails" aria-labelledby="trails-title">
-          <h2 id="trails-title">故事馆里的同主题路线</h2>
+          <h2 id="trails-title">故事馆里的同主题故事线</h2>
           <p class="topics-steps-tip">只挂真正读得通的两三条，不为凑数乱推荐。</p>
           <ul>
             <li v-for="t in current.trails" :key="t.id">
@@ -183,7 +183,7 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
                 <span class="topics-trail-tag">故事馆路线</span>
                 <b>{{ t.title }}</b>
                 <p>{{ t.reason }}</p>
-                <em>打开这条路线 <span aria-hidden="true">→</span></em>
+                <em>打开这条故事线 <span aria-hidden="true">→</span></em>
               </a>
             </li>
           </ul>
@@ -191,7 +191,7 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
         <p v-else class="topics-no-trails">这个主题暂时没有直接对应的故事路线；想读故事，可以到 <a href="https://ciju.diuci.com/gushi/quanbu/" class="text-link">故事馆全部故事</a> 里按兴趣找。</p>
 
         <section aria-labelledby="quiz-title" class="topics-quiz" id="quiz">
-          <h2 id="quiz-title">三问自测</h2>
+          <h2 id="quiz-title">三问小挑战</h2>
           <p class="topics-steps-tip">不计分、不排名。先自己想一想，再点开参考或选一选。</p>
           <div v-for="(q, i) in current.quiz" :key="i" class="quiz-card" :class="{ 'is-choice': isChoice(q) }">
             <div class="quiz-q"><span>问 {{ Number(i) + 1 }}</span><b>{{ q.q }}</b></div>
@@ -215,33 +215,33 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
         </section>
 
         <nav class="topics-others" aria-label="其他主题">
-          <h2>接着学其他主题</h2>
+          <h2>接着逛其他主题</h2>
           <ul>
-            <li v-for="t in others" :key="t.slug"><a :href="`/topics/${t.slug}/`">{{ t.title }}<small v-if="topicDone(t.slug)"> · {{ topicDone(t.slug) === t.steps.length ? '已学完' : `已学 ${topicDone(t.slug)}/${t.steps.length}` }}</small></a></li>
+            <li v-for="t in others" :key="t.slug"><a :href="`/topics/${t.slug}/`">{{ t.title }}<small v-if="topicDone(t.slug)"> · {{ topicDone(t.slug) === t.steps.length ? '已玩透' : `已玩 ${topicDone(t.slug)}/${t.steps.length}` }}</small></a></li>
           </ul>
         </nav>
       </template>
 
       <template v-else>
         <header class="topics-head">
-          <span class="eyebrow"><span class="dot"></span>主题学习包 · 24 个主题</span>
-          <h1>十五分钟，学会一个主题</h1>
-          <p class="topics-sub">每个主题包给出一条跨站学习顺序、六条站内链接和三道自测题。</p>
+          <span class="eyebrow"><span class="dot"></span>主题探索包 · 24 个主题</span>
+          <h1>十五分钟，玩透一个主题</h1>
+          <p class="topics-sub">每个主题给一条六步逛法、六条站内链接和三个小挑战。挑一个感兴趣的就出发。</p>
         </header>
-        <section class="topics-dash" aria-label="我的主题学习进度">
+        <section class="topics-dash" aria-label="我的主题游玩进度">
           <div class="topics-dash-top">
             <div>
               <span class="sec-k">本 机 主 题 进 度</span>
-              <b>已学 {{ finishedCount }} / {{ items.length }}</b>
-              <p>{{ startedCount ? `正在学 ${startedCount - finishedCount} 个主题，记录只存在这台设备上。` : '还没开始也没关系，挑一个感兴趣的主题，15 分钟走一圈。' }}</p>
+              <b>已玩透 {{ finishedCount }} / {{ items.length }}</b>
+              <p>{{ startedCount ? `正在玩 ${startedCount - finishedCount} 个主题，记录只存在这台设备上。` : '还没开始也没关系，挑一个感兴趣的主题，15 分钟逛一圈。' }}</p>
             </div>
             <button v-if="startedCount" type="button" class="topics-clear" @click="clearAllTopics">清空本机记录</button>
           </div>
-          <div class="topics-bar" role="progressbar" :aria-valuenow="finishedCount" aria-valuemin="0" :aria-valuemax="items.length" aria-label="主题学习包完成进度"><i :style="{ width: `${Math.round(finishedCount / items.length * 100)}%` }"></i></div>
+          <div class="topics-bar" role="progressbar" :aria-valuenow="finishedCount" aria-valuemin="0" :aria-valuemax="items.length" aria-label="主题探索包完成进度"><i :style="{ width: `${Math.round(finishedCount / items.length * 100)}%` }"></i></div>
           <div v-if="inProgress.length" class="topics-recent">
-            <span class="sec-k">继 续 学</span>
+            <span class="sec-k">继 续 玩</span>
             <a v-for="x in inProgress" :key="x.t.slug" :href="`/topics/${x.t.slug}/`">
-              <b>{{ x.t.title }}</b><span>已学 {{ x.done }} / {{ x.t.steps.length }} 步 · 继续 →</span>
+              <b>{{ x.t.title }}</b><span>已玩 {{ x.done }} / {{ x.t.steps.length }} 步 · 继续 →</span>
             </a>
           </div>
         </section>
@@ -254,7 +254,7 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
               <span class="topics-card-body">
                 <strong>{{ t.title }}</strong>
                 <span>{{ t.subtitle }}</span>
-                <em>{{ t.stage }}<i v-if="topicDone(t.slug)"> · {{ topicDone(t.slug) === t.steps.length ? '已学完' : `已学 ${topicDone(t.slug)}/${t.steps.length}` }}</i></em>
+                <em>{{ t.stage }}<i v-if="topicDone(t.slug)"> · {{ topicDone(t.slug) === t.steps.length ? '已玩透' : `已玩 ${topicDone(t.slug)}/${t.steps.length}` }}</i></em>
               </span>
             </a>
           </li>

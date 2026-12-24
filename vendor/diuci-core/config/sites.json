@@ -1,19 +1,19 @@
 {
-  "version": 2,
+  "version": 3,
   "domain": ".diuci.com",
   "legalUrl": "https://diuci.com/legal/",
   "searchUrl": "https://diuci.com/search/",
   "legalLabel": "版权与免责",
   "brand": {
     "name": "丢词夺理",
-    "tagline": "大语文学习乐园",
+    "tagline": "中文游乐园",
     "slogan": "读诗词，写汉字，说好句，玩语文"
   },
-  "footerText": "<a href=\"https://diuci.com/\">丢词夺理 diuci.com</a> · 大语文学习乐园",
+  "footerText": "<a href=\"https://diuci.com/\">丢词夺理 diuci.com</a> · 中文游乐园",
   "groups": [
     {
       "id": "xue",
-      "label": "学",
+      "label": "读诗",
       "name": "学语文",
       "blurb": "读诗词",
       "hub": "https://diuci.com/xue/",
@@ -22,7 +22,7 @@
     },
     {
       "id": "zan",
-      "label": "攒",
+      "label": "好句",
       "name": "积累馆",
       "blurb": "说好句",
       "hub": "https://diuci.com/zan/",
@@ -31,7 +31,7 @@
     },
     {
       "id": "dong",
-      "label": "懂",
+      "label": "汉字",
       "name": "懂汉字",
       "blurb": "写汉字",
       "hub": "https://diuci.com/dong/",
@@ -40,7 +40,7 @@
     },
     {
       "id": "wan",
-      "label": "玩",
+      "label": "游戏",
       "name": "玩语文",
       "blurb": "玩语文",
       "hub": "https://diuci.com/wan/",
@@ -56,8 +56,8 @@
       "shortLabel": "首页",
       "seal": "词",
       "brandName": "丢词夺理",
-      "brandSub": "大语文学习乐园",
-      "desc": "四个支柱 · 今日小纸条 · 全站地图",
+      "brandSub": "中文游乐园",
+      "desc": "今天玩什么 · 我想找 · 八个乐园",
       "icon": "home"
     },
     {
@@ -68,7 +68,7 @@
       "seal": "诗",
       "brandName": "学语文",
       "brandSub": "读诗词",
-      "desc": "古诗文 800 篇 · 修辞 · 声律",
+      "desc": "古诗文 1,200 篇 · 诗人和节气",
       "icon": "book"
     },
     {
@@ -101,7 +101,7 @@
       "seal": "连",
       "brandName": "连词成句",
       "brandSub": "玩语文",
-      "desc": "打乱的句子连成课文",
+      "desc": "把打乱的诗句排回原样",
       "icon": "link"
     },
     {
@@ -134,7 +134,7 @@
       "seal": "游",
       "brandName": "游戏乐园",
       "brandSub": "玩语文",
-      "desc": "文字游戏合集 · 飞花令 · 成语接龙",
+      "desc": "九款文字游戏 · 飞花令 · 成语接龙",
       "icon": "game"
     }
   ]

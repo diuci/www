@@ -43,47 +43,47 @@ try {
   const state = await page.evaluate(() => ({
     date: document.querySelector('.daily-hero')?.getAttribute('data-date'),
     badge: document.querySelector('time.daily-badge')?.getAttribute('datetime'),
+    badgeText: document.querySelector('time.daily-badge')?.textContent.trim() || '',
     kicker: document.querySelector('.daily-kicker')?.textContent || '',
     heroCards: document.querySelectorAll('[data-hero-kind]').length,
     heroText: [...document.querySelectorAll('[data-hero-kind]')].map(el => el.textContent.trim()),
-    steps: document.querySelectorAll('[data-step-kind]').length,
     notes: document.querySelectorAll('[data-note-kind]').length,
-    weekCards: document.querySelectorAll('.week-card').length,
-    weekToday: document.querySelector('.week-card.is-today')?.textContent.replace(/\s+/g, ' ').trim() || '',
-    trailDays: document.querySelectorAll('.trail-week-day').length,
-    lineCards: document.querySelectorAll('.line-card').length,
+    noteTitles: [...document.querySelectorAll('[data-note-kind] .note-title')].map(el => el.textContent.trim()),
+    wishes: document.querySelectorAll('[data-wish]').length,
+    parks: document.querySelectorAll('.park-card').length,
+    stageChips: document.querySelectorAll('.stage-chip').length,
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     exploreLinks: [...document.querySelectorAll('a')].filter(a => a.getAttribute('href') === '/explore/').length
   }))
   if (state.date !== '2026-12-18' || state.badge !== '2026-12-18') problems.push(`北京时间跨日错误：${state.date} / ${state.badge}`)
-  if (!state.kicker.includes('12月18日') || !state.kicker.includes('周五') || !state.kicker.includes('游戏日')) problems.push(`刊头日期/主题错误：${state.kicker}`)
-  if (state.heroCards !== 3 || state.steps !== 3 || state.notes !== 6 || state.weekCards !== 7 || state.trailDays !== 7 || state.lineCards !== 3) problems.push(`每日模块数量异常：${JSON.stringify(state)}`)
-  if (!state.weekToday.includes('游戏日') || !state.weekToday.includes('今天')) problems.push(`七日主题今天高亮错误：${state.weekToday}`)
+  if (!state.badgeText.includes('12月18日') || !state.badgeText.includes('周五')) problems.push(`日期徽章错误：${state.badgeText}`)
+  if (!state.kicker.includes('今日主题')) problems.push(`刊头主题错误：${state.kicker}`)
+  if (state.heroCards !== 3 || state.notes !== 6 || state.wishes !== 10 || state.parks !== 8 || state.stageChips !== 5) problems.push(`首页模块数量异常：${JSON.stringify(state)}`)
   if (state.overflow) problems.push('1180px 首页横向溢出')
   if (state.exploreLinks < 1) problems.push('首页缺少 /explore/ 入口')
 
-  // 2) 今日三步勾选、刷新保留、全部完成后明天预告、足迹、清空
-  await page.click('.quest-check')
+  // 2) 学段筛选：只调愿望墙顺序、刷新保留、键盘可用、可回到「都看看」
+  const wantFirst = id => page.evaluate(() => document.querySelector('[data-wish]')?.getAttribute('data-wish'))
+  if (await wantFirst() !== 'poem') problems.push('默认愿望墙顺序异常')
+  await page.evaluate(() => [...document.querySelectorAll('.stage-chip')].find(b => b.textContent.trim() === '小学低年级').click())
   await page.reload({ waitUntil: 'networkidle0' })
   let after1 = await page.evaluate(() => ({
-    pressed: [...document.querySelectorAll('.quest-check')].map(b => b.getAttribute('aria-pressed')),
-    store: localStorage.getItem('diuci.home.explore.v1') || '',
-    footprints: document.querySelectorAll('.footprint.has').length,
-    complete: Boolean(document.querySelector('.quest-complete'))
+    pressed: [...document.querySelectorAll('.stage-chip')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent.trim()),
+    store: localStorage.getItem('diuci.stage.v1') || '',
+    first: document.querySelector('[data-wish]')?.getAttribute('data-wish')
   }))
-  if (after1.pressed[0] !== 'true' || !after1.store.includes('2026-12-18') || after1.footprints < 1 || after1.complete) problems.push(`第一步勾选/刷新保留异常：${JSON.stringify(after1)}`)
-  await page.focus('.quest-card:nth-child(2) .quest-check')
+  if (after1.pressed.join(',') !== '小学低年级' || after1.store !== 'low' || after1.first !== 'riddle') problems.push(`低年级排序/刷新保留异常：${JSON.stringify(after1)}`)
+  await page.focus('.stage-chip:nth-of-type(4)')
   await page.keyboard.press('Enter')
-  await page.click('.quest-card:nth-child(3) .quest-check')
-  const after3 = await page.evaluate(() => ({
-    done: [...document.querySelectorAll('.quest-check')].map(b => b.getAttribute('aria-pressed')),
-    complete: document.querySelector('.quest-complete')?.textContent.replace(/\s+/g, ' ').trim() || '',
-    footprintFull: document.querySelectorAll('.footprint.is-today.full').length
+  let after2 = await page.evaluate(() => ({
+    pressed: [...document.querySelectorAll('.stage-chip')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent.trim()),
+    store: localStorage.getItem('diuci.stage.v1') || '',
+    first: document.querySelector('[data-wish]')?.getAttribute('data-wish')
   }))
-  if (after3.done.join(',') !== 'true,true,true' || !after3.complete.includes('明天会换成新的一组内容') || after3.footprintFull !== 1) problems.push(`三步完成态异常：${JSON.stringify(after3)}`)
-  await page.click('[data-clear-explore]')
-  const cleared = await page.evaluate(() => ({ raw: localStorage.getItem('diuci.home.explore.v1'), done: [...document.querySelectorAll('.quest-check')].filter(b => b.getAttribute('aria-pressed') === 'true').length }))
-  if (cleared.raw !== null || cleared.done !== 0) problems.push(`清空足迹异常：${JSON.stringify(cleared)}`)
+  if (after2.pressed.join(',') !== '初中' || after2.store !== 'junior' || after2.first !== 'poem') problems.push(`初中排序/键盘切换异常：${JSON.stringify(after2)}`)
+  await page.evaluate(() => [...document.querySelectorAll('.stage-chip')].find(b => b.textContent.trim() === '都看看').click())
+  const afterAll = await page.evaluate(() => ({ store: localStorage.getItem('diuci.stage.v1'), first: document.querySelector('[data-wish]')?.getAttribute('data-wish') }))
+  if (afterAll.store !== 'all' || afterAll.first !== 'poem') problems.push(`回到都看看异常：${JSON.stringify(afterAll)}`)
   if (errors.length) problems.push(`首页脚本错误：${errors.join('; ')}`)
 
   // 3) 次日内容确有变化（同一访客固定时钟）
@@ -91,16 +91,21 @@ try {
   await next.goto(`${base}/`, { waitUntil: 'networkidle0' })
   const nextState = await next.evaluate(() => ({
     date: document.querySelector('.daily-hero')?.getAttribute('data-date'),
+    badgeText: document.querySelector('time.daily-badge')?.textContent.trim() || '',
     heroText: [...document.querySelectorAll('[data-hero-kind]')].map(el => el.textContent.trim()),
-    theme: document.querySelector('.week-card.is-today')?.textContent.replace(/\s+/g, ' ').trim() || '',
+    noteTitles: [...document.querySelectorAll('[data-note-kind] .note-title')].map(el => el.textContent.trim()),
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    stepButtons: [...document.querySelectorAll('.quest-check')].map(b => Math.round(b.getBoundingClientRect().height))
+    minChip: Math.min(...[...document.querySelectorAll('.stage-chip')].map(b => Math.round(b.getBoundingClientRect().height))),
+    minWish: Math.min(...[...document.querySelectorAll('[data-wish]')].map(b => Math.round(b.getBoundingClientRect().height))),
+    minNote: Math.min(...[...document.querySelectorAll('[data-note-kind]')].map(b => Math.round(b.getBoundingClientRect().height)))
   }))
   if (nextState.date !== '2026-12-19') problems.push(`次日日期错误：${nextState.date}`)
-  if (JSON.stringify(nextState.heroText) === JSON.stringify(state.heroText)) problems.push('次日首页三纸卡内容没有变化')
-  if (!nextState.theme.includes('亲子共读日')) problems.push(`次日主题日错误：${nextState.theme}`)
+  if (!nextState.badgeText.includes('12月19日')) problems.push(`次日日期徽章错误：${nextState.badgeText}`)
+  if (JSON.stringify(nextState.heroText) === JSON.stringify(state.heroText)) problems.push('次日首页三张纸卡内容没有变化')
+  if (JSON.stringify(nextState.noteTitles) === JSON.stringify(state.noteTitles)) problems.push('次日六张小纸条内容没有变化')
+  if (nextState.heroText.length !== 3 || nextState.noteTitles.length !== 6) problems.push(`次日模块数量异常：${JSON.stringify(nextState)}`)
   if (nextState.overflow) problems.push('390px 首页横向溢出')
-  if (nextState.stepButtons.some(h => h < 44)) problems.push(`移动端今日勾选按钮触控高度不足：${nextState.stepButtons.join(',')}`)
+  if (Math.min(nextState.minChip, nextState.minWish, nextState.minNote) < 44) problems.push(`移动端触控目标高度不足 44px：学段 ${nextState.minChip} / 心愿 ${nextState.minWish} / 纸条 ${nextState.minNote}`)
 
   // 4) 探索中心：静态完整、无溢出、无错误（桌面 + 手机）
   for (const width of [1180, 390]) {
@@ -140,4 +145,4 @@ try {
   await new Promise(resolve => server.close(resolve))
 }
 if (problems.length) { console.error(problems.join('\n')); process.exit(1) }
-console.log('[daily] 浏览器验收通过：北京时间跨日、次日内容变化、三步勾选与刷新保留、完成态与足迹、清空、探索中心双视口')
+console.log('[daily] 浏览器验收通过：北京时间跨日、次日内容变化、学段筛选与刷新保留/键盘操作、探索中心双视口与暗色/减弱动效')

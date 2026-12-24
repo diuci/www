@@ -47,9 +47,9 @@ try {
       hasExcluded: [...document.querySelectorAll('a')].some(a => /(moon|ink)\.diuci\.com/.test(a.href))
     }))
     if (state.tabs.length !== 5) problems.push(`${viewport.width}px 底栏 ${state.tabs.length} 项`)
-    if (JSON.stringify(state.tabs.map(tab => tab.text)) !== JSON.stringify(['首页', '学', '攒', '懂', '玩'])) problems.push(`${viewport.width}px 底栏标签错误：${state.tabs.map(tab => tab.text).join(',')}`)
+    if (JSON.stringify(state.tabs.map(tab => tab.text)) !== JSON.stringify(['首页', '读诗', '好句', '汉字', '游戏'])) problems.push(`${viewport.width}px 底栏标签错误：${state.tabs.map(tab => tab.text).join(',')}`)
     if (!state.tabs[0].on) problems.push(`${viewport.width}px 底栏首页未高亮`)
-    if (!['首页', '学', '攒', '懂', '玩'].every(label => state.nav.includes(label))) problems.push(`${viewport.width}px 顶栏缺少支柱入口：${state.nav.join(',')}`)
+    if (!['首页', '读诗', '好句', '汉字', '游戏'].every(label => state.nav.includes(label) || state.nav.some(t => t.startsWith(label)))) problems.push(`${viewport.width}px 顶栏缺少方向入口：${state.nav.join(',')}`)
     if (state.overflow) problems.push(`${viewport.width}px 横向溢出`)
     if (!state.hasCiju || !state.hasK12) problems.push(`${viewport.width}px 缺少学语文或积累馆入口`)
     if (!state.hasPillars) problems.push(`${viewport.width}px 缺少四支柱落地页入口`)
@@ -110,7 +110,7 @@ try {
       if (state.overflow) problems.push(`${id} 页 ${width}px 横向溢出`)
       if (state.on.length !== 1 || state.on[0] !== tabHref) problems.push(`${id} 页 ${width}px 底栏高亮错误：${state.on.join(',')}`)
       if (!state.footer) problems.push(`${id} 页 ${width}px 缺少页脚`)
-      if (state.title.includes('丢词夺理 · 大语文学习乐园') === false) problems.push(`${id} 页 ${width}px 标题缺少品牌`)
+      if (state.title.includes('中文游乐园') === false) problems.push(`${id} 页 ${width}px 标题缺少品牌`)
       if (errors.length) problems.push(`${id} 页 ${width}px 页面错误：${errors.join(';')}`)
       await page.screenshot({ path: path.join(ROOT, '_shots', `pillar-${id}-${width}.png`), fullPage: true })
       await page.close()
@@ -123,12 +123,12 @@ try {
   await noJs.goto(`${base}/`, { waitUntil: 'networkidle0' })
   const staticState = await noJs.evaluate(() => ({
     heading: document.querySelector('h1')?.textContent,
-    cards: document.querySelectorAll('.pillar-card').length,
+    cards: document.querySelectorAll('.park-card').length,
     ciju: [...document.querySelectorAll('a')].some(a => a.href === 'https://ciju.diuci.com/'),
     play: [...document.querySelectorAll('a')].some(a => a.href === 'https://play.diuci.com/'),
-    visible: getComputedStyle(document.querySelector('.pillar-card')).opacity
+    visible: getComputedStyle(document.querySelector('.park-card')).opacity
   }))
-  if (!staticState.heading?.includes('读诗词') || staticState.cards !== 4 || !staticState.ciju || !staticState.play || staticState.visible !== '1') problems.push('禁用 JavaScript 后核心内容不完整或不可见')
+  if (!staticState.heading?.trim() || staticState.cards !== 8 || !staticState.ciju || !staticState.play || staticState.visible !== '1') problems.push('禁用 JavaScript 后核心内容不完整或不可见')
   await noJs.close()
 } finally {
   await browser.close()
@@ -138,4 +138,4 @@ if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)
 }
-console.log('[home] 浏览器 smoke 通过：首页四档视口、顶栏下拉、移动菜单、四支柱页与无 JS 静态回退')
+console.log('[home] 浏览器 smoke 通过：首页四档视口、顶栏下拉、移动菜单、四方向落地页与无 JS 静态回退')

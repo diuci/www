@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import sites from '../config/sites.json'
-import { CHROME_ICONS } from '../config/icons.mjs'
+import { CHROME_ICONS, ICON_PATHS } from '../config/icons.mjs'
 import { mountChrome } from '../runtime/navigation.mjs'
 
 const props = withDefaults(defineProps<{ currentSite?: string }>(), { currentSite: 'home' })
 const icons = CHROME_ICONS
+const iconPaths = ICON_PATHS
 const home = sites.sites.find(site => site.id === 'home') || sites.sites[0]
 const current = computed(() => sites.sites.find(site => site.id === props.currentSite) || sites.sites[0])
 const groups = computed(() => sites.groups.map(group => ({
@@ -26,9 +27,9 @@ onMounted(() => { cleanup = mountChrome() })
       </a>
       <div class="dc-nav-links" aria-label="全部站点">
         <a :href="home.href" :class="{ on: currentSite === 'home' }" :aria-current="currentSite === 'home' ? 'page' : undefined">{{ home.label }}</a>
-        <div v-for="group in groups" :key="group.id" class="dc-nav-group">
+        <div v-for="group in groups" :key="group.id" class="dc-nav-group" :data-group="group.id">
           <button type="button" class="dc-nav-gbtn" :class="{ on: group.sites.includes(currentSite) }" aria-expanded="false" aria-haspopup="true" :aria-controls="`dcNav-${group.id}`">
-            {{ group.label }}<svg class="dc-caret" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.caret" /></svg>
+            <svg class="dc-nav-gicon" viewBox="0 0 24 24" aria-hidden="true"><path v-for="d in iconPaths[group.icon]" :key="d" :d="d" /></svg>{{ group.label }}<svg class="dc-caret" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.caret" /></svg>
           </button>
           <div :id="`dcNav-${group.id}`" class="dc-nav-panel" hidden>
             <a class="dc-nav-hub" :href="group.hub"><span><b>{{ group.label }}</b> · {{ group.blurb }}</span><i>看全部 →</i></a>
@@ -56,7 +57,7 @@ onMounted(() => { cleanup = mountChrome() })
     <nav id="dcMenu" class="dc-menu" hidden aria-label="全部站点">
       <div class="dc-menu-in">
         <a class="dc-menu-home" :class="{ on: currentSite === 'home' }" :href="home.href" :aria-current="currentSite === 'home' ? 'page' : undefined">{{ home.label }}</a>
-        <section v-for="group in groups" :key="group.id" class="dc-menu-group" :aria-label="`${group.label} · ${group.blurb}`">
+        <section v-for="group in groups" :key="group.id" class="dc-menu-group" :data-group="group.id" :aria-label="`${group.label} · ${group.blurb}`">
           <a class="dc-menu-ghead" :href="group.hub"><b>{{ group.label }}</b><span>{{ group.blurb }}</span></a>
           <div class="dc-menu-links">
             <a v-for="site in group.items" :key="site.id" :href="site.href" :class="{ on: site.id === currentSite }" :aria-current="site.id === currentSite ? 'page' : undefined">{{ site.label }}</a>

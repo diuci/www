@@ -58,9 +58,9 @@ const interests = [
     ] },
   { id: 'write', icon: '写', title: '想动笔写', tone: 'write',
     links: [
-      { label: '可打印学习单', hint: '12 套字帖与阅读单', href: '/sheets/' },
+      { label: '可打印玩学单', hint: '12 套字帖与阅读单', href: '/sheets/' },
       { label: '故事阅读单', hint: '读完画一画、写一写', href: '/sheets/' },
-      { label: '主题学习包', hint: '24 个主题 · 带自测', href: '/topics/' },
+      { label: '主题探索包', hint: '24 个主题 · 六个小任务', href: '/topics/' },
       { label: '文学史时间线', hint: '把读过的放回时间里', href: '/literature/' }
     ] }
 ]
@@ -71,13 +71,13 @@ const timeRoutes = [
       { label: '猜今日字谜', href: 'https://zimi.diuci.com/' },
       { label: '认甲骨字「日」', href: 'https://jiagu.diuci.com/stories/ri/' }
     ] },
-  { min: '15', unit: '分钟', title: '完整学一个小主题', desc: '跟着一个主题学习包走六步，或读完一条四站路线。', tone: 'gold',
+  { min: '15', unit: '分钟', title: '玩透一个小主题', desc: '跟着一个主题探索包走完六小步，或读完一条四站路线。', tone: 'gold',
     steps: [
-      { label: '挑一个主题学习包', href: '/topics/' },
+      { label: '挑一个主题探索包', href: '/topics/' },
       { label: '走「战国风云」路线', href: 'https://ciju.diuci.com/gushi/lu/trail-zhanguo-fengyun/' },
       { label: '来一局飞花令', href: 'https://play.diuci.com/feihua/' }
     ] },
-  { min: '30', unit: '分钟', title: '沉下来读一整条线', desc: '走完一条五站故事线，再用阅读单或描红把收获写下来。', tone: 'blue',
+  { min: '30', unit: '分钟', title: '沉下来读一整条线', desc: '走完一条五站故事线，再用玩学单或描红把收获写下来。', tone: 'blue',
     steps: [
       { label: '读「楚汉风云」五站', href: 'https://ciju.diuci.com/gushi/lu/trail-chuhan-fengyun/' },
       { label: '打印故事阅读单', href: '/sheets/' },
@@ -90,12 +90,12 @@ const timeRoutes = [
   <header class="explore-hero">
     <div class="wrap">
       <span class="eyebrow"><span class="dot"></span>探索中心：从任意一个入口</span>
-      <h1>不知道读什么？<br><span class="accent">从这儿挑一个入口。</span></h1>
-      <p class="hero-sub">每天有每日包，一周有七日主题，还有五条故事线和七条完整路线。</p>
+      <h1>不知道读什么、玩什么？<br><span class="accent">从这儿挑一个入口。</span></h1>
+      <p class="hero-sub">每天六张小纸条，一周七个主题日，还有五条故事线和七条故事馆路线。</p>
       <div class="hero-btns">
-        <a class="btn btn-p" href="/#today-quest">回首页看今天的三步 <span>→</span></a>
-        <a class="btn btn-s" href="/#today">今日六格小纸条</a>
-        <a class="btn btn-s" href="/topics/">24 个主题学习包</a>
+        <a class="btn btn-p" href="/#today">回首页看今天的六张小纸条 <span>→</span></a>
+        <a class="btn btn-s" href="/topics/">24 个主题探索包</a>
+        <a class="btn btn-s" href="/search/">全站搜一搜</a>
       </div>
       <div class="explore-today-card" aria-live="polite">
         <template v-if="todayDay">
@@ -110,16 +110,16 @@ const timeRoutes = [
               <b>{{ todayDay.trail.title }}</b>
               <a class="text-link" :href="todayDay.trail.url">打开今天的故事线 →</a>
             </div>
-            <a class="btn btn-p" href="/#today-quest">去做今日三步任务 <span>→</span></a>
+            <a class="btn btn-p" href="/#today">去看今天的小纸条 <span>→</span></a>
           </div>
         </template>
         <template v-else>
           <div class="explore-today-main">
             <span class="sec-k">今 天</span>
             <h2>每天都有一个新的主题日</h2>
-            <p>回到首页，就能看到今天的三张纸卡、三步任务和轮换故事线。</p>
+            <p>回到首页，就能看到今天的三张纸卡、六张小纸条和轮换故事线。</p>
           </div>
-          <a class="btn btn-p" href="/#today-quest">去首页看今天 <span>→</span></a>
+          <a class="btn btn-p" href="/#today">去首页看今天 <span>→</span></a>
         </template>
       </div>
     </div>
@@ -129,15 +129,15 @@ const timeRoutes = [
     <section class="sec" id="how">
       <div class="wrap">
         <div class="section-heading split-heading">
-          <div><span class="sec-k">三 种 探 索 法</span><h2>按日、按周、按线，<br>哪种顺手用哪种</h2></div>
-          <p>每天的首页内容按北京时间自动更换，不用注册，也不记录你是谁；觉得哪条线有意思，就顺着往下点。</p>
+          <div><span class="sec-k">三 种 逛 法</span><h2>按日、按周、按线，<br>哪种顺手用哪种</h2></div>
+          <p>每天的内容按北京时间自动更换，不用注册，也不记录你是谁；觉得哪条线有意思，就顺着往下点。</p>
         </div>
         <div class="explore-methods">
           <article class="method-card">
             <span class="method-no">01</span>
-            <h3>按日 · 今日三步</h3>
-            <p>首页每天摆好一首诗、一则字谜、一个甲骨字，加一条三步小路线：读故事 → 记成语或认字 → 玩一局。大约 10 分钟。</p>
-            <a class="text-link" href="/#today-quest">去今天的路线 →</a>
+            <h3>按日 · 今天的六张小纸条</h3>
+            <p>首页每天摆好一首诗、一则字谜、一个甲骨字，加六张小纸条和一条轮换故事线：读一个、猜一个、画一个，点哪张都能直接玩起来。</p>
+            <a class="text-link" href="/#today">回首页看今天 →</a>
           </article>
           <article class="method-card">
             <span class="method-no">02</span>
@@ -273,21 +273,20 @@ const timeRoutes = [
     <section class="sec" id="tools">
       <div class="wrap">
         <div class="section-heading split-heading">
-          <div><span class="sec-k">更 多 入 口</span><h2>想按主题学、打印，<br>还是看看自己的记录？</h2></div>
-          <p>所有入口都不用注册，学习记录只存在本机浏览器里。</p>
+          <div><span class="sec-k">更 多 入 口</span><h2>想按主题逛、打印，<br>还是看看小书箱？</h2></div>
+          <p>所有入口都不用注册，足迹只存在本机浏览器里。</p>
         </div>
         <nav class="explore-links" aria-label="更多探索入口">
-          <a href="/#today">今日六格小纸条</a>
-          <a href="/#today-quest">今日三步任务</a>
+          <a href="/#today">今日六张小纸条</a>
           <a href="#interest">按兴趣找</a>
           <a href="#time">按时间找</a>
           <a href="#jieqi">节气时令线</a>
-          <a href="/topics/">24 个主题学习包</a>
+          <a href="/topics/">24 个主题探索包</a>
           <a href="/literature/">文学史时间线</a>
           <a href="/classics/">名著导读</a>
-          <a href="/sheets/">打印学习单</a>
-          <a href="/me/">我的学习档案</a>
-          <a href="/search/">全站搜索</a>
+          <a href="/sheets/">打印玩学单</a>
+          <a href="/me/">我的小书箱</a>
+          <a href="/search/">全站搜一搜</a>
           <a href="https://ciju.diuci.com/gushi/">故事馆</a>
           <a href="https://jiagu.diuci.com/">画甲骨</a>
           <a href="https://play.diuci.com/">游戏乐园</a>

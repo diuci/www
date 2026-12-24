@@ -8,11 +8,11 @@ import { THEME_BOOTSTRAP } from '../vendor/diuci-core/runtime/theme.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ORIGIN = 'https://diuci.com'
-const BRAND = '丢词夺理 · 大语文学习乐园'
+const BRAND = '丢词夺理 · 中文游乐园'
 const OG_IMAGE = ORIGIN + '/assets/og-cover.png'
 const title = BRAND + '｜读诗词，写汉字，说好句，玩语文'
 const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'today.json'), 'utf8')).stats || {}
-const description = `丢词夺理 · 大语文学习乐园：读诗词、写汉字、说好句、玩语文。${S.poems} 篇课内与课外古诗文、${S.ciju} 条公版好词好句、歇后语、成语典故、故事馆、名言警句、对联，以及画甲骨、猜字谜、汉兜、连词成句、游戏乐园等中文学习站点。`
+const description = `丢词夺理 · 中文游乐园：读诗词、写汉字、说好句、玩语文。${S.poems} 篇课内与课外古诗文、${Number(S.ciju).toLocaleString('en-US')} 条公版好词好句、歇后语、成语典故、故事馆、名言警句、对联，还有画甲骨、猜字谜、汉兜、连词成句、游戏乐园——八个好玩的地方，点开就能玩。`
 
 await build({
   root: ROOT,
@@ -37,7 +37,12 @@ await build({
   }
 })
 
-fs.copyFileSync(path.join(ROOT, 'src', 'style.css'), path.join(ROOT, 'assets', 'style.css'))
+// 样式 = 主站基础样式 + 首页 3.0（愿望墙 / 八个乐园）增量；合成为一份 /assets/style.css。
+const homeV3 = path.join(ROOT, 'src', 'home-v3.css')
+fs.writeFileSync(
+  path.join(ROOT, 'assets', 'style.css'),
+  fs.readFileSync(path.join(ROOT, 'src', 'style.css'), 'utf8') + '\n\n' + (fs.existsSync(homeV3) ? fs.readFileSync(homeV3, 'utf8') : '')
+)
 fs.copyFileSync(path.join(ROOT, 'src', 'search.js'), path.join(ROOT, 'assets', 'search.js'))
 fs.copyFileSync(path.join(ROOT, 'src', 'og-cover.svg'), path.join(ROOT, 'assets', 'og-cover.svg'))
 fs.copyFileSync(path.join(ROOT, 'src', 'og-cover.png'), path.join(ROOT, 'assets', 'og-cover.png'))
@@ -68,11 +73,11 @@ function writePage(relDir, html) {
 
 const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND, alternateName: '丢词夺理', url: ORIGIN + '/', inLanguage: 'zh-CN', description, slogan: '读诗词，写汉字，说好句，玩语文' }
 const pillarsLd = {
-  '@context': 'https://schema.org', '@type': 'ItemList', name: '大语文学习乐园的四个支柱', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: '学 · 读诗词', url: ORIGIN + '/xue/' },
-    { '@type': 'ListItem', position: 2, name: '攒 · 说好句', url: ORIGIN + '/zan/' },
-    { '@type': 'ListItem', position: 3, name: '懂 · 写汉字', url: ORIGIN + '/dong/' },
-    { '@type': 'ListItem', position: 4, name: '玩 · 玩语文', url: ORIGIN + '/wan/' }
+  '@context': 'https://schema.org', '@type': 'ItemList', name: '中文游乐园的四个方向', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '读诗 · 读诗词', url: ORIGIN + '/xue/' },
+    { '@type': 'ListItem', position: 2, name: '好句 · 说好句', url: ORIGIN + '/zan/' },
+    { '@type': 'ListItem', position: 3, name: '汉字 · 写汉字', url: ORIGIN + '/dong/' },
+    { '@type': 'ListItem', position: 4, name: '游戏 · 玩语文', url: ORIGIN + '/wan/' }
   ]
 }
 const sitesLd = {
@@ -116,20 +121,20 @@ const searchHtml = pageHtml({
 })
 writePage('search', searchHtml)
 
-const meDescription = '丢词夺理本地学习档案：汇总各站收藏、最近浏览与按 1/3/7 天间隔安排的复习队列，支持导出码导入导出，全部保存在本机浏览器，不上传服务器。'
+const meDescription = '我的小书箱：装着你收起来的好句子、读过的故事、玩过的高分和攒到的小贴纸。只保存在这台设备上，可以生成一枚小书箱码带到别的设备。'
 const meHtml = pageHtml({
   appHtml: await render(false, false, '', true),
-  title: '我的学习档案',
+  title: '我的小书箱',
   description: meDescription,
   canonical: ORIGIN + '/me/',
-  jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: '我的学习档案', url: ORIGIN + '/me/', inLanguage: 'zh-CN', description: meDescription }]
+  jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: '我的小书箱', url: ORIGIN + '/me/', inLanguage: 'zh-CN', description: meDescription }]
 })
 writePage('me', meHtml)
 
-const exploreDescription = '丢词夺理探索中心：三种探索法、七日主题、五条跨站故事线、七条故事馆路线，以及主题学习包、学习单和全站搜索入口。'
+const exploreDescription = '丢词夺理探索中心：不知道读什么、玩什么的时候，按兴趣、时间、主题、节气、故事线和路线挑一个入口，也有主题探索包、玩学单和全站搜索。'
 const exploreHtml = pageHtml({
   appHtml: await render(false, false, '', false, false, '', true),
-  title: '探索中心 · 每日探索与故事线',
+  title: '随便逛逛 · 探索中心',
   description: exploreDescription,
   canonical: ORIGIN + '/explore/',
   jsonLd: [
@@ -139,33 +144,33 @@ const exploreHtml = pageHtml({
 })
 writePage('explore', exploreHtml)
 
-// ---- 主题学习包 /topics/（24 个）
+// ---- 主题探索包 /topics/（24 个；URL 保持不变，旧链接不失效）
 const topicsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'topics.json'), 'utf8'))
 const topicPages = []
 {
-  const topicsDesc = '丢词夺理主题学习包：24 个语文主题，每个主题给出一条 15 分钟跨站学习顺序、六条站内链接和三道自测题。'
+  const topicsDesc = '丢词夺理主题探索包：24 个语文主题，每个主题给出一条 15 分钟六小步的逛法、六条站内链接和三个小挑战。'
   const listHtml = pageHtml({
     appHtml: await render(false, false, '', false, true, ''),
-    title: '主题学习包 · 十五分钟学会一个主题',
+    title: '主题探索包 · 十五分钟玩透一个主题',
     description: topicsDesc,
     canonical: ORIGIN + '/topics/',
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '主题学习包', url: ORIGIN + '/topics/', inLanguage: 'zh-CN', description: topicsDesc },
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '主题探索包', url: ORIGIN + '/topics/', inLanguage: 'zh-CN', description: topicsDesc },
       { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: topicsData.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${ORIGIN}/topics/${t.slug}/` })) }
     ]
   })
   writePage('topics', listHtml)
   topicPages.push({ loc: ORIGIN + '/topics/' })
   for (const t of topicsData) {
-    const desc = `${t.title}主题学习包：${t.goal}`
+    const desc = `${t.title}主题探索包：${t.goal}`
     const html = pageHtml({
       appHtml: await render(false, false, '', false, false, t.slug),
-      title: `${t.title} · 主题学习包`,
+      title: `${t.title} · 主题探索包`,
       description: desc,
       canonical: `${ORIGIN}/topics/${t.slug}/`,
       jsonLd: [
-        { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${t.title}主题学习包`, description: desc, url: `${ORIGIN}/topics/${t.slug}/`, inLanguage: 'zh-CN', educationalLevel: t.stage, learningResourceType: '主题学习包', timeRequired: 'PT15M', isPartOf: { '@type': 'CollectionPage', name: '主题学习包', url: ORIGIN + '/topics/' } },
-        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '首页', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '主题学习包', item: ORIGIN + '/topics/' }, { '@type': 'ListItem', position: 3, name: t.title, item: `${ORIGIN}/topics/${t.slug}/` }] }
+        { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${t.title}主题探索包`, description: desc, url: `${ORIGIN}/topics/${t.slug}/`, inLanguage: 'zh-CN', educationalLevel: t.stage, learningResourceType: '主题探索包', timeRequired: 'PT15M', isPartOf: { '@type': 'CollectionPage', name: '主题探索包', url: ORIGIN + '/topics/' } },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '首页', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '主题探索包', item: ORIGIN + '/topics/' }, { '@type': 'ListItem', position: 3, name: t.title, item: `${ORIGIN}/topics/${t.slug}/` }] }
       ]
     })
     writePage(`topics/${t.slug}`, html)
@@ -174,10 +179,10 @@ const topicPages = []
 }
 
 const pillars = [
-  { id: 'xue', name: '学语文 · 读诗词', title: '学语文 · 读诗词｜' + BRAND, description: `学语文：${(S.stages?.小学||0)+(S.stages?.初中||0)+(S.stages?.高中||0)} 篇课内必背 + ${S.stages?.课外||0} 篇课外名篇古诗文，按学段与册次整理原文、注释、译文、赏析、背诵清单与 A4 打印版；另有修辞卡片、声律启蒙、名句主题、文言词语、语言知识卡、诗人小传、词牌格律与蒙学文化专题。` },
-  { id: 'zan', name: '积累馆 · 说好句', title: '积累馆 · 说好句｜' + BRAND, description: `积累馆：${S.ciju} 条公版好词好句，按场景、心情、地点、作者与二十四节气查找；另有歇后语 ${S.xiehouyu} 条、成语典故 ${S.chengyu} 个、故事馆 ${S.gushi || 0} 篇故事、名言警句 ${S.mingyan} 条、对联 ${S.duilian} 副与每日好句仿写。每句标注作者、作品与年代，附使用建议与白话译文。` },
-  { id: 'dong', name: '懂汉字 · 写汉字', title: '懂汉字 · 写汉字｜' + BRAND, description: `懂汉字：画甲骨 ${S.jiaguChars} 个甲骨字与 ${S.stories} 篇字源故事、猜字谜 ${S.riddles} 篇字谜与 ${S.lamps} 条灯谜、汉兜四字词与诗句猜字，三个站点把汉字认清楚、写明白。` },
-  { id: 'wan', name: '玩语文 · 边玩边学', title: '玩语文 · 边玩边学｜' + BRAND, description: '玩语文：在游戏乐园挑战旗舰游戏月冕、飞花令、成语接龙、歇后语配对、对联拼配、拆字合体、诗词接句、成语找错字与偏旁拼字，在连词成句里把打乱的汉字连回课文。' }
+  { id: 'xue', name: '读诗 · 学语文', title: '读诗 · 学语文｜' + BRAND, description: `读诗：${(S.stages?.小学||0)+(S.stages?.初中||0)+(S.stages?.高中||0)} 篇课内 + ${S.stages?.课外||0} 篇课外古诗文，按学段与册次排好原文、注音、译文与小故事；还有修辞卡片、声律启蒙、名句主题、田字格字帖、文言词语、语言知识卡、诗人小传、词牌格律、二十四节气与蒙学文化专题。` },
+  { id: 'zan', name: '好句 · 积累馆', title: '好句 · 积累馆｜' + BRAND, description: `好句：${Number(S.ciju).toLocaleString('en-US')} 条公版好词好句，写春天、写月亮、写妈妈、写小狗都能找到；另有歇后语 ${S.xiehouyu} 条、成语典故 ${S.chengyu} 个、故事馆 ${S.gushi || 0} 篇故事、名言警句 ${S.mingyan} 条、对联 ${S.duilian} 副与每日好句接一句。每句标注作者、作品与年代，附白话译文。` },
+  { id: 'dong', name: '汉字 · 懂汉字', title: '汉字 · 懂汉字｜' + BRAND, description: `汉字：画甲骨 ${S.jiaguChars} 个甲骨字与 ${S.stories} 篇字源故事、猜字谜 ${S.riddles} 篇字谜与 ${S.lamps} 条灯谜、汉兜四字词与诗句猜字，三个站点带你看清一个字从哪里来。` },
+  { id: 'wan', name: '游戏 · 玩语文', title: '游戏 · 玩语文｜' + BRAND, description: '游戏：在游戏乐园里玩月冕、飞花令、成语接龙、歇后语配对、对联拼配、拆字合体、诗词接句、成语找错字与偏旁拼字，在连词成句里把打乱的汉字排回课文原样。' }
 ]
 const pillarPages = []
 for (const pillar of pillars) {

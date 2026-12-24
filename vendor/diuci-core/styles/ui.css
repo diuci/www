@@ -1,13 +1,20 @@
+/* core/ui.css · v2.0「中文游乐园」——八站页面级统一样式（第二层，chrome.css 之后加载）。
+ * 目标：不管哪个站、哪一页，字体、字号、圆角、按钮高度、控件外观、焦点环都长同一个样子。
+ * 只做「归一」，不覆盖各站的内容版式（诗文本、表格、棋盘等留给各自样式）。 */
+
 html body {
   font-family: var(--dc-font-body);
   font-size: var(--dc-fs-body);
   line-height: var(--dc-lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 html body h1,
 html body h2,
 html body h3,
 html body h4 {
   font-family: var(--dc-font-heading) !important;
+  font-weight: 700;
 }
 html body h1 {
   font-size: var(--dc-fs-h1) !important;
@@ -31,6 +38,19 @@ html body li {
   font-family: var(--dc-font-body) !important;
   font-size: var(--dc-fs-body) !important;
   line-height: var(--dc-lh-body);
+}
+/* 诗文原文、引文继续用宋 / 楷体，保留读书感（圆体只做门面）。 */
+html body blockquote,
+.poem-text,
+.poem-original {
+  font-family: var(--serif);
+}
+html body a {
+  text-underline-offset: 3px;
+}
+::selection {
+  background: var(--wash-2);
+  color: var(--ink);
 }
 .not-found-page{min-height:60vh;display:grid;place-items:center;padding:32px 0}
 .hero h1,
@@ -75,6 +95,7 @@ html body li {
 .sec {
   padding-block: var(--dc-section-y);
 }
+/* 卡片家族：统一大圆角、统一的正文圆体与内边距。 */
 .dc-card,
 .entry,
 .card,
@@ -99,6 +120,7 @@ html body li {
 .board {
   padding: var(--dc-card-pad) !important;
 }
+/* 控件家族：按钮 48px 高、胶囊圆角、圆体 16px；输入框 16px 防 iOS 自动放大。 */
 .dc-button,
 .btn,
 .VPButton,
@@ -133,26 +155,42 @@ html body li {
   font-family: var(--dc-font-heading) !important;
   font-size: var(--dc-fs-control) !important;
 }
+html body input[type="search"],
+html body input[type="text"],
+html body input[type="email"],
+html body input[type="number"],
+html body select,
+html body textarea {
+  font-family: var(--dc-font-body) !important;
+  font-size: 16px;
+  border-radius: 14px;
+}
+html body input[type="search"],
+html body input[type="text"],
+html body select {
+  min-height: 44px;
+}
 .choice,
 .piece {
   min-height: var(--dc-control-h) !important;
   border-radius: var(--radius-sm) !important;
   font-family: var(--dc-font-heading) !important;
 }
+/* 主按钮统一「盖章」底边 4px；按下压扁。 */
 .dc-button,
 .btn-p,
 .VPButton,
 .kind-btn.on,
 .tabs .on {
-  box-shadow: 0 3px 0 var(--cinnabar-deep);
+  box-shadow: 0 4px 0 var(--cinnabar-deep);
 }
 .dc-button:active,
 .btn-p:active,
 .VPButton:active,
 .kind-btn.on:active,
 .tabs .on:active {
-  transform: translateY(2px);
-  box-shadow: none;
+  transform: translateY(3px) scale(.98);
+  box-shadow: 0 1px 0 var(--cinnabar-deep);
 }
 .dc-chip,
 .chip,
@@ -179,9 +217,9 @@ html body li {
 /* ── 可访问性：跳过链接、焦点环、读屏辅助 ───────────────────────── */
 .dc-skip-link{
   position:fixed;left:12px;top:-64px;z-index:200;
-  padding:10px 16px;border-radius:10px;
+  padding:12px 18px;border-radius:12px;
   background:var(--cinnabar);color:var(--on-accent);
-  font-family:var(--dc-font-heading);font-size:15px;text-decoration:none;
+  font-family:var(--dc-font-heading);font-size:16px;text-decoration:none;
   box-shadow:var(--shadow);
   transition:top var(--dc-dur-fast) ease;
 }
@@ -192,7 +230,7 @@ html body li {
   clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
 }
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
-  outline:2px solid var(--dc-focus);outline-offset:2px;border-radius:4px;
+  outline:3px solid var(--dc-focus);outline-offset:2px;border-radius:6px;
 }
 :where(main,[role="main"],#main-content):focus{outline:none}
 .dc-fav-btn,.dc-tool-btn,.dc-icon-btn{min-height:var(--dc-control-h)}
@@ -203,20 +241,20 @@ html body li {
 /* ── 共享状态基元：empty / badge / skeleton / toast / progress / kbd ── */
 .dc-empty{
   display:grid;gap:10px;justify-items:center;text-align:center;
-  padding:32px 20px;border:1px dashed var(--line);border-radius:var(--dc-card-radius);
+  padding:36px 22px;border:1px dashed var(--line);border-radius:var(--dc-card-radius);
   background:var(--surface-2);color:var(--ink-soft);
 }
-.dc-empty b{font-family:var(--dc-font-heading);font-size:20px;color:var(--ink)}
+.dc-empty b{font-family:var(--dc-font-heading);font-size:22px;color:var(--ink)}
 .dc-empty p{margin:0;max-width:44ch}
 .dc-badge{
-  display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:2px 9px;
+  display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:2px 10px;
   border-radius:999px;border:1px solid var(--line);background:var(--surface-2);
-  color:var(--ink-soft);font-family:var(--dc-font-heading);font-size:12.5px;line-height:1.4;
+  color:var(--ink-soft);font-family:var(--dc-font-heading);font-size:13px;line-height:1.4;
 }
 .dc-badge--accent{border-color:var(--cinnabar);color:var(--cinnabar);background:var(--wash-2)}
 .dc-toolbar{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
-  padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);
+  padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2);
 }
 .dc-toolbar .dc-spacer{margin-left:auto}
 .dc-kbd{
@@ -225,17 +263,17 @@ html body li {
   background:var(--surface-hi);color:var(--ink-soft);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
 }
 .dc-skeleton{
-  border-radius:10px;background:linear-gradient(100deg,var(--surface-2) 20%,var(--surface-hi) 40%,var(--surface-2) 60%);
+  border-radius:12px;background:linear-gradient(100deg,var(--surface-2) 20%,var(--surface-hi) 40%,var(--surface-2) 60%);
   background-size:200% 100%;animation:dc-skeleton 1.3s ease infinite;min-height:16px;
 }
 @keyframes dc-skeleton{to{background-position:-200% 0}}
-.dc-progress{height:8px;border-radius:999px;background:var(--tag-bg);overflow:hidden}
+.dc-progress{height:10px;border-radius:999px;background:var(--tag-bg);overflow:hidden}
 .dc-progress>span{display:block;height:100%;border-radius:inherit;background:var(--cinnabar);width:var(--dc-progress,0%)}
 .dc-toast{
-  position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:180;
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:180;
   transform:translate(-50%,12px);opacity:0;pointer-events:none;
-  max-width:min(92vw,420px);padding:10px 16px;border-radius:999px;
-  background:var(--ink);color:var(--paper);font-size:14px;line-height:1.5;text-align:center;
+  max-width:min(92vw,420px);padding:12px 18px;border-radius:999px;
+  background:var(--ink);color:var(--paper);font-size:15px;line-height:1.5;text-align:center;
   box-shadow:var(--shadow);transition:opacity .2s ease,transform .2s ease;
 }
 .dc-toast.is-on{opacity:1;transform:translate(-50%,0)}
@@ -243,18 +281,18 @@ html body li {
 
 /* ── 统一 404 / 空状态页 ─────────────────────────────────────────── */
 .dc-not-found{
-  min-height:58vh;display:grid;align-content:center;justify-items:center;gap:14px;
+  min-height:58vh;display:grid;align-content:center;justify-items:center;gap:16px;
   padding:40px 0;text-align:center;
 }
 .dc-not-found-code{
-  margin:0;font-family:var(--dc-font-heading);font-size:clamp(58px,12vw,112px);
-  line-height:1;color:var(--cinnabar);opacity:.9;letter-spacing:.06em;
+  margin:0;font-family:var(--dc-font-heading);font-size:clamp(64px,12vw,120px);
+  line-height:1;color:var(--cinnabar);opacity:.92;letter-spacing:.06em;
 }
 .dc-not-found h1{margin:0}
-.dc-not-found-desc{margin:0;color:var(--ink-soft);max-width:42ch}
+.dc-not-found-desc{margin:0;color:var(--ink-soft);max-width:42ch;font-size:var(--dc-fs-body)}
 .dc-not-found-search{display:flex;gap:8px;width:min(100%,560px);margin-top:6px}
 .dc-not-found-search input{
-  flex:1 1 auto;min-width:0;height:var(--dc-control-h);padding:8px 14px;
+  flex:1 1 auto;min-width:0;height:var(--dc-control-h);padding:8px 16px;
   border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink);
   font-family:var(--dc-font-body);font-size:var(--dc-fs-control);
 }
@@ -281,6 +319,6 @@ html body li {
   .dc-page-in{animation:none!important}
 }
 
-/* ── 统一 404：四支柱与三推荐 ────────────────────────────────────── */
+/* ── 统一 404：四方向与三推荐 ────────────────────────────────────── */
 .dc-not-found-group{display:grid;gap:8px;justify-items:center;margin-top:4px}
-.dc-not-found-group h2{margin:0;font-size:15px;color:var(--ink-soft);font-weight:600}
+.dc-not-found-group h2{margin:0;font-size:16px;color:var(--ink-soft);font-weight:600;font-family:var(--dc-font-heading)}

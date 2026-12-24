@@ -614,3 +614,197 @@ h2{font-family:var(--round);font-size:clamp(26px,3vw,36px);line-height:1.28;font
   .explore-terms{grid-template-columns:repeat(3,minmax(0,1fr))}
   .explore-today-card{padding:16px}
 }
+
+
+/* home-v3.css —— 主站首页 3.0「今天玩什么」、愿望墙与八个乐园（2026-12-24）。
+   设计令牌全部来自 diuci-core tokens.css v2.0；本文件不新造色值，只用 var()。 */
+
+/* ── 方向色工具：读诗 / 好句 / 汉字 / 游戏 ─────────────────────────── */
+.wish-xue,.park-xue,.dir-xue{--tone:var(--dc-g-xue);--tone-wash:var(--dc-g-xue-wash)}
+.wish-zan,.park-zan,.dir-zan{--tone:var(--dc-g-zan);--tone-wash:var(--dc-g-zan-wash)}
+.wish-dong,.park-dong,.dir-dong{--tone:var(--dc-g-dong);--tone-wash:var(--dc-g-dong-wash)}
+.wish-wan,.park-wan,.dir-wan{--tone:var(--dc-g-wan);--tone-wash:var(--dc-g-wan-wash)}
+
+/* ── 首屏：标题更大更亮，主按钮 56px ─────────────────────────────── */
+.daily-hero .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--dc-font-heading);font-size:15px;
+  color:var(--cinnabar);background:var(--dc-g-xue-wash);border-radius:999px;padding:6px 14px;letter-spacing:.04em;
+}
+.daily-hero .hero-btns{gap:12px;flex-wrap:wrap}
+.btn-lg{min-height:56px!important;padding:12px 30px!important;font-size:18px!important}
+.daily-hero .btn-s{min-height:56px!important;padding:12px 24px!important;font-size:17px!important}
+.hero-card-t{display:block;font-family:var(--dc-font-heading);font-size:22px;line-height:1.3;font-weight:700;margin:6px 0 8px}
+.hero-card blockquote{margin:0 0 8px}
+.daily-collage .hero-card .card-hint{color:var(--ink-faint);font-size:14px!important;margin:4px 0 8px}
+
+/* ── 今日小纸条：六格 ─────────────────────────────────────────────── */
+.daily-notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.daily-note{
+  --tone:var(--cinnabar);--tone-wash:var(--wash-2);
+  position:relative;display:flex;flex-direction:column;gap:6px;min-height:174px;
+  padding:22px 18px 16px;border:1.5px solid var(--line);border-radius:22px;
+  background:var(--card-grad);box-shadow:0 3px 0 rgba(36,31,26,.05);
+  text-decoration:none;color:var(--ink);overflow:hidden;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.daily-note::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--tone)}
+.daily-note:hover{transform:translateY(-4px) rotate(-.3deg);border-color:var(--tone);box-shadow:0 5px 0 var(--tone-wash),0 16px 24px -18px rgba(36,31,26,.32)}
+.daily-note:active{transform:translateY(0) scale(.99)}
+.note-poem{--tone:var(--dc-g-xue);--tone-wash:var(--dc-g-xue-wash)}
+.note-quote,.note-idiom{--tone:var(--dc-g-zan);--tone-wash:var(--dc-g-zan-wash)}
+.note-riddle,.note-glyph{--tone:var(--dc-g-dong);--tone-wash:var(--dc-g-dong-wash)}
+.note-game{--tone:var(--dc-g-wan);--tone-wash:var(--dc-g-wan-wash)}
+.daily-note .note-tag{
+  align-self:flex-start;display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:999px;
+  background:var(--tone-wash);color:var(--tone);font-family:var(--dc-font-heading);font-size:13.5px;letter-spacing:.04em;
+}
+.daily-note .note-title{display:block;font-family:var(--dc-font-heading);font-size:21px;line-height:1.3;font-weight:700}
+.daily-note p{
+  margin:0;color:var(--ink-soft);font-size:15px!important;line-height:1.6!important;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.daily-note .note-meta{font-size:13px;color:var(--ink-faint);line-height:1.5}
+.daily-note .note-go{margin-top:auto;padding-top:4px;font-family:var(--dc-font-heading);font-size:15px;color:var(--tone)}
+
+/* ── 今日两条细条：接着上次 + 今日故事线 ─────────────────────────── */
+.today-strips{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:18px}
+.continue-strip{
+  display:flex;align-items:center;gap:14px;margin:0;padding:16px 18px;
+  border:1.5px solid var(--line);border-radius:22px;background:var(--card-grad);
+  box-shadow:0 3px 0 rgba(36,31,26,.05);
+}
+.continue-strip .continue-icon{
+  width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;
+  background:var(--dc-g-xue-wash);color:var(--cinnabar);font-family:var(--dc-font-heading);font-size:24px;
+  transform:rotate(-4deg);
+}
+.continue-strip .continue-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+.continue-strip .continue-copy .sec-k{font-size:12px}
+.continue-strip .continue-copy b{font-family:var(--dc-font-heading);font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.continue-strip .continue-copy p{margin:0;color:var(--ink-faint);font-size:13.5px!important;line-height:1.5!important}
+.continue-strip .continue-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;flex:none}
+.continue-strip .continue-actions .btn{min-height:44px!important;padding:8px 16px!important;font-size:15px!important}
+.trail-strip{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:16px 18px;
+  border:1.5px solid var(--line);border-radius:22px;
+  background:linear-gradient(135deg,var(--wash-1),var(--surface-hi) 70%);
+  text-decoration:none;color:var(--ink);box-shadow:0 3px 0 rgba(36,31,26,.05);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.trail-strip:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 5px 0 var(--wash-1)}
+.trail-strip-k{grid-column:1;font-family:var(--dc-font-heading);font-size:13px;color:var(--gold);letter-spacing:.06em}
+.trail-strip b{grid-column:1;font-family:var(--dc-font-heading);font-size:19px;line-height:1.3}
+.trail-strip-sub{grid-column:1;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.trail-strip i{grid-column:2;grid-row:1 / span 3;font-style:normal;font-family:var(--dc-font-heading);font-size:15px;color:var(--cinnabar);white-space:nowrap}
+
+/* ── 我想找… 愿望墙 ─────────────────────────────────────────────── */
+.wish-section{position:relative}
+.stage-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.stage-bar-k{font-family:var(--dc-font-heading);font-size:15px;color:var(--ink-soft)}
+.stage-chip{
+  min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface-hi);color:var(--ink-soft);font-family:var(--dc-font-heading);font-size:15px;
+  cursor:pointer;transition:transform .14s ease,background .18s ease,color .18s ease,border-color .18s ease;
+}
+.stage-chip:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.stage-chip:active{transform:scale(.96)}
+.stage-chip.on{background:var(--cinnabar);border-color:var(--cinnabar-deep);color:var(--on-accent);box-shadow:0 3px 0 var(--cinnabar-deep)}
+.wish-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.wish-tile{
+  display:flex;align-items:center;gap:10px;min-height:80px;padding:12px 14px;
+  border:1.5px solid var(--line);border-radius:20px;background:var(--card-grad);
+  box-shadow:0 3px 0 rgba(36,31,26,.05);text-decoration:none;color:var(--ink);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.wish-tile:hover{transform:translateY(-3px) rotate(-.4deg);border-color:var(--tone);box-shadow:0 5px 0 var(--tone-wash),0 14px 22px -16px rgba(36,31,26,.28)}
+.wish-tile:active{transform:translateY(0) scale(.98)}
+.wish-seal{
+  width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;
+  background:var(--tone-wash);color:var(--tone);font-family:var(--dc-font-heading);font-size:23px;line-height:1;
+  transform:rotate(-4deg);transition:transform .24s cubic-bezier(.34,1.56,.64,1);
+}
+.wish-tile:hover .wish-seal{transform:rotate(4deg) scale(1.06)}
+.wish-tx{display:flex;flex-direction:column;min-width:0;gap:2px}
+.wish-tx b{font-family:var(--dc-font-heading);font-size:18px;line-height:1.25;font-weight:700;white-space:nowrap}
+.wish-tx small{font-size:12.5px;color:var(--ink-faint);line-height:1.35}
+.wish-go{margin-left:auto;font-family:var(--dc-font-heading);font-size:18px;color:var(--tone);transition:transform .18s ease}
+.wish-tile:hover .wish-go{transform:translateX(3px)}
+.wish-more{margin:16px 0 0;font-size:15px!important;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+
+/* ── 八个乐园 ────────────────────────────────────────────────────── */
+.park-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.park-card{
+  display:flex;align-items:center;gap:14px;min-height:112px;padding:18px;
+  border:1.5px solid var(--line);border-radius:24px;background:var(--card-grad);
+  box-shadow:0 4px 0 var(--tone-wash),0 14px 24px -20px rgba(36,31,26,.28);
+  text-decoration:none;color:var(--ink);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.park-card:hover{transform:translateY(-4px) rotate(-.3deg);border-color:var(--tone);box-shadow:0 6px 0 var(--tone-wash),0 18px 28px -20px rgba(36,31,26,.34)}
+.park-card:active{transform:translateY(0) scale(.985)}
+.park-seal{
+  width:56px;height:56px;flex:0 0 56px;border-radius:18px;display:grid;place-items:center;
+  background:var(--tone);color:var(--on-accent);font-family:var(--dc-font-heading);font-size:30px;line-height:1;
+  transform:rotate(-3deg);box-shadow:0 4px 0 rgba(36,31,26,.14);
+}
+.park-body{display:flex;flex-direction:column;min-width:0;gap:2px}
+.park-body b{font-family:var(--dc-font-heading);font-size:21px;line-height:1.25;font-weight:700}
+.park-line{font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+.park-body small{font-size:12.5px;color:var(--ink-faint);line-height:1.4}
+.park-go{margin-left:auto;font-family:var(--dc-font-heading);font-size:20px;color:var(--tone);transition:transform .18s ease}
+.park-card:hover .park-go{transform:translateX(4px)}
+.dir-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.dir-row-k{font-family:var(--dc-font-heading);font-size:14px;color:var(--ink-faint)}
+.dir-link{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;
+  background:var(--tone-wash);text-decoration:none;color:var(--ink);
+  transition:transform .16s ease;
+}
+.dir-link:hover{transform:translateY(-2px)}
+.dir-link i{font-style:normal;font-family:var(--dc-font-heading);font-size:16px;font-weight:700;color:var(--tone)}
+.dir-link span{font-size:13px;color:var(--ink-soft)}
+.dir-link b{font-family:var(--dc-font-heading);font-weight:400;color:var(--tone)}
+
+/* ── 给家长和老师：一条细栏 ──────────────────────────────────────── */
+.about-section{padding-block:10px var(--dc-section-y)}
+.about-line{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;
+  padding:16px 20px;border:1.5px dashed var(--line);border-radius:22px;background:var(--surface-2);
+}
+.about-line p{margin:4px 0 0;color:var(--ink-soft);font-size:15px!important;line-height:1.6!important}
+.about-links{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.about-links .text-link{font-family:var(--dc-font-heading);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+
+/* ── 响应式 ──────────────────────────────────────────────────────── */
+@media (max-width:1080px){
+  .wish-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .park-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .daily-notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .today-strips{grid-template-columns:1fr}
+  .wish-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .wish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .wish-tile{min-height:72px;padding:10px 12px;gap:8px}
+  .wish-seal{width:40px;height:40px;flex-basis:40px;font-size:20px;border-radius:12px}
+  .wish-tx b{font-size:16px}
+  .wish-tx small{font-size:12px}
+  .park-grid{grid-template-columns:1fr}
+  .park-card{min-height:96px;padding:14px 16px}
+  .park-seal{width:48px;height:48px;flex-basis:48px;font-size:26px;border-radius:15px}
+  .park-body b{font-size:19px}
+  .continue-strip{flex-wrap:wrap}
+  .continue-strip .continue-actions{margin-left:0;width:100%}
+  .continue-strip .continue-actions .btn{flex:1 1 auto;justify-content:center}
+  .trail-strip{grid-template-columns:1fr}
+  .trail-strip i{grid-column:1;grid-row:auto;padding-top:4px}
+}
+@media (max-width:520px){
+  .daily-notes-grid{grid-template-columns:1fr}
+  .daily-note{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .daily-note,.wish-tile,.wish-seal,.wish-go,.park-card,.park-go,.trail-strip,.dir-link{transition:none}
+}

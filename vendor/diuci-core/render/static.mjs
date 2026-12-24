@@ -70,8 +70,8 @@ export function renderHeader({ currentSite = 'home' } = {}) {
   const desktopGroups = getGroups().map(group => {
     const btnOn = group.sites.includes(currentSite) ? ' on' : ''
     const items = group.sites.map(id => siteMarkup(getSite(id), currentSite, 'dc-nav-site')).join('')
-    return `<div class="dc-nav-group">
-        <button type="button" class="dc-nav-gbtn${btnOn}" aria-expanded="false" aria-haspopup="true" aria-controls="dcNav-${group.id}">${group.label}<svg class="dc-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="${CHROME_ICONS.caret}"/></svg></button>
+    return `<div class="dc-nav-group" data-group="${group.id}">
+        <button type="button" class="dc-nav-gbtn${btnOn}" aria-expanded="false" aria-haspopup="true" aria-controls="dcNav-${group.id}"><svg class="dc-nav-gicon" viewBox="0 0 24 24" aria-hidden="true">${icon(group.icon)}</svg>${group.label}<svg class="dc-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="${CHROME_ICONS.caret}"/></svg></button>
         <div class="dc-nav-panel" id="dcNav-${group.id}" hidden>
           <a class="dc-nav-hub" href="${group.hub}"><span><b>${group.label}</b> · ${group.blurb}</span><i>看全部 →</i></a>${items}
         </div>
@@ -80,7 +80,7 @@ export function renderHeader({ currentSite = 'home' } = {}) {
   const mobileHome = siteMarkup(home, currentSite, 'dc-menu-home')
   const mobileGroups = getGroups().map(group => {
     const items = group.sites.map(id => siteMarkup(getSite(id), currentSite)).join('')
-    return `<section class="dc-menu-group" aria-label="${group.label} · ${group.blurb}">
+    return `<section class="dc-menu-group" data-group="${group.id}" aria-label="${group.label} · ${group.blurb}">
         <a class="dc-menu-ghead" href="${group.hub}"><b>${group.label}</b><span>${group.blurb}</span></a>
         <div class="dc-menu-links">${items}</div>
       </section>`
@@ -218,7 +218,7 @@ export function renderNotFoundPage({
     <button class="dc-button" type="submit">全站搜索</button>
   </form>
   <div class="dc-not-found-links"><a class="dc-button" href="${escapeHtml(home)}">回${escapeHtml(site.label)}首页</a>${links}</div>
-  <div class="dc-not-found-group" aria-label="四支柱入口"><h2>四个学习入口</h2><div class="dc-not-found-links">${pillars}</div></div>
+  <div class="dc-not-found-group" aria-label="四个方向入口"><h2>四个方向，随便逛逛</h2><div class="dc-not-found-links">${pillars}</div></div>
   <div class="dc-not-found-group" aria-label="推荐去处"><h2>不知道去哪？先试这三个</h2><div class="dc-not-found-links">${recs}</div></div>
 </section>`
   return renderStandalonePage({
