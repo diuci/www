@@ -223,7 +223,7 @@ export function renderNotFoundPage({
   <div class="dc-not-found-group" aria-label="推荐去处"><h2>不知道去哪？先试这三个</h2><div class="dc-not-found-links">${recs}</div></div>
 </section>`
   return renderStandalonePage({
-    title: `${title} | ${site.brandName} · 丢词夺理`,
+    title: `${title} | ${site.brandName === '丢词夺理' ? site.brandName : `${site.brandName} · 丢词夺理`}`,
     description,
     canonical: canonical || `${site.href}404.html`,
     currentSite,

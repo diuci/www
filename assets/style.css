@@ -353,7 +353,8 @@ h2{font-family:var(--round);font-size:clamp(26px,3vw,36px);line-height:1.28;font
 .daily-collage .paper-card a{margin-top:auto;padding-top:12px}
 .daily-collage .collage-caption{position:static;grid-column:2;grid-row:2;align-self:end;text-align:right;rotate:0;margin-top:0}
 .daily-collage .doodle-ring{right:-16px;top:-8px}
-.daily-collage .doodle-cross{left:-6px;bottom:30px}
+/* v2.2：金色十字涂鸦只露出一截，视觉上像孤立的残字；首屏拼贴里去掉，圆环保留 */
+.daily-collage .doodle-cross{display:none}
 .hero-card h2{font-size:22px;line-height:1.35;margin:10px 0 4px;overflow-wrap:anywhere}
 .hero-card .verse-card h2,.hero-card h2{font-family:var(--round);font-weight:400}
 .hero-card blockquote{margin:8px 0 8px;font-family:var(--brush);font-size:19px;line-height:1.65;color:var(--ink)}

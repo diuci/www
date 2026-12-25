@@ -56,6 +56,8 @@ html body a {
 .hero h1,
 .play-hero h1 {
   font-size: var(--dc-fs-display) !important;
+  /* v2.2：首屏标题两行尽量等长，避免“今天的中文乐园开门 / 了”这类孤字尾行 */
+  text-wrap: balance;
 }
 .wrap,
 .dc-container,
@@ -321,7 +323,8 @@ html body select {
 
 /* ── 统一 404：四方向与三推荐 ────────────────────────────────────── */
 .dc-not-found-group{display:grid;gap:8px;justify-items:center;margin-top:4px}
-.dc-not-found-group h2{margin:0;font-size:16px;color:var(--ink-soft);font-weight:600;font-family:var(--dc-font-heading)}
+.dc-not-found-group h2{margin:0;font-size:16px !important;line-height:1.5 !important;color:var(--ink-soft);font-weight:600;font-family:var(--dc-font-heading) !important;letter-spacing:0 !important}
+.dc-not-found-group h2::before{content:none !important}
 /* ── 内容页「好玩模板」（v2.1，B3）：统一的内容页头部（头图/眉题/标题/导语/≤2 一级操作）
    与页尾「换个花样玩」三张卡。九个内容站共用同一套类名，无 JS 也完整可读。 */
 .dc-content-head{display:grid;gap:14px;max-width:760px;margin:0 auto 28px;padding:26px 24px 24px;border-radius:var(--dc-card-radius);background:var(--card-grad,var(--card-bg));border:1px solid var(--line);position:relative;overflow:hidden}
@@ -341,3 +344,81 @@ html body select {
 .dc-fun-grid a small{font-family:var(--dc-font-body);font-size:var(--dc-fs-small);color:var(--ink-soft);font-weight:400}
 @media (max-width:640px){.dc-fun-grid{grid-template-columns:1fr}.dc-content-head{padding:20px 18px}}
 @media (prefers-reduced-motion:reduce){.dc-fun-grid a{transition:none}}
+
+/* ── v2.2「内容页归一」（2026-12-25，第三轮）：把八站的内容详情页收成同一张脸。
+   本轮只做「各站长得不一样」的几处：小节标题、引用块、裸链接、胶囊眉题、VitePress 侧栏。
+   各站的内容版式（诗文本、棋盘、字源图）仍留给本站样式。 */
+
+/* 1. 胶囊眉题：一枚方向色小圆点 + 圆体小字。全站内容页页头共用；方向色用 --dc-g 覆盖。 */
+.dc-kicker{display:inline-flex;align-items:center;gap:8px;width:fit-content;min-height:34px;padding:4px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--dc-g,var(--cinnabar)) 28%,var(--line));background:var(--dc-g-wash,var(--wash-2));color:var(--dc-g,var(--cinnabar));font-family:var(--dc-font-heading);font-size:var(--dc-fs-small);letter-spacing:.04em;line-height:1.4}
+.dc-kicker::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 8px}
+
+/* 2. 正文小节标题：不再出现 36px 朱红 h2；统一「墨色 22–27px + 左侧朱砂短竖条」。
+   只作用于带侧栏的文档正文（.VPDoc .vp-doc）与显式标了 .dc-prose 的正文容器，
+   首页/落地页的营销大标题不受影响。 */
+html body .VPDoc .vp-doc h2,
+html body .dc-prose h2 {
+  color: var(--ink) !important;
+  font-size: clamp(22px, 2vw, 27px) !important;
+  line-height: 1.35;
+  margin-top: 34px;
+  padding-top: 0;
+  border-top: 0;
+  letter-spacing: .02em;
+}
+html body .VPDoc .vp-doc h2::before,
+html body .dc-prose h2::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: .84em;
+  margin-right: 10px;
+  border-radius: 4px;
+  background: var(--cinnabar);
+  vertical-align: -.08em;
+}
+html body .VPDoc .vp-doc h3,
+html body .dc-prose h3 { color: var(--ink); }
+
+/* 3. 引用块（出处原文 / 引文）：淡朱砂底 + 左朱砂条 + 宋体引文，统一五类详情页与 VitePress 正文。 */
+.dc-quote,
+html body .vp-doc blockquote {
+  margin: 14px 0;
+  padding: 16px 20px;
+  border: 0;
+  border-left: 4px solid var(--cinnabar);
+  border-radius: 0 16px 16px 0;
+  background: var(--wash-2);
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: var(--dc-fs-body);
+  line-height: 1.9;
+}
+.dc-quote cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--dc-font-body); font-size: var(--dc-fs-small); color: var(--ink-faint); }
+html body .vp-doc blockquote > p { font-family: var(--serif) !important; font-size: var(--dc-fs-body) !important; margin: 0; color: var(--ink-soft); }
+html body .vp-doc blockquote > p:first-child { margin-top: 0; }
+
+/* 4. 裸链接不再用浏览器默认蓝：统一朱砂色。带类名的按钮/卡片链接各自维护。 */
+html body a:not([class]) { color: var(--cinnabar); text-underline-offset: 3px; }
+html body a:not([class]):hover { color: var(--cinnabar-deep); }
+
+/* 5. VitePress 侧栏归一：链接回归正文黑体 15px；分组标题不再被核心 h2 规则撑到 36px。 */
+html body .VPSidebarItem .link,
+html body .VPSidebarItem .link .text {
+  font-family: var(--dc-font-body) !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0;
+}
+html body .VPSidebarItem .link { padding-top: 7px; padding-bottom: 7px; }
+html body .VPSidebarItem.is-active > .item > .link,
+html body .VPSidebarItem.is-active > .item > .link .text { color: var(--cinnabar) !important; font-weight: 700; }
+html body .VPSidebarItem.level-0 > .item > .text {
+  font-family: var(--dc-font-heading) !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: .05em;
+  line-height: 1.4 !important;
+}
+/* 侧栏里的小圆点（活跃项）用方向色朱砂 */
+html body .VPSidebarItem .indicator { border-radius: 999px; }
