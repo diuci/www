@@ -1,5 +1,5 @@
 /* 丢词夺理 home Service Worker（自动生成） */
-const VERSION = 'dc-home-2026-12-24-b89dbad2';
+const VERSION = 'dc-home-2026-12-25-5391cd91';
 const CORE = ['/', '/offline.html'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => Promise.allSettled(CORE.map((u) => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting()));
