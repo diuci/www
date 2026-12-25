@@ -8,7 +8,7 @@
     "build:search": "node tools/build-search-index.mjs",
     "check:search": "node tools/check-search-index.mjs && node tools/bench-search.mjs",
     "check:core": "node tools/check-core.mjs",
-    "build": "node tools/gen-learn-pages.mjs && node tools/build-today.mjs && node tools/build-home-daily.mjs && node tools/check-search-index.mjs && node tools/build.mjs && node ../diuci-core/tools/write-404.mjs --out=. --site=home",
+    "build": "node tools/gen-learn-pages.mjs && node tools/build-today.mjs && node tools/build-home-daily.mjs && node tools/check-search-index.mjs && node tools/build.mjs && node tools/write-404.mjs --out=. --site=home",
     "check:learn": "node tools/gen-learn-pages.mjs --check",
     "check:topics": "node tools/check-topics.mjs",
     "check:metrics": "node tools/check-metrics.mjs",
