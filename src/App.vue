@@ -155,7 +155,7 @@ onBeforeUnmount(() => {
     <header class="hero daily-hero" :style="{ '--day-accent': day.theme?.accent || 'var(--cinnabar)' }" :data-date="day.dateKey || ''">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="dot"></span>丢词夺理 · 中文游乐园</span>
+          <span class="dc-kicker">丢词夺理 · 中文游乐园</span>
           <p class="daily-kicker"><time class="daily-badge" :datetime="day.dateKey || undefined">{{ dateBadge }}</time><span>{{ kicker }}</span></p>
           <h1>{{ day.headline[0] }}</h1>
           <p class="hero-sub">{{ day.headline[1] }}</p>

@@ -51,28 +51,28 @@ const BASE_CSS = ['/vendor/diuci-core/styles/tokens.css', '/vendor/diuci-core/st
 const CSS = `<style>
 .learn-main{padding:28px 20px 48px;max-width:1120px;margin:0 auto}
 .learn-main h1{font-family:var(--serif,"Noto Serif SC",serif);font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 10px}
-.learn-main .sub{color:var(--muted,#6b6257);font-size:15px;line-height:1.9;margin:0 0 18px;max-width:820px}
-.crumb{font-size:13px;color:var(--muted,#6b6257);margin-bottom:14px}
+.learn-main .sub{color:var(--ink-soft);font-size:15px;line-height:1.9;margin:0 0 18px;max-width:820px}
+.crumb{font-size:13px;color:var(--ink-soft);margin-bottom:14px}
 .crumb a{color:inherit}
 .learn-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
-.learn-btn{display:inline-block;border:1px solid var(--line,#d8cbb4);background:var(--card,#fbf6ec);color:var(--ink,#241f1a);border-radius:999px;padding:8px 16px;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.learn-btn{display:inline-block;border:1px solid var(--line,#d8cbb4);background:var(--card-grad);color:var(--ink,#241f1a);border-radius:999px;padding:8px 16px;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
 .learn-btn:hover{border-color:var(--cinnabar,#b23a25);color:var(--cinnabar,#b23a25)}
 .learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.learn-card{border:1px solid var(--line,#d8cbb4);border-radius:16px;padding:16px 18px;background:var(--card,#fbf6ec)}
+.learn-card{border:1px solid var(--line,#d8cbb4);border-radius:16px;padding:16px 18px;background:var(--card-grad)}
 .learn-card h3{margin:0 0 6px;font-size:18px;font-family:var(--serif,"Noto Serif SC",serif);line-height:1.4}
 .learn-card p{margin:6px 0;font-size:14px;line-height:1.8;color:var(--ink,#241f1a)}
-.learn-card .meta{font-size:12.5px;color:var(--muted,#6b6257)}
+.learn-card .meta{font-size:13px;color:var(--ink-soft)}
 .learn-card ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.8}
 .tagline{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.tagline span{font-size:12px;border:1px solid var(--line,#d8cbb4);border-radius:999px;padding:2px 9px;color:var(--muted,#6b6257)}
-.era{font-size:12px;letter-spacing:.08em;color:var(--cinnabar,#b23a25);font-weight:700}
+.tagline span{font-size:13px;border:1px solid var(--line,#d8cbb4);border-radius:999px;padding:2px 9px;color:var(--ink-soft)}
+.era{font-size:13px;letter-spacing:.08em;color:var(--cinnabar,#b23a25);font-weight:700}
 .timeline{position:relative;margin:10px 0 0;padding-left:22px;border-left:2px solid var(--line,#d8cbb4)}
-.timeline .node{position:relative;margin:0 0 22px;padding:16px 18px;border:1px solid var(--line,#d8cbb4);border-radius:14px;background:var(--card,#fbf6ec)}
+.timeline .node{position:relative;margin:0 0 22px;padding:16px 18px;border:1px solid var(--line,#d8cbb4);border-radius:14px;background:var(--card-grad)}
 .timeline .node::before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--cinnabar,#b23a25);border:2px solid var(--paper,#f4ede0)}
 .timeline .node h3{margin:4px 0 6px;font-size:19px;font-family:var(--serif,"Noto Serif SC",serif)}
 .timeline .node p{margin:6px 0;font-size:14.5px;line-height:1.85}
 .timeline .node ul{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.8}
-.learn-foot-note{font-size:12.5px;color:var(--muted,#6b6257);line-height:1.8;margin-top:26px;border-top:1px dashed var(--line,#d8cbb4);padding-top:12px}
+.learn-foot-note{font-size:13px;color:var(--ink-soft);line-height:1.8;margin-top:26px;border-top:1px dashed var(--line,#d8cbb4);padding-top:12px}
 .sheet-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 20px}
 .sheet-paper{background:#fff;color:#1b1b1b;border:1px solid var(--line,#d8cbb4);border-radius:10px;padding:26px 28px;max-width:920px;margin:0 auto}
 .sheet-paper h2{font-size:22px;margin:0 0 4px;text-align:center;letter-spacing:.06em}
@@ -84,14 +84,14 @@ const CSS = `<style>
 .q-item .q-body{font-size:15px;line-height:2}
 .blank{display:inline-block;min-width:74px;border-bottom:1.5px solid #333;height:1.1em;vertical-align:baseline;margin:0 3px}
 .blank-row{display:block;height:2.1em;border-bottom:1px solid #ccc;margin:6px 0}
-.answer-key{max-width:920px;margin:22px auto 0;padding:16px 20px;border:1px dashed var(--line,#d8cbb4);border-radius:12px;background:var(--card,#fbf6ec);font-size:14px;line-height:1.9}
+.answer-key{max-width:920px;margin:22px auto 0;padding:16px 20px;border:1px dashed var(--line,#d8cbb4);border-radius:12px;background:var(--card-grad);font-size:14px;line-height:1.9}
 .answer-key h3{margin:0 0 8px;font-size:16px}
 .answer-key ol{margin:0;padding-left:20px}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .mini-card{border:1px solid #333;border-radius:8px;padding:10px;break-inside:avoid;min-height:96px}
 .mini-card b{font-size:20px;letter-spacing:.08em}
-.mini-card .py{font-size:12px;color:#555;margin-left:4px}
-.mini-card p{margin:4px 0 0;font-size:12px;line-height:1.6;color:#444}
+.mini-card .py{font-size:13px;color:var(--ink-soft);margin-left:4px}
+.mini-card p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--ink-soft)}
 .grid-table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.7}
 .grid-table th,.grid-table td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top}
 .grid-table th{background:#f2f2f2}
@@ -101,7 +101,7 @@ const CSS = `<style>
 .jiagu-write{display:grid;grid-template-columns:1fr 1fr;width:112px;height:112px;border:1px solid #333;margin:auto}
 .jiagu-write span{border:1px dashed #bbb}
 .jiagu-label{grid-column:1/-1;text-align:center;font-size:14px}
-.jiagu-label small{color:#666;margin-left:4px;font-size:11px}
+.jiagu-label small{color:var(--ink-soft);margin-left:4px;font-size:13px}
 @media (max-width:640px){.learn-main{padding:20px 14px 36px}.sheet-paper{padding:16px}.jiagu-grid{grid-template-columns:repeat(2,1fr)}}
 @media print{
   header.site-head,.dc-foot,.dc-tabbar,.sheet-controls,.no-print{display:none!important}
@@ -265,7 +265,7 @@ function duilianSheet() {
 
 function riddleSheet() {
   const picked = riddles.filter((r) => r.title && r.answer).slice(0, 12)
-  const items = picked.map((r, i) => `<div class="q-item"><div class="q-head">${i + 1}. ${esc(r.title)} <span style="font-weight:400;font-size:12px">（${esc(r.type || '')}）</span></div><div class="q-body">谜底：<span class="blank"></span></div></div>`).join('')
+  const items = picked.map((r, i) => `<div class="q-item"><div class="q-head">${i + 1}. ${esc(r.title)} <span style="font-weight:400;font-size:13px">（${esc(r.type || '')}）</span></div><div class="q-body">谜底：<span class="blank"></span></div></div>`).join('')
   return {
     id: 'zimi', title: '字谜卡 · 猜字练习', sub: '12 则字谜 · 按谜目猜字', count: picked.length,
     intro: '把字谜做成可打印卡片，适合课堂热身或亲子共猜；答案与谜格见第二页。',
@@ -277,7 +277,7 @@ function riddleSheet() {
 
 function lampSheet() {
   const picked = lamps.filter((l) => l.title && l.answer).slice(0, 12)
-  const items = picked.map((l, i) => `<div class="q-item"><div class="q-head">${i + 1}. ${esc(l.title)} <span style="font-weight:400;font-size:12px">（${esc(l.category || '灯谜')}）</span></div><div class="q-body">谜底：<span class="blank"></span></div></div>`).join('')
+  const items = picked.map((l, i) => `<div class="q-item"><div class="q-head">${i + 1}. ${esc(l.title)} <span style="font-weight:400;font-size:13px">（${esc(l.category || '灯谜')}）</span></div><div class="q-body">谜底：<span class="blank"></span></div></div>`).join('')
   return {
     id: 'lamp', title: '灯谜卡 · 灯会练习', sub: '12 条灯谜 · 附解析', count: picked.length,
     intro: '12 条灯谜配谜底与解析，可直接打印用于元宵、中秋等灯谜活动。',

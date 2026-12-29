@@ -89,7 +89,7 @@ const timeRoutes = [
 <template>
   <header class="explore-hero">
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span>探索中心：从任意一个入口</span>
+      <span class="dc-kicker">探索中心：从任意一个入口</span>
       <h1>不知道读什么、玩什么？<br><span class="accent">从这儿挑一个入口。</span></h1>
       <p class="hero-sub">每天六张小纸条，一周七个主题日，还有五条故事线和七条故事馆路线。</p>
       <div class="hero-btns">

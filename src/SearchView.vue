@@ -71,21 +71,21 @@ import sites from '../vendor/diuci-core/config/sites.json'
 .search-box svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:var(--cinnabar);stroke-width:1.8;stroke-linecap:round}
 .search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-family:var(--round);font-size:18px}
 .search-box input::placeholder{color:var(--ink-faint)}
-.search-box button{min-height:44px;padding:8px 24px;border:0;border-radius:999px;background:var(--cinnabar);color:var(--on-accent);font-family:var(--round);font-size:16px;cursor:pointer}
+.search-box button{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--cinnabar);color:var(--on-accent);font-family:var(--round);font-size:16px;cursor:pointer}
 .search-quick{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:14px auto 22px;color:var(--ink-faint);font-size:14px}
-.search-quick button{min-height:36px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font-family:var(--round);cursor:pointer}
+.search-quick button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font-family:var(--round);cursor:pointer}
 .search-quick button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
 .search-shortcuts{text-align:center;color:var(--ink-faint);font-size:13px;margin:12px 0 0}
-.search-shortcuts .dc-kbd{font-size:11px;padding:1px 6px;margin:0 2px}
+.search-shortcuts .dc-kbd{font-size:13px;min-height:26px;padding:1px 6px;margin:0 2px}
 .search-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:34px;margin:4px 0 2px}
 .search-history{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
 .search-history-label{color:var(--ink-faint);font-size:13px;margin-right:2px}
-.search-history button{min-height:30px;padding:3px 11px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--ink-soft);font-family:var(--round);font-size:13px;cursor:pointer}
+.search-history button{min-height:44px;padding:0 12px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--ink-soft);font-family:var(--round);font-size:13px;cursor:pointer}
 .search-history button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
-.search-tool-btn{min-height:30px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft);font-family:var(--round);font-size:13px;cursor:pointer}
+.search-tool-btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft);font-family:var(--round);font-size:13px;cursor:pointer}
 .search-tool-btn:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
 .search-results-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.search-site-summary{color:var(--ink-faint);font-size:12px}
+.search-site-summary{color:var(--ink-faint);font-size:13px}
 .search-group{margin-bottom:6px}
 .search-group-title{font-family:var(--round);font-size:15px;font-weight:600;color:var(--ink-soft);margin:10px 0 8px;letter-spacing:.04em}
 .search-group-list{display:grid;gap:10px}
@@ -96,23 +96,23 @@ import sites from '../vendor/diuci-core/config/sites.json'
 .search-empty-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .search-empty-row>b{flex:0 0 72px;color:var(--ink-soft);font-family:var(--round);font-size:13px;font-weight:600;line-height:36px}
 .search-empty-row .search-empty-btns{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
-.search-empty-btns button,.search-empty-btns a{display:inline-flex;align-items:center;min-height:36px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft);font-family:var(--round);font-size:14px;text-decoration:none;cursor:pointer}
+.search-empty-btns button,.search-empty-btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft);font-family:var(--round);font-size:14px;text-decoration:none;cursor:pointer}
 .search-empty-btns button:hover,.search-empty-btns a:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
 .result-title{min-width:0}
 .search-filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 14px}
 .search-filters::-webkit-scrollbar{display:none}
-.search-filters button{flex:none;min-height:40px;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft);font-family:var(--round);cursor:pointer}
+.search-filters button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft);font-family:var(--round);cursor:pointer}
 .search-filters button.on{background:var(--cinnabar);border-color:var(--cinnabar);color:var(--on-accent)}
 .search-status{color:var(--ink-faint);font-size:14px;margin:8px 0 14px}
 .search-results{display:grid;gap:10px}
-.search-result{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface-hi);color:var(--ink);text-decoration:none;transition:border-color .18s,transform .18s}
+.search-result{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-hi);color:var(--ink);text-decoration:none;transition:border-color .18s,transform .18s}
 .search-result:hover{border-color:var(--cinnabar);transform:translateY(-2px)}
 .result-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.result-site{display:inline-flex;align-items:center;min-height:26px;padding:3px 9px;border-radius:999px;background:var(--wash-1);color:var(--cinnabar);font-family:var(--round);font-size:12px}
-.result-lookup{display:inline-flex;align-items:center;min-height:26px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);font-family:var(--round);font-size:12px}
+.result-site{display:inline-flex;align-items:center;min-height:26px;padding:3px 9px;border-radius:999px;background:var(--wash-1);color:var(--cinnabar);font-family:var(--round);font-size:13px}
+.result-lookup{display:inline-flex;align-items:center;min-height:26px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);font-family:var(--round);font-size:13px}
 .result-title{font-family:var(--round);font-size:19px;line-height:1.45}
 .result-desc{color:var(--ink-soft);font-size:15px;line-height:1.75;margin-top:6px}
-.search-empty{text-align:center;padding:36px 20px;border:1px dashed var(--line);border-radius:16px;background:var(--surface)}
+.search-empty{text-align:center;padding:36px 20px;border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface)}
 .search-empty h2{font-family:var(--round)}
 .search-empty p{color:var(--ink-soft)}
 @media(max-width:640px){

@@ -177,7 +177,7 @@ const others = computed(() => (Object.values(pillars) as Pillar[]).filter(item =
     <header class="pillar-hero">
       <div class="wrap pillar-hero-grid">
         <div class="pillar-copy">
-          <span class="eyebrow"><span class="dot"></span>{{ p.kicker }}</span>
+          <span class="dc-kicker">{{ p.kicker }}</span>
           <h1 v-html="p.title" />
           <p class="pillar-sub">{{ p.sub }}</p>
           <p class="hero-p">{{ p.lead }}</p>

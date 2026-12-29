@@ -124,12 +124,12 @@ const sourceLinks = [
 .legal-section li+li{margin-top:8px}
 .legal-section a{color:var(--cinnabar)}
 .legal-section code{font-family:ui-monospace,Consolas,monospace;background:var(--tag-bg);padding:2px 6px;border-radius:6px}
-.legal-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:16px 0}
+.legal-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm);margin:16px 0}
 .legal-table-wrap table{width:100%;min-width:680px;border-collapse:collapse;background:var(--surface-hi)}
 .legal-table-wrap th,.legal-table-wrap td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .legal-table-wrap th{font-family:var(--round);font-weight:400;color:var(--ink);background:var(--surface-3)}
 .legal-table-wrap tr:last-child td{border-bottom:0}
-.legal-note{padding:14px 16px;border-left:3px solid var(--gold);background:var(--wash-1);border-radius:0 10px 10px 0}
+.legal-note{padding:14px 16px;border-left:3px solid var(--gold);background:var(--wash-1);border-radius:0 var(--radius) var(--radius) 0}
 .legal-links{display:grid;gap:8px}
 @media(max-width:640px){
   .legal-page{padding-top:16px}

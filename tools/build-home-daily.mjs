@@ -90,13 +90,13 @@ const terms = TERM_DATES.map(([name, start, pheno]) => {
 })
 
 const themes = [
-  { dow: 1, id: 'ziyuan', label: '字源日', accent: '#2f6f63', tagline: '字从哪里来？先看一笔一画的老样子。', kinds: ['glyph', 'story', 'idiom'] },
-  { dow: 2, id: 'shiwen', label: '诗文日', accent: '#4f7a42', tagline: '每天读一首，让诗句在心里住一晚。', kinds: ['poem', 'quote', 'game'] },
-  { dow: 3, id: 'gushi', label: '故事日', accent: '#b33b2a', tagline: '读一个故事，认识一个成语、几个人。', kinds: ['story', 'idiom', 'glyph'] },
-  { dow: 4, id: 'renwu', label: '人物日', accent: '#9a6a2f', tagline: '同一个人，在不同故事里是什么样子？', kinds: ['story', 'figure', 'work'] },
-  { dow: 5, id: 'youxi', label: '游戏日', accent: '#3f5f8f', tagline: '先玩一局，再顺着线索读回原文。', kinds: ['game', 'story', 'poem'] },
-  { dow: 6, id: 'qinzi', label: '亲子共读日', accent: '#b66b35', tagline: '挑一篇短故事，读完聊一句，再画一画。', kinds: ['story', 'glyph', 'quote'] },
-  { dow: 7, id: 'huikan', label: '一周回看', accent: '#6b7280', tagline: '把这一周读过的故事和诗，再串一串。', kinds: ['story', 'poem', 'game'] },
+  { dow: 1, id: 'ziyuan', label: '字源日', accent: 'var(--dc-day-1)', tagline: '字从哪里来？先看一笔一画的老样子。', kinds: ['glyph', 'story', 'idiom'] },
+  { dow: 2, id: 'shiwen', label: '诗文日', accent: 'var(--dc-day-2)', tagline: '每天读一首，让诗句在心里住一晚。', kinds: ['poem', 'quote', 'game'] },
+  { dow: 3, id: 'gushi', label: '故事日', accent: 'var(--dc-day-3)', tagline: '读一个故事，认识一个成语、几个人。', kinds: ['story', 'idiom', 'glyph'] },
+  { dow: 4, id: 'renwu', label: '人物日', accent: 'var(--dc-day-4)', tagline: '同一个人，在不同故事里是什么样子？', kinds: ['story', 'figure', 'work'] },
+  { dow: 5, id: 'youxi', label: '游戏日', accent: 'var(--dc-day-5)', tagline: '先玩一局，再顺着线索读回原文。', kinds: ['game', 'story', 'poem'] },
+  { dow: 6, id: 'qinzi', label: '亲子共读日', accent: 'var(--dc-day-6)', tagline: '挑一篇短故事，读完聊一句，再画一画。', kinds: ['story', 'glyph', 'quote'] },
+  { dow: 7, id: 'huikan', label: '一周回看', accent: 'var(--dc-day-7)', tagline: '把这一周读过的故事和诗，再串一串。', kinds: ['story', 'poem', 'game'] },
 ]
 
 const lines = [

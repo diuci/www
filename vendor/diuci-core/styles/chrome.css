@@ -48,7 +48,7 @@
 .dc-brand:active .dc-seal{transform:translateY(2px) scale(.98);box-shadow:0 2px 0 var(--cinnabar-deep)}
 .dc-brand-tx{display:block;min-width:0}
 .dc-brand-t{display:block;font-family:var(--round);font-size:22px;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
-.dc-brand-s{display:block;font-family:var(--round);font-size:11px;color:var(--ink-faint);letter-spacing:.18em;margin-top:2px;line-height:1.2;white-space:nowrap}
+.dc-brand-s{display:block;font-family:var(--round);font-size:13px;color:var(--ink-faint);letter-spacing:.14em;margin-top:2px;line-height:1.2;white-space:nowrap}
 /* 导航：读诗 / 好句 / 汉字 / 游戏 四颗胶囊按钮 + 首页。
    注意：这里绝不能设 overflow-x:auto/hidden —— 分组下拉面板是 .dc-nav-links 的子元素，
    一旦建立裁剪上下文就会被压到顶栏下方、被页面内容盖住（点按像没反应）。 */
@@ -90,7 +90,7 @@
   position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);
   min-width:272px;padding:10px;z-index:75;display:grid;gap:3px;
   background:var(--surface-hi);border:1px solid var(--line);border-radius:22px;
-  box-shadow:0 24px 48px -22px rgba(36,31,26,.42),0 2px 0 var(--line);
+  box-shadow:0 24px 48px -22px rgb(var(--dc-shadow-rgb) / .42),0 2px 0 var(--line);
 }
 .dc-nav-panel[hidden]{display:none}
 .dc-nav-panel::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
@@ -103,7 +103,7 @@
 }
 .dc-nav-hub:hover{transform:translateX(2px)}
 .dc-nav-hub b{color:var(--g,var(--cinnabar));font-size:17px;margin-right:4px}
-.dc-nav-hub i{font-style:normal;font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em}
+.dc-nav-hub i{font-style:normal;font-size:13px;color:var(--ink-soft);letter-spacing:.02em}
 .dc-nav-hub:hover i{color:var(--g,var(--cinnabar))}
 .dc-nav-site{display:block;padding:10px 12px;border-radius:15px;text-decoration:none;color:var(--ink);transition:background .18s ease,transform .16s ease}
 .dc-nav-site b{display:block;font-family:var(--round);font-size:16px;font-weight:400;letter-spacing:.03em;line-height:1.35}
@@ -111,7 +111,7 @@
 .dc-nav-site:hover{background:var(--g-wash,var(--wash-2));transform:translateX(2px)}
 .dc-nav-site:hover b,.dc-nav-site.on b{color:var(--g,var(--cinnabar))}
 .dc-nav-site.on{background:var(--g-wash,var(--wash-2))}
-/* 全站搜索：胶囊输入框，高 44、字号 15；窄屏缩成 40px 圆钮。 */
+/* 全站搜索：胶囊输入框，高 44、字号 16；提交钮实框 36（::after 把热区外扩到 44）；窄屏缩成 38px 圆钮。 */
 .dc-global-search{
   display:flex;align-items:center;gap:6px;height:44px;min-width:0;padding:3px 4px 3px 14px;
   border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft);
@@ -119,15 +119,17 @@
 }
 .dc-global-search:focus-within{border-color:var(--cinnabar);box-shadow:var(--dc-ring)}
 .dc-global-search input{
-  width:160px;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
-  font-family:var(--dc-font-body);font-size:15px;line-height:1
+  width:168px;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+  font-family:var(--dc-font-body);font-size:16px;line-height:1
 }
 .dc-global-search input::placeholder{color:var(--ink-faint)}
 .dc-global-search button{
-  width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;padding:0;
+  position:relative;width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;padding:0;
   border:0;border-radius:50%;background:var(--cinnabar);color:var(--on-accent);cursor:pointer;
   transition:transform .16s ease,filter .16s ease;
 }
+/* 36 的实框在 44 的胶囊里；用透明伪元素把可点热区撑到 44×44 */
+.dc-global-search button::after{content:'';position:absolute;inset:-4px;border-radius:50%}
 .dc-global-search button:hover{filter:brightness(1.08);transform:scale(1.05)}
 .dc-global-search button:active{transform:scale(.94)}
 .dc-global-search button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -138,8 +140,9 @@
   .dc-global-search{width:38px;height:38px;padding:0;border:0;background:none;border-radius:50%;margin-left:auto;box-shadow:none}
   .dc-global-search input{display:none}
   .dc-global-search button{width:38px;height:38px;flex-basis:38px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+  .dc-global-search button::after{inset:-3px}
 }
-/* 圆钮：明暗钮一枚，尺寸吃正本令牌（40px，≤768px 令牌自动降 38px）。 */
+/* 圆钮：主题/大字/菜单三颗同尺寸，吃令牌 --btn-round = 44px（≤768px 仍为 44px，含 5px 热区外扩）。 */
 .dc-theme-btn{
   position:relative;
   width:var(--btn-round);height:var(--btn-round);flex:0 0 var(--btn-round);border-radius:50%;cursor:pointer;
@@ -184,7 +187,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
     background:var(--nav-bg);
     backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
     border-bottom:1px solid var(--line);
-    box-shadow:0 18px 34px -20px rgba(36,31,26,.42);
+    box-shadow:0 18px 34px -20px rgb(var(--dc-shadow-rgb) / .42);
     padding:10px 12px calc(14px + env(safe-area-inset-top,0px));
     max-height:calc(100vh - var(--dc-nav-h));
     max-height:calc(100dvh - var(--dc-nav-h));
@@ -221,7 +224,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
   .dc-menu-ghead{color:var(--ink)!important;padding:10px 10px!important;background:var(--g-wash,var(--wash-2))}
   .dc-menu-ghead::before{background:var(--g,var(--gold))!important;border-radius:2px!important;transform:rotate(45deg)}
   .dc-menu-ghead b{font-weight:700;font-size:17px}
-  .dc-menu-ghead span{margin-left:auto;font-size:12.5px;color:var(--ink-soft);letter-spacing:.04em}
+  .dc-menu-ghead span{margin-left:auto;font-size:13px;color:var(--ink-soft);letter-spacing:.04em}
   .dc-menu-links{display:flex;flex-direction:column;gap:2px}
   .dc-menu-links a{padding:9px 10px;font-size:15.5px}
   .dc-menu-links a.on{background:var(--g-wash,var(--wash-2))}
@@ -242,8 +245,9 @@ html.dark .dc-theme-btn .i-moon{display:block}
   .dc-nav-in{height:58px;padding:0 var(--dc-gutter);gap:10px}
   .dc-seal{width:38px;height:38px;flex:0 0 38px;font-size:22px;border-radius:11px}
   .dc-brand-t{font-size:20px}
-  .dc-brand-s{font-size:10px;letter-spacing:.16em}
+  .dc-brand-s{font-size:13px;letter-spacing:.1em}
   .dc-theme-btn svg{width:18px;height:18px}
+  /* 顶栏三颗圆钮 44px 实框，58px 栏高内上下留 7px；窄屏品牌副题必须仍 ≥13px */
 }
 
 /* ── 2. 页脚 ───────────────────────────────────────────────────────────
@@ -261,16 +265,16 @@ html.dark .dc-theme-btn .i-moon{display:block}
 .dc-foot-l{line-height:1.7;min-width:0}
 .dc-foot-l a{color:var(--ink-faint);text-decoration:none}
 .dc-foot-l a:hover{color:var(--cinnabar)}
-.dc-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px}
-.dc-foot nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;transition:color .2s}
+.dc-foot nav{display:flex;flex-wrap:wrap;gap:2px 16px}
+.dc-foot nav a{display:inline-flex;align-items:center;min-height:36px;font-size:13.5px;color:var(--ink-soft);text-decoration:none;transition:color .2s}
 .dc-foot nav a:hover{color:var(--cinnabar)}
-/* 窄屏：页脚从「左右两块」收成「上下居中」——类 App 的收尾观感。 */
+/* 窄屏：页脚从「左右两块」收成「上下居中」——类 App 的收尾观感；字号不缩到 13px 以下，链接保留 44px 热区。 */
 @media (max-width:768px){
-  .dc-foot{padding:16px 0}
-  .dc-foot-in{padding:0 var(--dc-gutter);flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:12.5px}
+  .dc-foot{padding:14px 0}
+  .dc-foot-in{padding:0 var(--dc-gutter);flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px}
   .dc-foot-l{line-height:1.8}
-  .dc-foot nav{justify-content:center;gap:4px 14px}
-  .dc-foot nav a{font-size:12.5px;padding:4px 2px}
+  .dc-foot nav{justify-content:center;gap:0 10px}
+  .dc-foot nav a{min-height:44px;font-size:13px;padding:0 2px}
 }
 
 /* ── 3. 底部标签栏（≤768px 出现，桌面隐藏）─────────────────────────────
@@ -286,7 +290,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
     backdrop-filter:blur(18px) saturate(1.4);
     -webkit-backdrop-filter:blur(18px) saturate(1.4);
     border-top:1px solid var(--line);
-    box-shadow:0 -2px 18px -8px rgba(36,31,26,.26);
+    box-shadow:0 -2px 18px -8px rgb(var(--dc-shadow-rgb) / .26);
   }
   .dc-tab{
     position:relative;flex:1 1 0;min-width:0;
@@ -311,7 +315,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
   }
   .dc-tab .tx{
     position:relative;z-index:1;
-    font-family:var(--round);font-size:12px;letter-spacing:.04em;line-height:1.1;
+    font-family:var(--round);font-size:13px;letter-spacing:.04em;line-height:1.1;
   }
   .dc-tab.on{color:var(--g,var(--cinnabar))}
   .dc-tab.on::before{background:var(--g-wash,var(--wash-2))}
@@ -326,7 +330,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
 .dc-container{width:min(calc(100% - var(--dc-gutter) * 2),var(--dc-container));margin-inline:auto}
 .dc-section{padding-block:var(--dc-section-y)}
 .dc-card{
-  background:var(--card-grad);border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--card-grad);border:1px solid var(--line);border-radius:var(--dc-card-radius);
   box-shadow:var(--shadow);padding:var(--dc-card-pad);
 }
 .dc-card--play{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
@@ -336,7 +340,7 @@ html.dark .dc-theme-btn .i-moon{display:block}
   min-height:var(--dc-control-h);display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:10px 24px;border:1px solid var(--cinnabar-deep);border-radius:999px;
   background:var(--cinnabar);color:var(--on-accent);font-family:var(--round);font-size:var(--dc-fs-control);
-  font-weight:700;letter-spacing:.03em;box-shadow:0 4px 0 var(--cinnabar-deep);cursor:pointer;text-decoration:none;
+  line-height:1.2;font-weight:700;letter-spacing:.03em;box-shadow:0 4px 0 var(--cinnabar-deep);cursor:pointer;text-decoration:none;
   transition:transform .14s ease,box-shadow .14s ease,filter .14s ease;
 }
 .dc-button:hover{filter:brightness(1.06);transform:translateY(-1px)}
@@ -347,18 +351,19 @@ html.dark .dc-theme-btn .i-moon{display:block}
 .dc-chip{
   min-height:36px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;
   border:1px solid var(--line);border-radius:999px;background:var(--surface);
-  color:var(--ink-soft);font-family:var(--round);font-size:14px;text-decoration:none;
+  color:var(--ink-soft);font-family:var(--round);font-size:14px;line-height:1.2;text-decoration:none;
   transition:border-color .18s ease,color .18s ease,background .18s ease,transform .14s ease;
 }
 .dc-chip:hover,.dc-chip.on{border-color:var(--cinnabar);color:var(--cinnabar);background:var(--wash-2)}
 .dc-chip:active{transform:scale(.96)}
+/* 工具钮：与顶栏圆钮同口径 44×44（v2.3 起不再被 ui.css 拉成 40×48 椭圆）。 */
 .dc-tool-btn{
-  position:relative;width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+  position:relative;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;padding:0;
   border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);
   cursor:pointer;transition:transform .2s ease,border-color .2s ease,color .2s ease;
 }
 .dc-tool-btn:hover{transform:rotate(-8deg);border-color:var(--cinnabar);color:var(--cinnabar)}
-.dc-tool-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dc-tool-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dc-nav-tools{display:flex;align-items:center;gap:8px;margin-left:0}
 .dc-page-title{font-family:var(--round);font-size:var(--dc-title-size);line-height:1.2;letter-spacing:.02em;margin:0 0 12px}
 .dc-page-title::after{content:'';display:inline-block;width:.62em;height:.62em;margin-left:.2em;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--wash-1);transform:rotate(-8deg)}

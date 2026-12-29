@@ -1,6 +1,15 @@
-/* core/ui.css · v2.0「中文游乐园」——八站页面级统一样式（第二层，chrome.css 之后加载）。
+/* core/ui.css · v2.3「中文游乐园」——八站页面级统一样式（第二层，chrome.css 之后加载）。
  * 目标：不管哪个站、哪一页，字体、字号、圆角、按钮高度、控件外观、焦点环都长同一个样子。
- * 只做「归一」，不覆盖各站的内容版式（诗文本、表格、棋盘等留给各自样式）。 */
+ * 只做「归一」，不覆盖各站的内容版式（诗文本、表格、棋盘等留给各自样式）。
+ *
+ * v2.3（2026-12-29）核心止血：
+ *   · 第一条规则补全站 box-sizing:border-box —— 之前没有 reset 的站（主站 404、连词、汉兜）
+ *     把 <a class="dc-button"> 算成 70px，.dc-chip 被 flex 拉成 70px 巨胶囊；
+ *   · .dc-button 行高归一（chrome.css），<a> 与 <button> 同高 48；
+ *   · 裸链接朱砂规则不再误伤页脚（见第 4 节页脚覆写）；
+ *   · 未定义令牌 --card-bg 全部换成真令牌。 */
+
+*,*::before,*::after{box-sizing:border-box}
 
 html body {
   font-family: var(--dc-font-body);
@@ -14,7 +23,7 @@ html body h2,
 html body h3,
 html body h4 {
   font-family: var(--dc-font-heading) !important;
-  font-weight: 700;
+  font-weight: 700 !important;
 }
 html body h1 {
   font-size: var(--dc-fs-h1) !important;
@@ -235,7 +244,7 @@ html body select {
   outline:3px solid var(--dc-focus);outline-offset:2px;border-radius:6px;
 }
 :where(main,[role="main"],#main-content):focus{outline:none}
-.dc-fav-btn,.dc-tool-btn,.dc-icon-btn{min-height:var(--dc-control-h)}
+.dc-fav-btn,.dc-icon-btn{min-height:44px;min-width:44px;display:inline-grid;place-items:center}
 .dc-fav-btn[aria-pressed="true"],.dc-fav-btn.is-on{
   border-color:var(--cinnabar);color:var(--cinnabar);background:var(--wash-2);
 }
@@ -256,13 +265,13 @@ html body select {
 .dc-badge--accent{border-color:var(--cinnabar);color:var(--cinnabar);background:var(--wash-2)}
 .dc-toolbar{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
-  padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2);
+  padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);
 }
 .dc-toolbar .dc-spacer{margin-left:auto}
 .dc-kbd{
   display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;
   border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;
-  background:var(--surface-hi);color:var(--ink-soft);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+  background:var(--surface-hi);color:var(--ink-soft);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
 }
 .dc-skeleton{
   border-radius:12px;background:linear-gradient(100deg,var(--surface-2) 20%,var(--surface-hi) 40%,var(--surface-2) 60%);
@@ -298,7 +307,9 @@ html body select {
   border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink);
   font-family:var(--dc-font-body);font-size:var(--dc-fs-control);
 }
-.dc-not-found-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.dc-not-found-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+/* 404 里的推荐胶囊是「可点的入口」，不是装饰标签：拔到 44px，和 48px 主按钮并排不突兀 */
+.dc-not-found-links .dc-chip{min-height:44px;padding:8px 18px;font-size:15px}
 
 /* ── 减少动态效果：动画与平滑滚动一律降级 ───────────────────────── */
 @media (prefers-reduced-motion: reduce){
@@ -327,7 +338,7 @@ html body select {
 .dc-not-found-group h2::before{content:none !important}
 /* ── 内容页「好玩模板」（v2.1，B3）：统一的内容页头部（头图/眉题/标题/导语/≤2 一级操作）
    与页尾「换个花样玩」三张卡。九个内容站共用同一套类名，无 JS 也完整可读。 */
-.dc-content-head{display:grid;gap:14px;max-width:760px;margin:0 auto 28px;padding:26px 24px 24px;border-radius:var(--dc-card-radius);background:var(--card-grad,var(--card-bg));border:1px solid var(--line);position:relative;overflow:hidden}
+.dc-content-head{display:grid;gap:14px;max-width:760px;margin:0 auto 28px;padding:26px 24px 24px;border-radius:var(--dc-card-radius);background:var(--card-grad);border:1px solid var(--line);position:relative;overflow:hidden}
 .dc-content-head::after{content:'';position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;background:var(--dc-g-wash,var(--wash-2));pointer-events:none}
 .dc-content-head .dc-eyebrow{font-family:var(--round);font-size:var(--dc-fs-small);color:var(--ink-soft);letter-spacing:.08em}
 .dc-content-head h1{margin:0}
@@ -339,7 +350,7 @@ html body select {
 .dc-fun-box{margin:36px auto 0;max-width:760px;padding:24px;border-radius:var(--dc-card-radius);border:1.5px dashed var(--line);background:var(--surface-2,var(--surface))}
 .dc-fun-box h2{margin:0 0 14px;font-size:var(--dc-fs-h3)}
 .dc-fun-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.dc-fun-grid a{display:flex;flex-direction:column;gap:4px;min-height:76px;justify-content:center;padding:12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card-bg,var(--surface));text-decoration:none;color:var(--ink);font-family:var(--dc-font-heading);font-size:var(--dc-fs-control);transition:transform .16s ease,border-color .2s}
+.dc-fun-grid a{display:flex;flex-direction:column;gap:4px;min-height:76px;justify-content:center;padding:12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card-grad);text-decoration:none;color:var(--ink);font-family:var(--dc-font-heading);font-size:var(--dc-fs-control);transition:transform .16s ease,border-color .2s}
 .dc-fun-grid a:hover{transform:translateY(-2px);border-color:var(--cinnabar)}
 .dc-fun-grid a small{font-family:var(--dc-font-body);font-size:var(--dc-fs-small);color:var(--ink-soft);font-weight:400}
 @media (max-width:640px){.dc-fun-grid{grid-template-columns:1fr}.dc-content-head{padding:20px 18px}}
@@ -398,9 +409,19 @@ html body .vp-doc blockquote {
 html body .vp-doc blockquote > p { font-family: var(--serif) !important; font-size: var(--dc-fs-body) !important; margin: 0; color: var(--ink-soft); }
 html body .vp-doc blockquote > p:first-child { margin-top: 0; }
 
-/* 4. 裸链接不再用浏览器默认蓝：统一朱砂色。带类名的按钮/卡片链接各自维护。 */
+/* 4. 裸链接不再用浏览器默认蓝：统一朱砂色。带类名的按钮/卡片链接各自维护。
+   页脚链接（renderFooter 产出的是无 class 的裸 <a>）必须排除：来源/许可用 ink-faint、
+   站点导航用 ink-soft，悬停才变朱砂；否则整排页脚链接会被刷成朱砂红（P0-3）。 */
 html body a:not([class]) { color: var(--cinnabar); text-underline-offset: 3px; }
 html body a:not([class]):hover { color: var(--cinnabar-deep); }
+html body .dc-foot a:not([class]),
+html body .dc-foot-l a { color: var(--ink-faint); text-decoration: none; }
+html body .dc-foot nav a { color: var(--ink-soft); }
+html body .dc-foot nav a:not([class]) { color: var(--ink-soft); }
+html body .dc-foot a:not([class]):hover,
+html body .dc-foot-l a:hover,
+html body .dc-foot nav a:hover { color: var(--cinnabar); }
+html body .dc-foot nav a:not([class]):hover { color: var(--cinnabar); }
 
 /* 5. VitePress 侧栏归一：链接回归正文黑体 15px；分组标题不再被核心 h2 规则撑到 36px。 */
 html body .VPSidebarItem .link,
@@ -422,3 +443,33 @@ html body .VPSidebarItem.level-0 > .item > .text {
 }
 /* 侧栏里的小圆点（活跃项）用方向色朱砂 */
 html body .VPSidebarItem .indicator { border-radius: 999px; }
+/* 6. VitePress 移动「目录 / 回到顶部」条（v2.3）：原来只有 24px 高、直角、12px 字。
+   统一成 44px 胶囊按钮 + 14px 正文字体，触控与站内其它按钮同口径。 */
+html body .VPLocalNav {
+  border-bottom: 1px solid var(--line);
+  background: var(--nav-bg);
+}
+html body .VPLocalNav .container { min-height: 56px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; }
+html body .VPLocalNav button {
+  min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface-hi);
+  color: var(--ink-soft); font-family: var(--dc-font-body); font-size: 14px; line-height: 1; cursor: pointer;
+}
+/* Vue 作用域属性 button[data-v-*] 会把特指度提到 (0,2,1)，需再叠一层类名压过 VitePress 自带 12px/24px 行高。 */
+html body .VPLocalNav .VPLocalNavOutlineDropdown button {
+  min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface-hi);
+  color: var(--ink-soft); font-family: var(--dc-font-body); font-size: 14px; line-height: 1; cursor: pointer;
+}
+html body .VPLocalNav .menu-text { font-family: var(--dc-font-body); font-size: 14px; }
+html body .VPLocalNav .VPLocalNavOutlineDropdown { margin-left: auto; }
+html body .VPSidebarItem > .item { min-height: 44px; align-items: center; }
+
+/* 7. 大字模式（v2.3）：各站仍有大量 px 字号（卡片副题、元信息、游戏提示等），
+   只改 --dc-fs-* 管不到它们（审计实测：点「大字」后主站/学语文的眉题与卡片小字纹丝不动）。
+   在根元素加 zoom，把整页含 px 字号的文字与控件一起等比放大 12%（窄屏 8%）；
+   标题/正文继续吃 tokens.css 的 --dc-fs-* 放大，两层叠加后阅读舒适。 */
+:root[data-text-size="large"] { zoom: 1.12; }
+@media (max-width: 768px) {
+  :root[data-text-size="large"] { zoom: 1.08; }
+}

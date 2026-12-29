@@ -104,7 +104,7 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
           <a href="/">首页</a><span aria-hidden="true">/</span><a href="/topics/">主题探索包</a><span aria-hidden="true">/</span><span>{{ current.title }}</span>
         </nav>
         <header class="topics-head">
-          <span class="eyebrow"><span class="dot"></span>主题探索包 · {{ current.stage }}</span>
+          <span class="dc-kicker">主题探索包 · {{ current.stage }}</span>
           <h1>{{ current.title }}</h1>
           <p class="topics-sub">{{ current.subtitle }}</p>
           <p class="topics-goal">{{ current.goal }}</p>
@@ -224,7 +224,7 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
 
       <template v-else>
         <header class="topics-head">
-          <span class="eyebrow"><span class="dot"></span>主题探索包 · 24 个主题</span>
+          <span class="dc-kicker">主题探索包 · 24 个主题</span>
           <h1>十五分钟，玩透一个主题</h1>
           <p class="topics-sub">每个主题给一条六步逛法、六条站内链接和三个小挑战。挑一个感兴趣的就出发。</p>
         </header>
@@ -273,7 +273,7 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
 .topics-sub{font-size:1.08rem;opacity:.86;margin:0 0 8px}
 .topics-goal{opacity:.85;line-height:1.8}
 .topics-art{margin:0 0 22px}
-.topics-art-frame{position:relative;width:100%;aspect-ratio:16/7;max-height:440px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--gold) 10%,var(--card)),var(--card));box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 8%,transparent)}
+.topics-art-frame{position:relative;width:100%;aspect-ratio:16/7;max-height:440px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--gold) 12%,var(--card-hi)),var(--card-lo));box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 8%,transparent)}
 .topics-art-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 45%}
 .topics-art.is-contain .topics-art-frame img{object-fit:contain;padding:10px 0}
 .topics-art figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:8px;padding:0 2px;font-size:.82rem;line-height:1.6;color:var(--ink-soft);opacity:.85}
@@ -281,7 +281,7 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
 .topics-art figcaption span{opacity:.8}
 .topics-page h2{font-family:var(--round);font-weight:400;font-size:1.5rem;margin:28px 0 8px}
 .topics-steps-tip{font-size:.9rem;opacity:.76;line-height:1.7;margin:0 0 12px}
-.topics-progress,.topics-dash,.topics-done-box{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card-grad);margin-bottom:18px}
+.topics-progress,.topics-dash,.topics-done-box{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-grad);margin-bottom:18px}
 .topics-progress-copy b,.topics-dash-top b,.topics-done-box b{display:block;font-family:var(--round);font-weight:400;font-size:1.22rem;margin:4px 0}
 .topics-progress-copy p,.topics-dash p,.topics-done-box p{font-size:.9rem;line-height:1.7;opacity:.8;margin:0}
 .topics-progress-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:190px}
@@ -291,7 +291,7 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
 .topics-start,.topics-check,.quiz-reveal,.quiz-option,.topics-clear,.quiz-retry{min-height:44px;cursor:pointer;font-family:inherit}
 .topics-done-tag{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--celadon);color:var(--on-accent);font-family:var(--round);font-size:.9rem}
 .topics-steps{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:14px}
-.topics-steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card-grad);transition:border-color .2s}
+.topics-steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-grad);transition:border-color .2s}
 .topics-steps li.is-done{border-color:color-mix(in srgb,var(--celadon) 60%,var(--line));box-shadow:inset 3px 0 0 var(--celadon)}
 .topics-no{font-family:var(--round);font-weight:700;font-size:1.1rem;color:var(--cinnabar)}
 .topics-steps li.is-done .topics-no{color:var(--celadon)}
@@ -306,15 +306,15 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
 .topics-done-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none}
 .topics-done-copy{flex:1}
 .topics-trails ul{list-style:none;padding:0;margin:12px 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.topics-trails a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card-grad);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.topics-trails a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-grad);color:var(--ink);text-decoration:none;transition:border-color .2s}
 .topics-trails a:hover{border-color:var(--cinnabar)}
-.topics-trail-tag{font-family:var(--round);font-size:.75rem;letter-spacing:.08em;color:var(--cinnabar-deep)}
+.topics-trail-tag{font-family:var(--round);font-size:13px;letter-spacing:.08em;color:var(--cinnabar-deep)}
 .topics-trails b{font-family:var(--round);font-weight:400;font-size:1.08rem}
 .topics-trails p{font-size:.9rem;line-height:1.65;opacity:.82;margin:0}
 .topics-trails em{font-style:normal;font-size:.86rem;color:var(--cinnabar);margin-top:6px}
 .topics-no-trails{font-size:.92rem;line-height:1.8;opacity:.82;margin:0 0 20px}
 .topics-quiz{display:grid;gap:10px}
-.quiz-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card-grad)}
+.quiz-card{border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;background:var(--card-grad)}
 .quiz-q{display:flex;gap:10px;align-items:baseline}
 .quiz-q span{font-family:var(--round);color:var(--cinnabar);flex:none}
 .quiz-q b{font-weight:600;line-height:1.7}
@@ -323,7 +323,7 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
 .quiz-reveal[aria-expanded="true"]{background:var(--cinnabar);border-color:var(--cinnabar);color:var(--on-accent)}
 .quiz-answer{margin:10px 0 2px;line-height:1.75;padding-top:10px;border-top:1px dashed var(--line)}
 .quiz-options{display:grid;gap:8px;margin-top:12px}
-.quiz-option{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-hi);color:var(--ink);text-align:left;font-size:.96rem;transition:border-color .2s,background .2s}
+.quiz-option{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-hi);color:var(--ink);text-align:left;font-size:.96rem;transition:border-color .2s,background .2s}
 .quiz-option span{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--ink) 10%,transparent);font-family:var(--round);font-size:.8rem}
 .quiz-option:hover{border-color:var(--cinnabar)}
 .quiz-option.is-picked{border-color:var(--ink-soft)}
@@ -336,29 +336,29 @@ const storyAction = computed(() => (current.value?.trails?.length ? '去故事�
 .topics-others ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .topics-others a{display:inline-flex;align-items:center;min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none}
 .topics-others a:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
-.topics-others small{font-size:.78rem;opacity:.7;margin-left:2px}
+.topics-others small{font-size:13px;opacity:.7;margin-left:2px}
 .topics-dash{display:block}
 .topics-dash-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
 .topics-clear{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi);color:var(--ink-soft);font-size:.84rem;flex:none}
 .topics-clear:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
 .topics-recent{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px}
-.topics-recent a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-hi);text-decoration:none;color:inherit;font-size:.88rem}
+.topics-recent a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-hi);text-decoration:none;color:inherit;font-size:.88rem}
 .topics-recent a:hover{border-color:var(--cinnabar)}
 .topics-recent b{font-family:var(--round);font-weight:400}
 .topics-recent span{opacity:.75;font-size:.8rem}
 .topics-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.topics-grid a{display:flex;flex-direction:column;gap:0;height:100%;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card-grad);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.topics-grid a{display:flex;flex-direction:column;gap:0;height:100%;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-grad);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
 .topics-grid a:hover{border-color:var(--cinnabar);transform:translateY(-2px)}
 .topics-grid a.is-started{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
 .topics-grid a.is-complete{border-color:var(--celadon);box-shadow:inset 0 2px 0 var(--celadon)}
 .topics-grid strong{font-size:1.08rem}
-.topics-thumb{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--gold) 10%,var(--card)),var(--card));border-bottom:1px solid var(--line)}
+.topics-thumb{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--gold) 12%,var(--card-hi)),var(--card-lo));border-bottom:1px solid var(--line)}
 .topics-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;transition:transform .35s}
 .topics-grid a:hover .topics-thumb img{transform:scale(1.03)}
 .topics-thumb.is-contain img{object-fit:contain;padding:6px 0}
 .topics-card-body{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px 16px 16px}
 .topics-card-body>span{font-size:.9rem;opacity:.82;line-height:1.6}
-.topics-grid em{font-style:normal;font-size:.8rem;opacity:.68;margin-top:auto}
+.topics-grid em{font-style:normal;font-size:13px;opacity:.68;margin-top:auto}
 .topics-grid em i{font-style:normal;color:var(--cinnabar)}
 @media (max-width:640px){
   .topics-progress,.topics-done-box{flex-direction:column;align-items:flex-start}

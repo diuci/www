@@ -1,12 +1,12 @@
 /* diuci-core 1.9 · 阅读舒适度组件（与 diuci.reader.v1 配套，亮/暗/打印/减少动效通用） */
-.dc-reader-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;margin:0 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-hi,var(--surface));font-size:13px}
+.dc-reader-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;margin:0 0 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-hi,var(--surface));font-size:13px}
 .dc-reader-bar[hidden]{display:none}
 .dc-reader-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.dc-reader-label{font-size:12px;color:var(--ink-faint,var(--ink-soft));margin-right:2px}
-.dc-reader-btn{min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi,var(--surface));color:var(--ink);font-size:13px;cursor:pointer;line-height:1.2}
+.dc-reader-label{font-size:13px;color:var(--ink-faint,var(--ink-soft));margin-right:2px}
+.dc-reader-btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface-hi,var(--surface));color:var(--ink);font-size:13px;cursor:pointer;line-height:1.2}
 .dc-reader-btn:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
-.dc-reader-btn[aria-pressed="true"]{background:var(--cinnabar);border-color:var(--cinnabar);color:var(--on-accent,#fff)}
-.dc-reader-btn:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+.dc-reader-btn[aria-pressed="true"]{background:var(--cinnabar);border-color:var(--cinnabar);color:var(--on-accent)}
+.dc-reader-btn:focus-visible{outline:3px solid var(--cinnabar);outline-offset:2px;border-radius:999px}
 [data-dc-reader-root][data-dc-reader-size="std"]{--dc-reader-size:1.04em}
 [data-dc-reader-root][data-dc-reader-size="lg"]{--dc-reader-size:1.2em}
 [data-dc-reader-root][data-dc-reader-size="xl"]{--dc-reader-size:1.36em}

@@ -46,6 +46,14 @@
   --dc-g-dong-wash:rgba(63,110,94,.12);
   --dc-g-wan:#3c5a78;
   --dc-g-wan-wash:rgba(60,90,120,.12);
+  /* ── 每日主题强调色（v2.3）：主站「今天玩什么」七日轮换；亮暗各一套，在纸色/卡片底上均 ≥4.5:1 ── */
+  --dc-day-1:#2c6657;
+  --dc-day-2:#42662f;
+  --dc-day-3:#a33522;
+  --dc-day-4:#7a5414;
+  --dc-day-5:#355475;
+  --dc-day-6:#8f4f1e;
+  --dc-day-7:#525866;
   /* ── 游乐园点色：只用于贴纸、徽章、插画和装饰条，不用于正文文字 ── */
   --sun:#f0a81c;
   --mint:#57b394;
@@ -53,7 +61,8 @@
   --peach:#ef8a63;
   --grape:#9377c9;
   --berry:#d9648a;
-  /* ── 阴影与描边 ── */
+  /* ── 阴影与描边（--dc-shadow-rgb 供 color-mix/rgb(... / a) 拼阴影，暗色翻成纯黑） ── */
+  --dc-shadow-rgb:36 31 26;
   --shadow:0 2px 0 rgba(36,31,26,.05), 0 12px 28px -16px rgba(36,31,26,.24);
   --dc-shadow-pop:0 4px 0 var(--line), 0 18px 32px -20px rgba(36,31,26,.32);
   --dc-ring:0 0 0 3px var(--wash-2);
@@ -132,12 +141,20 @@ html.dark{
   --dc-g-dong-wash:rgba(127,174,156,.16);
   --dc-g-wan:#7d9dc0;
   --dc-g-wan-wash:rgba(125,157,192,.16);
+  --dc-day-1:#72bca8;
+  --dc-day-2:#9cc47f;
+  --dc-day-3:#f08a6e;
+  --dc-day-4:#e0b567;
+  --dc-day-5:#93b6dc;
+  --dc-day-6:#e9a271;
+  --dc-day-7:#b0b4c0;
   --sun:#f4b942;
   --mint:#7cc7ae;
   --sky:#7fb6e0;
   --peach:#f29a78;
   --grape:#b39ae0;
   --berry:#e58aa6;
+  --dc-shadow-rgb:0 0 0;
   --shadow:0 2px 0 rgba(0,0,0,.2), 0 14px 36px -14px rgba(0,0,0,.6);
   --dc-shadow-pop:0 4px 0 var(--line), 0 18px 36px -18px rgba(0,0,0,.7);
   --card-hi:#2b2519;
@@ -206,12 +223,20 @@ html.dark{
     --dc-g-dong-wash:rgba(127,174,156,.16);
     --dc-g-wan:#7d9dc0;
     --dc-g-wan-wash:rgba(125,157,192,.16);
+    --dc-day-1:#72bca8;
+    --dc-day-2:#9cc47f;
+    --dc-day-3:#f08a6e;
+    --dc-day-4:#e0b567;
+    --dc-day-5:#93b6dc;
+    --dc-day-6:#e9a271;
+    --dc-day-7:#b0b4c0;
     --sun:#f4b942;
     --mint:#7cc7ae;
     --sky:#7fb6e0;
     --peach:#f29a78;
     --grape:#b39ae0;
     --berry:#e58aa6;
+    --dc-shadow-rgb:0 0 0;
     --shadow:0 2px 0 rgba(0,0,0,.2), 0 14px 36px -14px rgba(0,0,0,.6);
     --dc-shadow-pop:0 4px 0 var(--line), 0 18px 36px -18px rgba(0,0,0,.7);
     --card-hi:#2b2519;

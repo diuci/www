@@ -218,7 +218,7 @@ export function renderNotFoundPage({
     <input id="dcNotFoundQ" type="search" name="q" placeholder="搜一首诗、一句好词、一个字谜…" autocomplete="off">
     <button class="dc-button" type="submit">全站搜索</button>
   </form>
-  <div class="dc-not-found-links"><a class="dc-button" href="${escapeHtml(home)}">回${escapeHtml(site.label)}首页</a>${links}</div>
+  <div class="dc-not-found-links"><a class="dc-button" href="${escapeHtml(home)}">${currentSite === 'home' ? '回首页' : `回${escapeHtml(site.label)}首页`}</a>${links}</div>
   <div class="dc-not-found-group" aria-label="四个方向入口"><h2>四个方向，随便逛逛</h2><div class="dc-not-found-links">${pillars}</div></div>
   <div class="dc-not-found-group" aria-label="推荐去处"><h2>不知道去哪？先试这三个</h2><div class="dc-not-found-links">${recs}</div></div>
 </section>`
