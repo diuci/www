@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import dailyRaw from './daily.json'
+import exploreTrailsRaw from './explore-trails.json'
 import { composeDay, beijingDateKey, dowFromKey, themeByDow } from './daily.mjs'
 
 const dailyData: any = dailyRaw
@@ -22,7 +23,8 @@ const sampleDays = computed(() => dailyData.pools.themes.map((t: any) => {
   return { theme: t, sample: composeDay(dailyData, key) }
 }))
 const lines = computed(() => dailyData.pools.lines)
-const trails = computed(() => dailyData.pools.trails)
+const trails = computed(() => exploreTrailsRaw)
+const stepUrl = (slug: string) => `https://ciju.diuci.com/gushi/${slug}/`
 const terms = computed(() => dailyData.pools.terms)
 const weekdayText = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 
@@ -89,9 +91,9 @@ const timeRoutes = [
 <template>
   <header class="explore-hero">
     <div class="wrap">
-      <span class="dc-kicker">探索中心：从任意一个入口</span>
-      <h1>不知道读什么、玩什么？<br><span class="accent">从这儿挑一个入口。</span></h1>
-      <p class="hero-sub">每天六张小纸条，一周七个主题日，还有五条故事线和七条故事馆路线。</p>
+      <span class="dc-kicker">探索中心</span>
+      <h1>按日、按周、按线找内容</h1>
+      <p class="hero-sub">每天六张小纸条，一周七个主题日，加五条故事线和七条故事馆路线。</p>
       <div class="hero-btns">
         <a class="btn btn-p" href="/#today">回首页看今天的六张小纸条 <span>→</span></a>
         <a class="btn btn-s" href="/topics/">24 个主题探索包</a>
@@ -250,8 +252,8 @@ const timeRoutes = [
     <section class="sec" id="routes">
       <div class="wrap">
         <div class="section-heading split-heading">
-          <div><span class="sec-k">七 条 故 事 馆 路 线</span><h2>一站一站，<br>把故事读成串</h2></div>
-          <p>首页每天轮换一条路线；七条都可以随时从头走，也可以从上次读过的地方接着来。</p>
+          <div><span class="sec-k">故 事 馆 阅 读 路 线</span><h2>一站一站，<br>把故事读成串</h2></div>
+          <p>共 {{ trails.length }} 条路线：首页每天轮换一条，其余也都可以随时从头走，或从上次读过的地方接着来。</p>
         </div>
         <div class="explore-routes">
           <article v-for="t in trails" :key="t.id" class="explore-route-card">
@@ -262,7 +264,7 @@ const timeRoutes = [
               <small>共 {{ t.steps.length }} 站 · 约 {{ t.mins }} 分钟</small>
             </header>
             <ol class="route-steps">
-              <li v-for="(st, i) in t.steps" :key="st.slug"><a :href="st.url"><span>{{ (Number(i) + 1) }}</span><b>{{ st.title }}</b><small>{{ st.kind }} · 约 {{ st.min }} 分钟</small></a></li>
+              <li v-for="(st, i) in t.steps" :key="st.slug"><a :href="stepUrl(st.slug)"><span>{{ (Number(i) + 1) }}</span><b>{{ st.title }}</b><small>{{ st.kind }} · 约 {{ st.min }} 分钟</small></a></li>
             </ol>
             <a class="text-link" :href="t.url">打开这条路线 →</a>
           </article>

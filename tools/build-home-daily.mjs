@@ -29,9 +29,9 @@ const figuresById = new Map(gushi.figures.map(f => [f.id, f]))
 const worksById = new Map(gushi.works.map(w => [w.id, w]))
 
 const stories = gushi.stories.map(s => ({
-  slug: s.slug, title: s.title, hook: clip(s.hook, 76), kind: s.kind, era: s.era, min: s.readingMinutes,
+  slug: s.slug, title: s.title, hook: clip(s.hook, 36), kind: s.kind, era: s.era, min: s.readingMinutes,
   age: s.ageRange, url: `${C}/gushi/${s.slug}/`,
-  cy: (s.chengyu || []).filter(c => c.wordId).map(c => ({ w: c.word, id: c.wordId, py: c.pinyin || '', note: clip(c.note, 70), role: c.role, url: `${C}/chengyu/${c.wordId}/` })),
+  cy: (s.chengyu || []).filter(c => c.wordId).map(c => ({ w: c.word, id: c.wordId, py: c.pinyin || '', note: clip(c.note, 26), role: c.role, url: `${C}/chengyu/${c.wordId}/` })),
   jiagu: (s.jiaguCharIds || []).map(id => oracleRaw.find(o => o.charId === id)).filter(Boolean).map(o => ({ c: o.char, id: o.charId, o: clip(o.oracle, 48), title: o.title, url: `${J}/stories/${o.charId}/` })),
   figures: (s.figureIds || []).map(id => figuresById.get(id)).filter(f => f && f.storyCount >= gushi.pageThreshold).map(f => ({ id: f.id, name: f.name, url: `${C}/gushi/renwu/${f.id}/` })),
   works: (s.workIds || []).map(id => worksById.get(id)).filter(w => w && w.storyCount >= gushi.pageThreshold).map(w => ({ id: w.id, title: w.title, url: `${C}/gushi/shu/${w.id}/` })),
@@ -50,10 +50,11 @@ const riddleList = riddlesRaw.map(r => {
   return { t: r.title, ty: r.type || '字谜', df: r.difficulty || 1, url: `${Z}/book/riddles/${route}` }
 })
 const glyphList = oracleRaw.map(s => ({ c: s.char, id: s.charId, o: clip(s.oracle, 48), title: s.title, url: `${J}/stories/${s.charId}/` }))
-const idioms = chengyuRaw.filter(x => x.id && x.word).map(x => ({ w: x.word, py: x.pinyin || '', s: clip(x.story, 76), url: `${C}/chengyu/${x.id}/` }))
+const idioms = chengyuRaw.filter(x => x.id && x.word).map(x => ({ w: x.word, py: x.pinyin || '', s: clip(x.story, 36), url: `${C}/chengyu/${x.id}/` }))
 
 const games = [
   { id: 'feihua', label: '飞花令', text: '60 秒内接出含令字的诗句', url: `${PL}/feihua/` },
+  { id: 'leitai', label: '知识擂台', text: '故事馆题库：每日五题或十题挑战', url: 'https://leitai.diuci.com/' },
   { id: 'chengyu', label: '成语接龙', text: '首尾相接，把成语串成一条龙', url: `${PL}/chengyu/` },
   { id: 'xiehouyu', label: '歇后语配对', text: '前半句配后半句，看看谁更懂俏皮话', url: `${PL}/xiehouyu/` },
   { id: 'duilian', label: '对联拼配', text: '把上下联拼回工整的一副', url: `${PL}/duilian/` },
@@ -65,13 +66,23 @@ const games = [
   { id: 'zimi', label: '猜字谜', text: '每日一谜，先猜再看答案', url: `${Z}/` },
 ]
 
-const trails = gushi.trails.map(t => ({
-  id: t.id, title: t.title, sub: t.subtitle, intro: clip(t.intro, 96), url: `${C}/gushi/lu/${t.id}/`,
+// 路线步骤只存故事 slug，标题/链接由客户端按 slug 还原；首页路线条只需要 title/sub/mins，避免每日包随路线库增长而膨胀。
+// 路线库超过一年天数后，每日包均匀抽取 366 条覆盖全年，避免随路线库增长无限膨胀；探索中心另用完整路线清单，站内不丢任何路线。
+const trailBase = gushi.trails.map(t => ({
+  id: t.id, title: t.title, sub: clip(t.subtitle, 6),
   mins: t.stepsResolved.reduce((n, st) => n + (gushiBySlug.get(st.slug)?.readingMinutes || 0), 0),
+  steps: t.stepsResolved.map(st => st.slug),
+  url: `${C}/gushi/lu/${t.id}/`,
+}))
+const trails = pickEven(trailBase, 366)
+const exploreTrails = gushi.trails.map(t => ({
+  id: t.id, title: t.title, sub: clip(t.subtitle, 6),
+  mins: t.stepsResolved.reduce((n, st) => n + (gushiBySlug.get(st.slug)?.readingMinutes || 0), 0),
+  url: `${C}/gushi/lu/${t.id}/`,
   steps: t.stepsResolved.map(st => {
     const s = gushiBySlug.get(st.slug)
-    return s ? { slug: s.slug, title: s.title, hook: clip(s.hook, 52), kind: s.kind, era: s.era, min: s.readingMinutes, url: `${C}/gushi/${s.slug}/` } : null
-  }).filter(Boolean),
+    return { slug: st.slug, title: s?.title || st.title || st.slug, kind: s?.kind || st.kind || '', min: s?.readingMinutes || 0 }
+  }),
 }))
 
 const TERM_DATES = [
@@ -141,10 +152,10 @@ const fallbackStory = stories.find(s => s.slug === 'mao-sui-zi-jian') || stories
 const fallbackGlyph = glyphList.find(g => g.id === 'ri') || glyphList[0]
 const out = {
   version: '1.0.0',
-  pointers: { poems: { n: 120, a: 37, b: 3 }, quotes: { n: 100, a: 31, b: 7 }, riddles: { n: 120, a: 17, b: 11 }, glyphs: { n: 60, a: 13, b: 5 }, idioms: { n: 80, a: 29, b: 13 }, stories: { n: 36, a: 7, b: 2 } },
+  pointers: { poems: { n: 100, a: 37, b: 3 }, quotes: { n: 100, a: 31, b: 7 }, riddles: { n: 120, a: 17, b: 11 }, glyphs: { n: 60, a: 13, b: 5 }, idioms: { n: 80, a: 29, b: 13 }, stories: { n: 36, a: 7, b: 2 } },
   pools: {
-    stories,
-    poems: pickEven(poemList, 120),
+    stories: pickEven(stories, 36),
+    poems: pickEven(poemList, 100),
     quotes: pickEven(quotes, 100),
     riddles: pickEven(riddleList, 120),
     glyphs: pickEven(glyphList, 60),
@@ -165,5 +176,7 @@ const out = {
   stats: today.stats || {},
 }
 fs.writeFileSync(path.join(ROOT, 'src', 'daily.json'), JSON.stringify(out) + '\n')
+fs.writeFileSync(path.join(ROOT, 'src', 'explore-trails.json'), JSON.stringify(exploreTrails) + '\n')
 const bytes = fs.statSync(path.join(ROOT, 'src', 'daily.json')).size
-console.log(`[daily] pools: 故事 ${stories.length} / 诗 ${out.pools.poems.length} / 句 ${out.pools.quotes.length} / 谜 ${out.pools.riddles.length} / 字 ${out.pools.glyphs.length} / 成语 ${out.pools.idioms.length} / 路线 ${trails.length} / 主题线 ${lines.length} / 原始 ${(bytes / 1024).toFixed(1)}KB`)
+console.log(`[daily] pools: 故事 ${out.pools.stories.length} / 诗 ${out.pools.poems.length} / 句 ${out.pools.quotes.length} / 谜 ${out.pools.riddles.length} / 字 ${out.pools.glyphs.length} / 成语 ${out.pools.idioms.length} / 路线 ${trails.length} / 主题线 ${lines.length} / 原始 ${(bytes / 1024).toFixed(1)}KB`)
+

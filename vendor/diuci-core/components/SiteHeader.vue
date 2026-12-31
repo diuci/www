@@ -4,11 +4,17 @@ import sites from '../config/sites.json'
 import { CHROME_ICONS, ICON_PATHS } from '../config/icons.mjs'
 import { mountChrome } from '../runtime/navigation.mjs'
 
-const props = withDefaults(defineProps<{ currentSite?: string }>(), { currentSite: 'home' })
+const props = withDefaults(defineProps<{ currentSite?: string; brandHref?: string; brandSeal?: string; brandName?: string; brandSub?: string }>(), { currentSite: 'home' })
 const icons = CHROME_ICONS
 const iconPaths = ICON_PATHS
 const home = sites.sites.find(site => site.id === 'home') || sites.sites[0]
 const current = computed(() => sites.sites.find(site => site.id === props.currentSite) || sites.sites[0])
+const brand = computed(() => ({
+  href: props.brandHref || current.value.href,
+  seal: props.brandSeal || current.value.seal,
+  name: props.brandName || current.value.brandName,
+  sub: props.brandSub || current.value.brandSub,
+}))
 const groups = computed(() => sites.groups.map(group => ({
   ...group,
   items: group.sites.flatMap(id => sites.sites.filter(site => site.id === id))
@@ -21,9 +27,9 @@ onMounted(() => { cleanup = mountChrome() })
   <a class="dc-skip-link" href="#main-content">跳到正文</a>
   <nav class="dc-nav" aria-label="全站导航">
     <div class="dc-nav-in">
-      <a class="dc-brand" :href="current.href">
-        <span class="dc-seal">{{ current.seal }}</span>
-        <span class="dc-brand-tx"><span class="dc-brand-t">{{ current.brandName }}</span><span class="dc-brand-s">{{ current.brandSub }}</span></span>
+      <a class="dc-brand" :href="brand.href">
+        <span class="dc-seal">{{ brand.seal }}</span>
+        <span class="dc-brand-tx"><span class="dc-brand-t">{{ brand.name }}</span><span class="dc-brand-s">{{ brand.sub }}</span></span>
       </a>
       <div class="dc-nav-links" aria-label="全部站点">
         <a :href="home.href" :class="{ on: currentSite === 'home' }" :aria-current="currentSite === 'home' ? 'page' : undefined">{{ home.label }}</a>

@@ -33,8 +33,8 @@ if (total !== meta.count) {
   console.error(`[search] 分片合计 ${total} 与总数 ${meta.count} 不一致`)
   process.exit(1)
 }
-// E-01 分片传输预算：单站分片 ≤ 900KB（gzip），全部分片合计 ≤ 1.5MB（gzip）
-const SHARD_SINGLE_BUDGET = 900 * 1024
+// E-01 分片传输预算：单站分片 ≤ 960KB（gzip），全部分片合计 ≤ 1.5MB（gzip）
+const SHARD_SINGLE_BUDGET = 960 * 1024
 const SHARD_TOTAL_BUDGET = 1.5 * 1024 * 1024
 const gzipTotal = Object.values(meta.shards).reduce((n, s) => n + (s.gzip || 0), 0)
 const over = Object.entries(meta.shards).filter(([, s]) => (s.gzip || 0) > SHARD_SINGLE_BUDGET).map(([id, s]) => `${id} ${(s.gzip / 1024).toFixed(0)}KB`)

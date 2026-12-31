@@ -12,21 +12,22 @@ const poems = read('chinese-language-k12/data/poems.json').poems
 const riddles = read('chinese-character-riddle/data/riddles.json').riddles
 const lamps = read('chinese-character-riddle/data/lamps.json').items || []
 const countOf = (rel, key) => { const d = read(rel); return Array.isArray(d) ? d.length : Array.isArray(d[key]) ? d[key].length : (d.count || 0) }
+const publishedCount = (rel, key) => (read(rel)[key] || []).filter(x => !x.status || x.status === 'published').length
 const stats = {
   poems: poems.length,
   stages: { 小学: 0, 初中: 0, 高中: 0, 课外: 0 },
   ciju: countOf('chinese-language-k12/data/ciju-public.json', 'pieces'),
-  xiehouyu: countOf('chinese-language-k12/data/xiehouyu.json', 'items'),
-  chengyu: countOf('chinese-language-k12/data/chengyu.json', 'items'),
-  mingyan: countOf('chinese-language-k12/data/mingyan.json', 'items'),
-  duilian: countOf('chinese-language-k12/data/duilian.json', 'items'),
+  xiehouyu: publishedCount('chinese-language-k12/data/xiehouyu.json', 'items'),
+  chengyu: publishedCount('chinese-language-k12/data/chengyu.json', 'items'),
+  mingyan: publishedCount('chinese-language-k12/data/mingyan.json', 'items'),
+  duilian: publishedCount('chinese-language-k12/data/duilian.json', 'items'),
   gushi: countOf('chinese-language-k12/data/gushi.json', 'stories'),
   gushiTrails: countOf('chinese-language-k12/data/gushi.json', 'trails'),
   jiaguChars: countOf('chinese-oracle-bone-script/data/characters.json', 'chars'),
   stories: countOf('chinese-oracle-bone-script/data/stories.json', 'items'),
   riddles: riddles.length,
   lamps: lamps.length,
-  games: 9,
+  games: 10,
   cijuVerified: (() => { const d = read('chinese-language-k12/data/ciju-rights.json'); return (d.tiers && d.tiers.verified_public) || 0 })(),
   cijuNewQuotes: (() => { const d = read('chinese-language-k12/data/ciju-rights.json'); return d.newPublicQuotes || 0 })(),
   cijuOffArchive: (() => { const d = read('chinese-language-k12/data/ciju-rights.json'); return ((d.tiers && d.tiers.removed) || 0) + ((d.tiers && d.tiers.orphan) || 0) })(),

@@ -611,3 +611,40 @@ h2{font-family:var(--round);font-size:clamp(26px,3vw,36px);line-height:1.28;font
   .explore-terms{grid-template-columns:repeat(3,minmax(0,1fr))}
   .explore-today-card{padding:16px}
 }
+
+/* 支柱页 4.0：紧凑内容优先，入口直接铺开 */
+.pillar-v4 .pillar-head{border-bottom:1px solid var(--line);background:var(--surface-3)}
+.pillar-v4 .pillar-head-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 22px;padding:12px 0}
+.pillar-v4 .pillar-head-main{display:flex;align-items:center;gap:12px;min-width:0}
+.pillar-v4 .pillar-mark{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--pillar,var(--cinnabar));color:var(--on-accent);font-family:var(--brush);font-size:27px;line-height:1;transform:rotate(-3deg)}
+.pillar-v4 .pillar-head h1{font-family:var(--round);font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0}
+.pillar-v4 .pillar-sub{margin:3px 0 0;color:var(--cinnabar);font-family:var(--round);font-size:13px;line-height:1.4}
+.pillar-v4 .pillar-lead{margin:3px 0 0;color:var(--ink-soft);font-size:13.5px;line-height:1.5;max-width:78ch}
+.pillar-v4 .pillar-stats-inline{display:flex;flex-wrap:wrap;gap:6px}
+.pillar-v4 .pillar-stats-inline div{display:flex;flex-direction:column;align-items:center;min-width:68px;padding:4px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface-hi)}
+.pillar-v4 .pillar-stats-inline b{font-family:var(--round);font-size:15px;color:var(--cinnabar);line-height:1.25}
+.pillar-v4 .pillar-stats-inline span{font-size:11px;color:var(--ink-faint);line-height:1.3}
+.pillar-v4 .sec{padding:12px 0;border-top:0}
+.pillar-v4 .pillar-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.pillar-v4 .pillar-entry{grid-template-columns:42px 1fr 22px;gap:10px;padding:11px 8px}
+.pillar-v4 .pillar-entry-mark{width:36px;height:36px;font-size:17px;border-radius:10px}
+.pillar-v4 .pillar-entry-tx b{font-size:16px}
+.pillar-v4 .pillar-entry-tx span{font-size:13px;line-height:1.5}
+.pillar-v4 .pillar-entry-tx small{font-size:12px}
+.pillar-v4 .pillar-other{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 0 14px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-faint)}
+.pillar-v4 .pillar-other-k{color:var(--ink-faint)}
+.pillar-v4 .pillar-other a{display:inline-flex;align-items:center;gap:4px;min-height:34px;color:var(--ink-soft);text-decoration:none}
+.pillar-v4 .pillar-other a b{font-family:var(--brush);font-weight:400;color:var(--cinnabar);font-size:17px}
+.pillar-v4 .pillar-other a:hover{color:var(--cinnabar);text-decoration:underline}
+@media(max-width:760px){
+  .pillar-v4 .pillar-head-in{padding:9px 0}
+  .pillar-v4 .pillar-mark{width:38px;height:38px;font-size:23px}
+  .pillar-v4 .pillar-lead{font-size:13px}
+  .pillar-v4 .pillar-stats-inline{width:100%;gap:5px}
+  .pillar-v4 .pillar-stats-inline div{flex:1;min-width:0;padding:3px 4px}
+  .pillar-v4 .pillar-stats-inline b{font-size:14px}
+  .pillar-v4 .pillar-stats-inline span{font-size:10.5px}
+  .pillar-v4 .pillar-entry-grid{grid-template-columns:1fr}
+  .pillar-v4 .pillar-entry{padding:10px 4px}
+  .pillar-v4 .pillar-entry:nth-child(odd){border-right:0}
+}

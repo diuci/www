@@ -186,3 +186,71 @@
 @media (prefers-reduced-motion:reduce){
   .daily-note,.wish-tile,.wish-seal,.wish-go,.park-card,.park-go,.trail-strip,.dir-link{transition:none}
 }
+/* 首页 4.0：紧凑内容优先，去掉大横幅与空话标题 */
+.home-v4 .sec{padding:14px 0;scroll-margin-top:18px}
+.home-v4 .sec:first-of-type{border-top:0}
+.home-bar{border-bottom:1px solid var(--line);background:var(--surface-hi)}
+.home-bar-in{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:9px 0;font-size:13px;color:var(--ink-soft)}
+.home-bar .daily-badge{margin:0;padding:3px 10px;border-radius:999px;background:var(--day-accent);color:var(--on-accent);font-family:var(--round);font-size:13px;white-space:nowrap}
+.home-theme{font-family:var(--round);color:var(--cinnabar);font-size:14px}
+.home-term{color:var(--ink-faint);line-height:1.45}
+.home-random{margin-left:auto;color:var(--cinnabar);text-decoration:none;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+.home-random:hover{text-decoration:underline}
+.home-v4 .sec-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
+.home-v4 .sec-line h1,.home-v4 .sec-line h2{font-family:var(--round);font-size:var(--dc-fs-h2);line-height:1.2;margin:0}
+.home-v4 .sec-count{font-size:13px;color:var(--ink-faint)}
+.home-v4 .stage-bar{margin:0}
+.home-v4 .daily-notes-grid{gap:10px}
+.home-v4 .daily-note{min-height:142px;padding:12px 13px 10px;gap:4px;box-shadow:0 3px 0 var(--line);border-radius:var(--dc-card-radius)}
+.home-v4 .daily-note:hover{transform:translateY(-2px)}
+.home-v4 .note-tag{font-size:12px;letter-spacing:.08em}
+.home-v4 .note-title{font-size:19px;line-height:1.35}
+.home-v4 .note-quote .note-title{font-size:16px;line-height:1.45}
+.home-v4 .note-idiom .note-title{font-size:20px;line-height:1.25}
+.home-v4 .note-glyph .note-title{font-size:28px;line-height:1.05}
+.home-v4 .daily-note p{font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.home-v4 .note-meta{font-size:12px}
+.home-v4 .note-go{padding-top:5px;font-size:13px}
+.home-v4 .today-strips{margin-top:10px;gap:10px}
+.home-v4 .continue-strip{margin-bottom:0;padding:10px 12px;gap:10px}
+.home-v4 .continue-icon{width:34px;height:34px;font-size:16px}
+.home-v4 .continue-copy b{font-size:16px}
+.home-v4 .continue-copy p{font-size:12.5px!important;line-height:1.4!important}
+.home-v4 .trail-strip{padding:10px 12px}
+.home-v4 .trail-strip b{font-size:16px}
+.home-v4 .trail-strip-sub{font-size:12.5px}
+.home-v4 .wish-grid{gap:8px}
+.home-v4 .wish-tile{min-height:62px;padding:8px 10px;gap:8px;border-radius:var(--radius-sm);box-shadow:0 2px 0 var(--line)}
+.home-v4 .wish-seal{width:34px;height:34px;font-size:15px;border-radius:9px}
+.home-v4 .wish-tile b{font-size:15px}
+.home-v4 .wish-tile small{font-size:12px;line-height:1.35}
+.home-v4 .wish-more{margin-top:8px;font-size:13px!important}
+.home-v4 .park-grid{gap:8px}
+.home-v4 .park-card{min-height:78px;padding:9px 11px;gap:9px;border-radius:var(--radius-sm);box-shadow:0 2px 0 var(--line)}
+.home-v4 .park-seal{width:34px;height:34px;font-size:16px;border-radius:9px}
+.home-v4 .park-card b{font-size:15px}
+.home-v4 .park-line{font-size:12px;line-height:1.35}
+.home-v4 .park-card small{font-size:11.5px}
+.home-v4 .dir-row{margin-top:10px;padding-top:8px;gap:6px 8px}
+.home-v4 .dir-row-k{font-size:12.5px}
+.home-v4 .dir-link{padding:4px 8px;min-height:32px;font-size:12.5px}
+.home-v4 .about-section{padding:12px 0 16px}
+.home-v4 .about-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+.home-v4 .about-line p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-faint);max-width:none}
+.home-v4 .about-links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+@media(max-width:640px){
+  .home-bar-in{padding:7px 0;gap:4px 10px;font-size:12px}
+  .home-term{flex-basis:100%;order:5;font-size:12px}
+  .home-v4 .daily-notes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .home-v4 .daily-note{min-height:0;padding:10px 10px 8px}
+  .home-v4 .note-title{font-size:17px}
+  .home-v4 .note-glyph .note-title{font-size:25px}
+  .home-v4 .daily-note p{-webkit-line-clamp:2;font-size:12.5px}
+  .home-v4 .note-meta{display:none}
+  .home-v4 .continue-strip{grid-template-columns:auto 1fr;padding:8px 10px}
+  .home-v4 .continue-actions{grid-column:1 / -1;gap:6px}
+  .home-v4 .wish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-v4 .park-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .home-v4 .park-line{display:none}
+  .home-v4 .park-card{min-height:64px;padding:8px 9px}
+}

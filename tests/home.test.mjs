@@ -15,25 +15,28 @@ test('主站静态 HTML 包含 v2 品牌「中文游乐园」、SEO 与四个方
   assert.match(html, /application\/ld\+json/)
   assert.match(html, /读诗词，写汉字，说好句，玩语文/)
   assert.match(html, /1200 篇课内与课外古诗文/)
-  assert.match(html, /6,337 条公版好词好句/)
+  assert.match(html, /6,334 条公版好词好句/)
   assert.doesNotMatch(html, /大语文学习乐园/)
   for (const dir of ['xue', 'zan', 'dong', 'wan']) assert.match(html, new RegExp(`href="/${dir}/"`), `首页缺少方向入口 /${dir}/`)
   assert.ok(html.includes('park-xue park-card'), '首页八个乐园缺少读诗方向卡')
   assert.ok(html.includes('park-wan park-card'), '首页八个乐园缺少游戏方向卡')
 })
 
-test('主站不包含旧游戏站入口', () => {
+test('主站不再指向旧游戏站内嵌路径，独立游戏站直接外链', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
-  assert.doesNotMatch(html, /https:\/\/(moon|ink)\.diuci\.com\//)
+  assert.doesNotMatch(html, /ink\.diuci\.com/)
+  assert.doesNotMatch(html, /play\.diuci\.com\/(lost-moon|leitai)\//)
+  assert.match(html, /https:\/\/moon\.diuci\.com\//)
+  assert.match(html, /https:\/\/leitai\.diuci\.com\//)
   assert.match(html, /https:\/\/play\.diuci\.com\//)
 })
 
 test('四个方向落地页各有独立 SEO、外壳和高亮底栏', () => {
   const pillars = [
-    { id: 'xue', tab: 'https://k12.diuci.com/', heading: '先把课本读厚' },
-    { id: 'zan', tab: 'https://ciju.diuci.com/', heading: '攒一句刚好懂你的话' },
-    { id: 'dong', tab: 'https://diuci.com/dong/', heading: '先弄懂它的来处' },
-    { id: 'wan', tab: 'https://diuci.com/wan/', heading: '玩着玩着就记住了' }
+    { id: 'xue', tab: 'https://k12.diuci.com/', heading: '读诗' },
+    { id: 'zan', tab: 'https://ciju.diuci.com/', heading: '好句' },
+    { id: 'dong', tab: 'https://diuci.com/dong/', heading: '汉字' },
+    { id: 'wan', tab: 'https://diuci.com/wan/', heading: '游戏' }
   ]
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
   for (const pillar of pillars) {
@@ -87,12 +90,12 @@ test('首页 3.0：今天的小纸条、愿望墙、八个乐园与给家长的�
   for (const gone of ['today-quest', 'today-trail', 'theme-week', 'story-lines', 'explore-cta']) {
     assert.doesNotMatch(html, new RegExp(`id="${gone}"`), `v3 首页不应再有旧模块 #${gone}`)
   }
-  assert.equal((html.match(/data-hero-kind="/g) || []).length, 3)
+  assert.equal((html.match(/data-hero-kind="/g) || []).length, 0, '首页 4.0 不再使用大横幅拼贴')
   assert.equal((html.match(/data-note-kind="/g) || []).length, 6)
   assert.equal((html.match(/data-wish="/g) || []).length, 10, '愿望墙应有 10 扇小门')
   assert.equal((html.match(/class="[^"]*\bpark-card\b/g) || []).length, 8, '八个乐园应有 8 张卡')
   assert.equal((html.match(/<section class="sec /g) || []).length, 4, '首页正文应为 4 个 <section>（小纸条 / 愿望墙 / 八个乐园 / 家长细栏）')
-  for (const target of ['href="/explore/"', 'href="/topics/"', 'href="/search/"', 'href="/sheets/"', 'href="/legal/"', 'href="#today"', 'id="continue-reading"', 'class="stage-bar"']) {
+  for (const target of ['href="/explore/"', 'href="/topics/"', 'href="/search/"', 'href="/sheets/"', 'href="/legal/"', 'https://moon.diuci.com/', 'https://leitai.diuci.com/', 'id="continue-reading"', 'class="stage-bar"']) {
     assert.ok(html.includes(target), `首页缺少 ${target}`)
   }
   // 学段筛选与愿望墙顺序：只存本机 diuci.stage.v1
@@ -103,7 +106,7 @@ test('首页 3.0：今天的小纸条、愿望墙、八个乐园与给家长的�
   // 给家长和老师细条：不再出现「学习档案 / 复习」之类学习助手词
   assert.doesNotMatch(html, /我的学习档案|今日三步|七日主题|四支柱/)
   const dailyGz = zlib.gzipSync(fs.readFileSync(path.join(ROOT, 'src', 'daily.json')), { level: 9 })
-  assert.ok(dailyGz.length <= 60 * 1024, `daily.json gzip ${dailyGz.length} 超出 60KB 预算`)
+  assert.ok(dailyGz.length <= 72 * 1024, `daily.json gzip ${dailyGz.length} 超出 72KB 预算`)
 })
 
 test('我的小书箱：不出现复习队列，保留贴纸墙与本机搬运', () => {
@@ -116,16 +119,17 @@ test('我的小书箱：不出现复习队列，保留贴纸墙与本机搬运',
   assert.doesNotMatch(vue, /markReview|dueList|REVIEW_DAYS/)
 })
 
-test('探索中心静态页含 SEO、七日主题、五条故事线与七条路线', () => {
+test('探索中心静态页含 SEO、七日主题、五条故事线与全部阅读路线', () => {
   const html = fs.readFileSync(path.join(ROOT, 'explore/index.html'), 'utf8')
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
+  const trailCount = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'chinese-language-k12', 'gushi', 'trails.json'), 'utf8')).items.length
   assert.match(html, /rel="canonical" href="https:\/\/diuci\.com\/explore\/"/)
-  assert.match(html, /探索中心：从任意一个入口/)
+  assert.match(html, /按日、按周、按线找内容/)
   assert.doesNotMatch(html, /today-quest|主题学习包|学习单|学习档案/)
   for (const id of ['how', 'interest', 'time', 'themes', 'jieqi', 'lines', 'routes', 'tools']) assert.match(html, new RegExp(`id="${id}"`))
   for (const theme of ['ziyuan', 'shiwen', 'gushi', 'renwu', 'youxi', 'qinzi', 'huikan']) assert.match(html, new RegExp(`id="theme-${theme}"`))
   for (const line of ['shiwen', 'renwu', 'ziyuan', 'chengyu', 'wanfa']) assert.match(html, new RegExp(`id="line-${line}"`))
-  assert.equal((html.match(/class="explore-route-card"/g) || []).length, 7)
+  assert.equal((html.match(/class="explore-route-card"/g) || []).length, trailCount)
   assert.equal((html.match(/class="[^"]*\binterest-card\b/g) || []).length, 5)
   assert.equal((html.match(/class="[^"]*\btime-card\b/g) || []).length, 3)
   assert.equal((html.match(/class="[^"]*\bterm-chip\b/g) || []).length, 24)

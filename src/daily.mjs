@@ -106,6 +106,15 @@ function makeQuest(daily, story, idx) {
   return { title: `今天的三步小路线：${story.title}`, totalMinutes: steps.reduce((n, s) => n + s.minutes, 0), steps }
 }
 
+const withStepUrls = (trail) => ({
+  ...trail,
+  url: trail.url || `https://ciju.diuci.com/gushi/lu/${trail.id}/`,
+  steps: (trail.steps || []).map(s => {
+    const slug = typeof s === 'string' ? s : s.slug
+    return { ...(typeof s === 'string' ? { slug } : s), url: (typeof s === 'object' && s.url) || `https://ciju.diuci.com/gushi/${slug}/` }
+  }),
+})
+
 export function composeDay(daily, key) {
   const idx = dayIndexFromKey(key)
   const dow = dowFromKey(key)
@@ -131,7 +140,7 @@ export function composeDay(daily, key) {
       { kind: 'glyph', label: '今日甲骨', title: glyph.c, text: glyph.o, meta: '画甲骨 · 字源故事', url: glyph.url, action: '看字源故事' },
     ],
     quest: makeQuest(daily, story, idx),
-    story, trail: { ...trail, no: (idx % pools.trails.length) + 1 },
+    story, trail: withStepUrls({ ...trail, no: (idx % pools.trails.length) + 1 }),
     notes: [
       { kind: 'poem', label: '今日诗', title: `《${poem.t}》`, text: poem.line, meta: `${poem.a} · ${poem.d}`, url: poem.url, action: '读全诗' },
       { kind: 'quote', label: '今日句', title: quote.q, text: quote.t ? `出自《${quote.t}》` : quote.d, meta: `${quote.a}${quote.d ? ' · ' + quote.d : ''}`, url: quote.url, action: '看原篇' },
@@ -158,7 +167,7 @@ export function fallbackDay(daily) {
     ],
     quest: makeQuest(daily, f.story, 0),
     story: f.story,
-    trail: { ...trail, no: 1 },
+    trail: withStepUrls({ ...trail, no: 1 }),
     notes: [
       { kind: 'poem', label: '今日诗', title: `《${f.poem.t}》`, text: f.poem.line, meta: `${f.poem.a} · ${f.poem.d}`, url: f.poem.url, action: '读全诗' },
       { kind: 'quote', label: '今日句', title: f.quote.q, text: f.quote.t ? `出自《${f.quote.t}》` : f.quote.d, meta: `${f.quote.a}${f.quote.d ? ' · ' + f.quote.d : ''}`, url: f.quote.url, action: '看原篇' },

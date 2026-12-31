@@ -72,7 +72,8 @@ test('366 天（含闰年）每日包完整、链接有效、7 天窗口主内�
   assert.equal(tuples.size, 366)
   for (const k of ['story', 'term']) assert.ok(new Set(fields[k]).size >= 7)
   assert.ok(new Set(fields.poem).size >= 60)
-  assert.ok(new Set(fields.trail).size === 7)
+  const trailCount = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'chinese-language-k12', 'gushi', 'trails.json'), 'utf8')).items.length
+  assert.equal(new Set(fields.trail).size, Math.min(366, trailCount), '每日路线应按日轮转：不足 366 条时全部覆盖，超过 366 条时全年每天不重复')
 })
 
 test('非闰年与无 JS 精选回退包可用', () => {

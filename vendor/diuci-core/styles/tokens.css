@@ -67,14 +67,14 @@
   --dc-shadow-pop:0 4px 0 var(--line), 0 18px 32px -20px rgba(36,31,26,.32);
   --dc-ring:0 0 0 3px var(--wash-2);
   /* ── 圆角：比 1.x 更圆一点，像被小手摸圆的石子 ── */
-  --radius:18px;
-  --radius-sm:12px;
-  --radius-lg:26px;
+  --radius:14px;
+  --radius-sm:10px;
+  --radius-lg:20px;
   --dc-container:1160px;
-  --dc-gutter:24px;
-  --dc-section-y:36px;
-  --dc-card-pad:22px;
-  --dc-card-radius:24px;
+  --dc-gutter:20px;
+  --dc-section-y:22px;
+  --dc-card-pad:16px;
+  --dc-card-radius:18px;
   --dc-content-gap:16px;
   /* ── 控件：按钮 48px 起，儿童手指也点得准；主按钮另加 4px 视觉高度 ── */
   --dc-control-h:48px;
@@ -85,13 +85,13 @@
   /* ── 字体：标题圆体，正文系统圆体优先（0 KB，不引外链）；诗文原文仍用宋/楷 ── */
   --dc-font-body:var(--sans);
   --dc-font-heading:var(--round);
-  --dc-fs-body:17px;
-  --dc-lh-body:1.8;
-  --dc-fs-small:15px;
-  --dc-fs-h1:clamp(32px,4vw,48px);
-  --dc-fs-h2:clamp(26px,3vw,36px);
-  --dc-fs-h3:22px;
-  --dc-fs-display:clamp(40px,5.4vw,66px);
+  --dc-fs-body:16px;
+  --dc-lh-body:1.65;
+  --dc-fs-small:14px;
+  --dc-fs-h1:clamp(26px,3.2vw,38px);
+  --dc-fs-h2:clamp(22px,2.4vw,30px);
+  --dc-fs-h3:19px;
+  --dc-fs-display:clamp(32px,4vw,50px);
   --dc-title-size:var(--dc-fs-h1);
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun","STSong",serif;
   --round:"ZCOOL KuaiLe","PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",sans-serif;
@@ -187,16 +187,16 @@ html.dark{
 @media (max-width:768px){
   :root{
     --btn-round:var(--btn-round-sm);
-    --dc-gutter:16px;
-    --dc-section-y:26px;
-    --dc-card-pad:16px;
+    --dc-gutter:14px;
+    --dc-section-y:16px;
+    --dc-card-pad:12px;
     --dc-content-gap:12px;
     --dc-fs-body:16px;
-    --dc-lh-body:1.8;
-    --dc-fs-h1:32px;
-    --dc-fs-h2:26px;
-    --dc-fs-h3:19px;
-    --dc-fs-display:38px;
+    --dc-lh-body:1.65;
+    --dc-fs-h1:26px;
+    --dc-fs-h2:21px;
+    --dc-fs-h3:17px;
+    --dc-fs-display:30px;
   }
 }
 

@@ -67,7 +67,7 @@ const wishTiles: WishTile[] = [
   { id: 'story', mark: '故', label: '听故事', hint: '成语、历史、神话都有', href: 'https://ciju.diuci.com/gushi/', tone: 'zan' },
   { id: 'riddle', mark: '谜', label: '猜字谜', hint: '先猜，再翻谜底', href: 'https://zimi.diuci.com/', tone: 'dong' },
   { id: 'jiagu', mark: '甲', label: '画甲骨', hint: '看看三千年前的字长啥样', href: 'https://jiagu.diuci.com/', tone: 'dong' },
-  { id: 'play', mark: '游', label: '玩一局', hint: '九款游戏，点开就玩', href: 'https://play.diuci.com/', tone: 'wan' },
+  { id: 'play', mark: '游', label: '玩一局', hint: '8 款小游戏 + 2 个游戏站', href: 'https://play.diuci.com/', tone: 'wan' },
   { id: 'quote', mark: '句', label: '找好句', hint: '写春天、写月亮都在这儿', href: 'https://ciju.diuci.com/', tone: 'zan' },
   { id: 'glyph', mark: '字', label: '认汉字', hint: '一个字一个故事', href: 'https://jiagu.diuci.com/stories/', tone: 'dong' },
   { id: 'lian', mark: '连', label: '连句子', hint: '把打乱的诗句排回原样', href: 'https://lian.diuci.com/', tone: 'wan' },
@@ -96,7 +96,7 @@ const parks = computed(() => [
   { id: 'zimi', tone: 'dong', mark: '谜', name: '猜字谜', line: '每日一谜，想猜就猜', meta: `${stats.riddles || 0} 篇字谜`, href: 'https://zimi.diuci.com/' },
   { id: 'handle', tone: 'dong', mark: '兜', name: '汉兜', line: '四字词、五言诗、七言诗都能猜', meta: '三种玩法', href: 'https://handle.diuci.com/' },
   { id: 'lian', tone: 'wan', mark: '连', name: '连词成句', line: '把打乱的诗句排回原样', meta: '1,191 句课文', href: 'https://lian.diuci.com/' },
-  { id: 'play', tone: 'wan', mark: '游', name: '游戏乐园', line: '九款文字游戏，玩着玩着就会了', meta: `${stats.games || 9} 款游戏`, href: 'https://play.diuci.com/' },
+  { id: 'play', tone: 'wan', mark: '游', name: '游戏乐园', line: '8 款小游戏 + 月冕、知识擂台两个独立站', meta: `${stats.games || 10} 款游戏`, href: 'https://play.diuci.com/' },
   { id: 'topics', tone: 'xue', mark: '题', name: '主题探索包', line: '一个主题，六小步玩透它', meta: '24 个主题', href: '/topics/' }
 ])
 const directions = [
@@ -151,150 +151,114 @@ onBeforeUnmount(() => {
   <TopicsView v-else-if="topics || topic" :slug="topic" />
   <ExploreView v-else-if="explore" />
   <PillarView v-else-if="pillar" :pillar="pillar" />
-  <template v-else>
-    <header class="hero daily-hero" :style="{ '--day-accent': day.theme?.accent || 'var(--cinnabar)' }" :data-date="day.dateKey || ''">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="dc-kicker">丢词夺理 · 中文游乐园</span>
-          <p class="daily-kicker"><time class="daily-badge" :datetime="day.dateKey || undefined">{{ dateBadge }}</time><span>{{ kicker }}</span></p>
-          <h1>{{ day.headline[0] }}</h1>
-          <p class="hero-sub">{{ day.headline[1] }}</p>
-          <p class="hero-p">{{ termLine }}</p>
-          <div class="hero-btns">
-            <a class="btn btn-p btn-lg" href="#today">今天玩什么 <span>→</span></a>
-            <a class="btn btn-s" href="https://ciju.diuci.com/#random">手气不错 🎲</a>
-          </div>
-        </div>
+  <main v-else class="dc-page-in home-v4" id="main-content" tabindex="-1" :style="{ '--day-accent': day.theme?.accent || 'var(--cinnabar)' }" :data-date="day.dateKey || ''">
+    <div class="home-bar">
+      <div class="wrap home-bar-in">
+        <time class="daily-badge" :datetime="day.dateKey || undefined">{{ dateBadge }}</time>
+        <span class="home-theme">{{ kicker }}</span>
+        <span class="home-term">{{ termLine }}</span>
+        <a class="home-random" href="https://ciju.diuci.com/#random">手气不错 🎲</a>
+      </div>
+    </div>
 
-        <div class="hero-collage daily-collage" aria-label="今日诗、字谜和甲骨卡片">
-          <span class="doodle doodle-ring"></span>
-          <span class="doodle doodle-cross"></span>
-          <article v-for="(card, i) in day.hero" :key="card.kind" class="paper-card hero-card" :class="[posClass(card.kind), `hero-card-${card.kind}`]" :data-hero-kind="card.kind">
-            <span class="tape"></span>
-            <small>{{ card.label }} · 0{{ (Number(i) + 1) }}</small>
-            <template v-if="card.kind === 'poem'">
-              <b class="hero-card-t">{{ card.title }}</b>
-              <blockquote>{{ card.text }}</blockquote>
-              <footer class="paper-meta">{{ card.meta }}</footer>
-            </template>
-            <template v-else-if="card.kind === 'riddle'">
-              <b class="hero-card-t">{{ card.title }}</b>
-              <p>{{ card.text }}</p>
-              <p class="card-hint">{{ card.meta }}</p>
-            </template>
-            <template v-else>
-              <div class="oracle-mark">{{ card.title }}</div>
-              <p>{{ card.text }}</p>
-            </template>
-            <a :href="card.url">{{ card.action }} <span>↗</span></a>
-          </article>
-          <span class="collage-caption">{{ isFallback ? '今日精选 · 每天换新' : '今天的中文乐园，营业中' }}</span>
+    <section class="sec notes-section" id="today" aria-labelledby="notes-title">
+      <div class="wrap">
+        <div class="sec-line">
+          <h1 id="notes-title">今日小纸条</h1>
+          <span class="sec-count">6 张 · 每天自动换一组</span>
+        </div>
+        <div class="daily-notes-grid">
+          <a v-for="n in day.notes" :key="n.kind" class="daily-note" :class="`note-${n.kind}`" :href="n.url" :data-note-kind="n.kind">
+            <span class="note-tag">{{ n.label }}</span>
+            <b class="note-title">{{ n.title }}</b>
+            <p>{{ n.text }}</p>
+            <span class="note-meta">{{ n.meta }}</span>
+            <span class="note-go">{{ n.action }} →</span>
+          </a>
+        </div>
+        <div class="today-strips">
+          <div class="continue-strip" id="continue-reading">
+            <span class="continue-icon" aria-hidden="true">续</span>
+            <div class="continue-copy">
+              <template v-if="continueItem">
+                <b>接着上次：{{ continueItem.title }}</b>
+                <p>{{ continueItem.site ? `来自「${continueItem.site}」` : '来自上次的浏览' }} · 只记在这台设备上</p>
+              </template>
+              <template v-else>
+                <b>接着上次</b>
+                <p>还没留下小脚印，点开一张小纸条，下次回来就能接着看。</p>
+              </template>
+            </div>
+            <div class="continue-actions">
+              <a v-if="continueItem" class="btn btn-p" :href="continueItem.url">接着玩 <span>→</span></a>
+              <a class="btn btn-s" href="/me/">我的小书箱</a>
+            </div>
+          </div>
+          <a class="trail-strip" :href="day.trail?.url || '/explore/'">
+            <span class="trail-strip-k">今日故事线</span>
+            <b>{{ day.trail?.title }}</b>
+            <span class="trail-strip-sub">{{ day.trail?.sub }} · 约 {{ day.trail?.mins }} 分钟</span>
+            <i>走这条线 →</i>
+          </a>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main class="dc-page-in" id="main-content" tabindex="-1">
-      <section class="sec notes-section" id="today" aria-labelledby="notes-title">
-        <div class="wrap">
-          <div class="section-heading split-heading">
-            <div><span class="sec-k">今 日 小 纸 条</span><h2 id="notes-title">今天的六张小纸条，<br>每一张都好玩</h2></div>
-            <p>每天自动换一组：一首诗、一句好句、一个成语故事、一则字谜、一个甲骨字和一局游戏。点哪张都行。</p>
-          </div>
-          <div class="daily-notes-grid">
-            <a v-for="n in day.notes" :key="n.kind" class="daily-note" :class="`note-${n.kind}`" :href="n.url" :data-note-kind="n.kind">
-              <span class="note-tag">{{ n.label }}</span>
-              <b class="note-title">{{ n.title }}</b>
-              <p>{{ n.text }}</p>
-              <span class="note-meta">{{ n.meta }}</span>
-              <span class="note-go">{{ n.action }} →</span>
-            </a>
-          </div>
-          <div class="today-strips">
-            <div class="continue-strip" id="continue-reading">
-              <span class="continue-icon" aria-hidden="true">续</span>
-              <div class="continue-copy">
-                <span class="sec-k">接 着 上 次</span>
-                <template v-if="continueItem">
-                  <b>{{ continueItem.title }}</b>
-                  <p>{{ continueItem.site ? `来自「${continueItem.site}」` : '来自上次的浏览' }} · 只记在这台设备上</p>
-                </template>
-                <template v-else>
-                  <b>你还没留下小脚印</b>
-                  <p>随便点开一张小纸条，下次回来这里就会接着上次。</p>
-                </template>
-              </div>
-              <div class="continue-actions">
-                <a v-if="continueItem" class="btn btn-p" :href="continueItem.url">接着玩 <span>→</span></a>
-                <a class="btn btn-s" href="/me/">我的小书箱</a>
-              </div>
-            </div>
-            <a class="trail-strip" :href="day.trail?.url || '/explore/'">
-              <span class="trail-strip-k">今日故事线</span>
-              <b>{{ day.trail?.title }}</b>
-              <span class="trail-strip-sub">{{ day.trail?.sub }} · 约 {{ day.trail?.mins }} 分钟</span>
-              <i>走这条线 →</i>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec wish-section" id="wish" aria-labelledby="wish-title">
-        <div class="wrap">
-          <div class="section-heading split-heading">
-            <div><span class="sec-k">我 想 找 …</span><h2 id="wish-title">你今天想玩点什么？</h2></div>
-            <p>十扇小门，想去哪扇点哪扇。</p>
-          </div>
+    <section class="sec wish-section" id="wish" aria-labelledby="wish-title">
+      <div class="wrap">
+        <div class="sec-line">
+          <h2 id="wish-title">想找什么</h2>
           <div class="stage-bar" role="group" aria-label="我上几年级">
             <span class="stage-bar-k">我上：</span>
             <button v-for="opt in stageOptions" :key="opt.id" type="button" class="stage-chip" :class="{ on: stagePick === opt.id }" :aria-pressed="stagePick === opt.id ? 'true' : 'false'" @click="setStage(opt.id)">{{ opt.label }}</button>
           </div>
-          <div class="wish-grid">
-            <a v-for="w in orderedWishes" :key="w.id" class="wish-tile" :class="`wish-${w.tone}`" :href="w.href" :data-wish="w.id">
-              <span class="wish-seal">{{ w.mark }}</span>
-              <span class="wish-tx"><b>{{ w.label }}</b><small>{{ w.hint }}</small></span>
-              <span class="wish-go" aria-hidden="true">→</span>
-            </a>
-          </div>
-          <p class="wish-more">还没想好？<a class="text-link" href="/explore/">去探索中心随便逛逛 →</a> <a class="text-link" href="/topics/">24 个主题探索包 →</a> <a class="text-link" href="/search/">全站搜一搜 →</a></p>
         </div>
-      </section>
+        <div class="wish-grid">
+          <a v-for="w in orderedWishes" :key="w.id" class="wish-tile" :class="`wish-${w.tone}`" :href="w.href" :data-wish="w.id">
+            <span class="wish-seal">{{ w.mark }}</span>
+            <span class="wish-tx"><b>{{ w.label }}</b><small>{{ w.hint }}</small></span>
+            <span class="wish-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="wish-more"><a class="text-link" href="/explore/">探索中心 →</a> <a class="text-link" href="/topics/">24 个主题 →</a> <a class="text-link" href="/search/">全站搜一搜 →</a> <a class="text-link" href="https://moon.diuci.com/">月冕 →</a> <a class="text-link" href="https://leitai.diuci.com/">知识擂台 →</a></p>
+      </div>
+    </section>
 
-      <section class="sec parks-section" id="parks" aria-labelledby="parks-title">
-        <div class="wrap">
-          <div class="section-heading split-heading">
-            <div><span class="sec-k">八 个 乐 园</span><h2 id="parks-title">八个好玩的地方，<br>一扇门一个</h2></div>
-            <p>不想挑也没关系，每一扇门后面都是点开就能玩的中文。</p>
-          </div>
-          <div class="park-grid">
-            <a v-for="p in parks" :key="p.id" class="park-card" :class="`park-${p.tone}`" :href="p.href">
-              <span class="park-seal">{{ p.mark }}</span>
-              <span class="park-body">
-                <b>{{ p.name }}</b>
-                <span class="park-line">{{ p.line }}</span>
-                <small>{{ p.meta }}</small>
-              </span>
-              <span class="park-go" aria-hidden="true">→</span>
-            </a>
-          </div>
-          <nav class="dir-row" aria-label="四个方向总览">
-            <span class="dir-row-k">按方向逛：</span>
-            <a v-for="d in directions" :key="d.id" class="dir-link" :class="`dir-${d.id}`" :href="d.href"><i>{{ d.label }}</i><span>{{ d.desc }}</span><b>→</b></a>
-          </nav>
+    <section class="sec parks-section" id="parks" aria-labelledby="parks-title">
+      <div class="wrap">
+        <div class="sec-line">
+          <h2 id="parks-title">八个乐园</h2>
+          <span class="sec-count">7 个分站 + 主题探索包</span>
         </div>
-      </section>
+        <div class="park-grid">
+          <a v-for="p in parks" :key="p.id" class="park-card" :class="`park-${p.tone}`" :href="p.href">
+            <span class="park-seal">{{ p.mark }}</span>
+            <span class="park-body">
+              <b>{{ p.name }}</b>
+              <span class="park-line">{{ p.line }}</span>
+              <small>{{ p.meta }}</small>
+            </span>
+            <span class="park-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <nav class="dir-row" aria-label="四个方向总览">
+          <span class="dir-row-k">按方向：</span>
+          <a v-for="d in directions" :key="d.id" class="dir-link" :class="`dir-${d.id}`" :href="d.href"><i>{{ d.label }}</i><span>{{ d.desc }}</span><b>→</b></a>
+        </nav>
+      </div>
+    </section>
 
-      <section class="sec about-section" id="about">
-        <div class="wrap about-line">
-          <div><span class="sec-k">给 家 长 和 老 师</span><p>内容全部公版或自撰，来源、许可与免责都写在法律中心；想打印的玩学单也在这里。</p></div>
-          <div class="about-links">
-            <a class="text-link" href="/legal/">法律中心 →</a>
-            <a class="text-link" href="/sheets/">玩学单 →</a>
-            <a class="text-link" href="https://k12.diuci.com/guide">家长与老师 →</a>
-          </div>
+    <section class="sec about-section" id="about">
+      <div class="wrap about-line">
+        <p>内容全部公版或自撰，来源、许可与免责写在法律中心；打印玩学单也在这里。</p>
+        <div class="about-links">
+          <a class="text-link" href="/legal/">法律中心 →</a>
+          <a class="text-link" href="/sheets/">玩学单 →</a>
+          <a class="text-link" href="https://k12.diuci.com/guide">家长与老师 →</a>
         </div>
-      </section>
-    </main>
-  </template>
+      </div>
+    </section>
+  </main>
 
   <SiteFooter />
   <MobileTabBar current-site="home" :active-tab="pillar || undefined" />

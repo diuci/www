@@ -24,6 +24,8 @@ export function collectMetrics(base = ROOT) {
   const handle = readJson(workBase, 'handle-site/public/hanzi-cards.json')
   const jiagu = readJson(workBase, 'chinese-oracle-bone-script/data/characters.json')
   const jiaguStories = readJson(workBase, 'chinese-oracle-bone-script/data/stories.json')
+  const publicCount = rel => (readJson(workBase, `chinese-language-k12/data/${rel}`).items || [])
+    .filter(it => !it.status || it.status === 'published').length
   const counts = {
     poems: n(today.poems),
     poemStages: {
@@ -39,8 +41,9 @@ export function collectMetrics(base = ROOT) {
       offArchive: n(today.cijuOffArchive)
     },
     xiehouyu: n(today.xiehouyu),
-    chengyu: n(today.chengyu),
-    mingyan: n(today.mingyan),
+    chengyu: publicCount('chengyu.json'),
+    mingyan: publicCount('mingyan.json'),
+    yanyu: publicCount('yanyu.json'),
     duilian: n(today.duilian),
     gushi: {
       stories: n(gushi.stories?.length || today.gushi),
@@ -79,7 +82,7 @@ export function renderMetricsBlock(metrics) {
   const bySite = siteOrder.filter(k => c.search.bySite[k] != null).map(k => `${siteNames[k]} ${fmt(c.search.bySite[k])}`).join(' / ')
   return [
     '<!-- METRICS:START -->',
-    `> **当前口径（由 \`metrics.json\` 自动生成，请勿手改）**：${fmt(c.poems)} 篇古诗文（小学 ${c.poemStages.primary} / 初中 ${c.poemStages.middle} / 高中 ${c.poemStages.high} / 课外 ${c.poemStages.extra}）；公开好词好句 ${fmt(c.ciju.public)} 条（\`verified_public\` ${fmt(c.ciju.verifiedPublic)} + 新产公版 ${fmt(c.ciju.newQuotes)}，下架留档 ${fmt(c.ciju.offArchive)}）；歇后语 ${fmt(c.xiehouyu)} / 成语典故 ${fmt(c.chengyu)} / 名言警句 ${fmt(c.mingyan)} / 对联 ${fmt(c.duilian)}；故事馆 ${c.gushi.stories} 篇故事 / ${c.gushi.trails} 条路线 / ${c.gushi.figures} 位人物 / ${c.gushi.works} 部典籍；画甲骨 ${c.jiagu.chars} 字 / ${c.jiagu.stories} 篇字源故事；猜字谜 ${fmt(c.riddles)} 字谜 / ${fmt(c.lamps)} 灯谜；连词成句 ${fmt(c.lian.playable)} 篇可玩；汉兜多音字卡 ${c.handle.polyphoneCards} / 形近字卡 ${c.handle.shapeCards}；游戏 ${c.games} 款；全站搜索索引 **${fmt(c.search.index)} 条 / ${c.search.shards} 分片**（${bySite}）。`,
+    `> **当前口径（由 \`metrics.json\` 自动生成，请勿手改）**：${fmt(c.poems)} 篇古诗文（小学 ${c.poemStages.primary} / 初中 ${c.poemStages.middle} / 高中 ${c.poemStages.high} / 课外 ${c.poemStages.extra}）；公开好词好句 ${fmt(c.ciju.public)} 条（\`verified_public\` ${fmt(c.ciju.verifiedPublic)} + 新产公版 ${fmt(c.ciju.newQuotes)}，下架留档 ${fmt(c.ciju.offArchive)}）；歇后语 ${fmt(c.xiehouyu)} / 成语典故 ${fmt(c.chengyu)} / 名言警句 ${fmt(c.mingyan)} / 谚语与惯用语 ${fmt(c.yanyu)} / 对联 ${fmt(c.duilian)}；故事馆 ${c.gushi.stories} 篇故事 / ${c.gushi.trails} 条路线 / ${c.gushi.figures} 位人物 / ${c.gushi.works} 部典籍；画甲骨 ${c.jiagu.chars} 字 / ${c.jiagu.stories} 篇字源故事；猜字谜 ${fmt(c.riddles)} 字谜 / ${fmt(c.lamps)} 灯谜；连词成句 ${fmt(c.lian.playable)} 篇可玩；汉兜多音字卡 ${c.handle.polyphoneCards} / 形近字卡 ${c.handle.shapeCards}；游戏 ${c.games} 款；全站搜索索引 **${fmt(c.search.index)} 条 / ${c.search.shards} 分片**（${bySite}）。`,
     '<!-- METRICS:END -->'
   ].join('\n')
 }

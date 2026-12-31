@@ -25,7 +25,7 @@ const poemsAll = (readJson(K12, 'data/poems.json').poems || [])
 const jieqi = readJson(K12, 'data/jieqi.json').items || []
 const chengyu = readJson(K12, 'data/chengyu.json').items || []
 const mingyan = readJson(K12, 'data/mingyan.json').items || []
-const xiehouyu = readJson(K12, 'data/xiehouyu.json').items || []
+const xiehouyu = (readJson(K12, 'data/xiehouyu.json').items || []).filter((x) => !x.status || x.status === 'published')
 const duilian = readJson(K12, 'data/duilian.json').items || []
 const zibian = readJson(K12, 'data/zibian.json').items || []
 const riddles = (readJson(RIDDLE, 'data/riddles.json').riddles || [])

@@ -23,19 +23,27 @@ const ALIAS_MAP = {
   甲骨: 'jiagu 甲骨文', 字谜: 'zimi 灯谜', 灯谜: 'dengmi 字谜', 节气: 'jieqi 二十四节气', 声律启蒙: 'shenglvqimeng',
   三字经: 'sanzijing', 千字文: 'qianziwen', 百家姓: 'baijiaxing', 论语: 'lunyu', 诗经: 'shijing', 唐诗: 'tangshi', 宋词: 'songci',
   飞花令: 'feihualing', 成语: 'chengyu 成语典故', 歇后语: 'xiehouyu', 对联: 'duilian 春联', 汉兜: 'handou wordle',
+  知识擂台: 'zhishileitai leitai', 答题: 'dati quiz',
   好词好句: 'haocihaoju', 每日好句: 'meirihaoju', 古诗文: 'gushici 诗词', 文言: 'wenyan', 修辞: 'xiuci',
   故事馆: 'gushiguan gushi', 成语故事: 'chengyugushi', 历史故事: 'lishigushi', 寓言: 'yuyan fable', 神话: 'shenhua myth',
 }
 const SITE_ALIASES = { home: 'diuci zhu', k12: 'xueyuwen xue k12', ciju: 'jileiguan ciju', jiagu: 'huajiagu jiagu', lian: 'liancichengju lian', handle: 'handou handle', zimi: 'zimi caizimi', play: 'youxileyuan play' }
 const aliasesFor = (site, text) => {
-  const out = new Set(String(SITE_ALIASES[site] || '').split(/\s+/).filter(Boolean))
+  // 先放具体作者/作品别名，再放站点别名：ciju 分片会截断别名，避免站点别名挤掉 sushi/libai 等检索词。
+  const out = new Set()
   for (const [key, value] of Object.entries(ALIAS_MAP)) if (text.includes(key)) for (const a of value.split(/\s+/)) out.add(a)
+  // ciju 分片条目多，不再塞通用站点别名，只保留作者/主题的精确拼音别名，避免挤占预算。
+  if (site !== 'ciju') for (const a of String(SITE_ALIASES[site] || '').split(/\s+/).filter(Boolean)) out.add(a)
   return [...out].join(' ').slice(0, 160)
 }
 const add = (site, title, desc, url, tags = '', lookup = false) => {
   const clean = value => String(value || '').replace(/\s+/g, ' ').trim()
-  const row = { s: site, t: clean(title).slice(0, 160), d: clean(desc).slice(0, 260), u: url, k: clean(tags).slice(0, 240) }
-  const alias = aliasesFor(site, `${row.t} ${row.d} ${row.k}`)
+  // ciju 分片条目最多（积累馆 + 故事馆），限制摘要、标签、别名长度，保证单站分片传输预算内仍保留核心检索词。
+  const maxD = site === 'ciju' ? 8 : 260
+  const maxK = site === 'ciju' ? 14 : 240
+  const maxA = site === 'ciju' ? 14 : 160
+  const row = { s: site, t: clean(title).slice(0, 160), d: clean(desc).slice(0, maxD), u: url, k: clean(tags).slice(0, maxK) }
+  const alias = aliasesFor(site, `${row.t} ${row.d} ${row.k}`).slice(0, maxA)
   if (alias) row.a = alias
   if (lookup) row.lookup = 1
   items.push(row)
@@ -50,7 +58,7 @@ add('home', '丢词夺理 · 大语文学习乐园', '读诗词，写汉字，�
 add('home', '学 · 读诗词', '第一支柱：小学到高中课标古诗文，按学段读原文、注释、译文与赏析。', 'https://diuci.com/xue/', '学 读诗词 学语文 古诗文')
 add('home', '攒 · 说好句', '第二支柱：公版好词好句按场景、心情、地点、作者与节气查找，另有歇后语、成语典故、名言警句、对联、每日好句仿写与故事馆（成语故事、历史典故、神话寓言、阅读路线）。', 'https://diuci.com/zan/', '攒 说好句 积累馆 好词好句 歇后语 成语典故 故事馆 名言警句 对联')
 add('home', '懂 · 写汉字', '第三支柱：画甲骨、猜字谜、汉兜，把汉字认清楚、写明白。', 'https://diuci.com/dong/', '懂 写汉字 甲骨 字谜 汉兜')
-add('home', '玩 · 玩语文', '第四支柱：游戏乐园月冕与连词成句，玩着玩着就记住了。', 'https://diuci.com/wan/', '玩 玩语文 游戏 连词成句')
+add('home', '玩 · 玩语文', '第四支柱：月冕、知识擂台两个独立游戏站，游戏乐园 8 款小游戏与连词成句。', 'https://diuci.com/wan/', '玩 玩语文 游戏 知识擂台 连词成句')
 add('home', '版权、来源与免责', '全站统一法律中心：内容许可、来源台账、隐私、准确性和侵权通知。', 'https://diuci.com/legal/', '法律 版权 来源 隐私 免责')
 add('home', '全站搜索', '一次搜索主站和七个分站的古诗文、词句、字谜、课文、甲骨与游戏内容，支持拼音、站点筛选与分组。', 'https://diuci.com/search/', '搜索 全站')
 
@@ -143,10 +151,16 @@ for (const [title, desc, url, key] of [
   ['故事馆', `${gushi.counts.stories} 篇成语故事、历史典故、神话寓言与古典小说片段，用人物、典籍、时代与路线串成故事关系网。`, 'https://ciju.diuci.com/gushi/', '故事馆 故事 成语故事 历史典故 神话 寓言'],
   ['故事馆 · 全部故事', `按来源、时代、主题筛选全部 ${gushi.counts.stories} 篇故事。`, 'https://ciju.diuci.com/gushi/quanbu/', '故事馆 全部故事 筛选 主题 时代'],
   ['故事馆 · 阅读路线', `${gushi.counts.trails} 条主题阅读路线，按顺序读故事并记录本机进度。`, 'https://ciju.diuci.com/gushi/lu/', '故事馆 阅读路线 路线'],
-  ['故事馆 · 人物档案', `${gushi.counts.figures} 位故事人物，按人物串起相关故事。`, 'https://ciju.diuci.com/gushi/renwu/', '故事馆 人物 人物档案'],
-  ['故事馆 · 典籍书架', `${gushi.counts.works} 部典籍与诗文别集，查看出自哪部书的故事。`, 'https://ciju.diuci.com/gushi/shu/', '故事馆 典籍 书架 史书 名著'],
+  ['故事馆 · 人物档案', `${gushi.counts.figures} 位故事人物，按人物串起相关故事、事件与成语。`, 'https://ciju.diuci.com/gushi/renwu/', '故事馆 人物 人物档案'],
+  ['故事馆 · 典籍书架', `${gushi.counts.works} 部典籍与诗文别集，查看出自哪部书的故事与成语。`, 'https://ciju.diuci.com/gushi/shu/', '故事馆 典籍 书架 史书 名著'],
+  ['故事馆 · 历史事件', `${(gushi.events || []).length} 个历史事件与阅读专题，按时间线把故事、人物、典籍和成语串起来读。`, 'https://ciju.diuci.com/gushi/shijian/', '故事馆 事件 历史 时间线 专题'],
   ['故事馆 · 时代地图', '从上古、先秦、战国、秦末汉初、三国到唐、北宋，按时代浏览故事。', 'https://ciju.diuci.com/gushi/shidai/', '故事馆 时代地图 历史 朝代']
 ]) add('ciju', title, desc, url, key)
+for (const ev of gushi.events || []) {
+  const cyWords = (ev.idiomRefs || []).map(c => c.word)
+  const figs = (ev.figureRefs || []).map(f => f.name)
+  add('ciju', `事件：${ev.title}`, `${ev.era} · ${ev.summary}`, `https://ciju.diuci.com/gushi/shijian/${ev.id}/`, ['故事馆', '事件', ev.title, ev.era, ...cyWords, ...figs].join(' '))
+}
 for (const st of gushi.stories || []) {
   const cyWords = (st.chengyu || []).map(c => c.word)
   const figs = (st.figureRefs || []).map(f => f.name)
@@ -158,33 +172,47 @@ for (const tr of gushi.trails || []) {
   const stepTitles = (tr.stepsResolved || []).map(x => x.title)
   add('ciju', `阅读路线：${tr.title}`, `${tr.subtitle} · ${tr.intro}`, `https://ciju.diuci.com/gushi/lu/${tr.id}/`, ['故事馆', '阅读路线', tr.title, ...stepTitles].join(' '))
 }
-for (const fg of (gushi.figures || []).filter(f => f.storyCount >= gushi.pageThreshold)) {
-  add('ciju', `${fg.name} · 人物档案`, `${fg.era} · ${fg.oneLine}`, `https://ciju.diuci.com/gushi/renwu/${fg.id}/`, ['故事馆', '人物', fg.name, fg.era, ...(fg.aliases || [])].join(' '))
+const eventFigIds = new Set((gushi.events || []).flatMap(e => e.figureIds || []))
+const eventWorkIds = new Set((gushi.events || []).flatMap(e => e.workIds || []))
+const publishedCy = (readJson('chinese-language-k12/data/chengyu.json').items || []).filter(it => !it.status || it.status === 'published')
+const cyFigIds = new Set(publishedCy.flatMap(it => it.figureIds || []))
+const cyWorkIds = new Set(publishedCy.map(it => it.workId).filter(Boolean))
+const safeBrief = (s) => String(s || '').replace(/“[^”]{6,}”/g, '（名句）')
+for (const fg of (gushi.figures || []).filter(f => (f.storyCount || 0) > 0 || eventFigIds.has(f.id) || cyFigIds.has(f.id))) {
+  add('ciju', `${fg.name} · 人物档案`, `${fg.era} · ${safeBrief(fg.oneLine)}`, `https://ciju.diuci.com/gushi/renwu/${fg.id}/`, ['故事馆', '人物', fg.name, fg.era, ...(fg.aliases || [])].join(' '))
 }
-for (const wk of (gushi.works || []).filter(w => w.storyCount >= gushi.pageThreshold)) {
-  add('ciju', `${wk.title} · 典籍档案`, `${wk.workType} · ${wk.author} · ${wk.era} · ${wk.oneLine}`, `https://ciju.diuci.com/gushi/shu/${wk.id}/`, ['故事馆', '典籍', wk.title, wk.author, wk.era, wk.workType].join(' '))
+for (const wk of (gushi.works || []).filter(w => (w.storyCount || 0) > 0 || eventWorkIds.has(w.id) || cyWorkIds.has(w.id))) {
+  add('ciju', `${wk.title} · 典籍档案`, `${wk.workType} · ${wk.author} · ${wk.era} · ${safeBrief(wk.oneLine)}`, `https://ciju.diuci.com/gushi/shu/${wk.id}/`, ['故事馆', '典籍', wk.title, wk.author, wk.era, wk.workType].join(' '))
 }
 
 const xiehouyu = readJson('chinese-language-k12/data/xiehouyu.json')
-for (const it of xiehouyu.items || []) {
+const publishedXh = (xiehouyu.items || []).filter(it => !it.status || it.status === 'published')
+for (const it of publishedXh) {
   add('ciju', `${it.riddle}——${it.answer}`, `${it.category} · ${it.note || '民间歇后语'}`, `https://ciju.diuci.com/xiehouyu/${it.id}/`, ['歇后语', it.category, it.pun, it.stage, it.riddle, it.answer].filter(Boolean).join(' '))
 }
 const chengyu = readJson('chinese-language-k12/data/chengyu.json')
-for (const it of chengyu.items || []) {
+for (const it of (chengyu.items || []).filter(it => !it.status || it.status === 'published')) {
   add('ciju', `${it.word} · 成语典故`, `${it.pinyin} · ${it.usage || ''}`, `https://ciju.diuci.com/chengyu/${it.id}/`, ['成语', '典故', it.word, it.pinyin, it.source, it.stage].filter(Boolean).join(' '))
 }
 const mingyan = readJson('chinese-language-k12/data/mingyan.json')
-for (const it of mingyan.items || []) {
+const publishedMy = (mingyan.items || []).filter(it => !it.status || it.status === 'published')
+for (const it of publishedMy) {
   add('ciju', it.quote, `${it.theme} · ${it.paraphrase || ''}`, `https://ciju.diuci.com/mingyan/${it.id}/`, ['名言', '警句', it.theme, it.source, it.stage, it.quote].filter(Boolean).join(' '))
+}
+const yanyu = readJson('chinese-language-k12/data/yanyu.json')
+const publishedYy = (yanyu.items || []).filter(it => !it.status || it.status === 'published')
+for (const it of publishedYy) {
+  add('ciju', it.text, `${it.kind} · ${it.theme} · ${it.meaning || ''}`, `https://ciju.diuci.com/yanyu/${it.id}/`, ['谚语', '惯用语', it.kind, it.theme, it.text].filter(Boolean).join(' '))
 }
 const duilian = readJson('chinese-language-k12/data/duilian.json')
 for (const it of duilian.items || []) {
   add('ciju', `${it.upper}，${it.lower}`, `${it.category} · 难度${it.difficulty} · ${it.note || ''}`, `https://ciju.diuci.com/duilian/${it.id}/`, ['对联', it.category, it.source, it.difficulty, it.stage].filter(Boolean).join(' '))
 }
 for (const [title, desc, url, key] of [
-  ['歇后语大全', `${(xiehouyu.items || []).length} 条公版民间歇后语，按谐音、人物、生活、寓意分类，附简注。`, 'https://ciju.diuci.com/xiehouyu/', '歇后语 民间 俗语'],
-  ['成语典故', `${(chengyu.items || []).length} 个常用成语的出处原文、典故故事、现代用法与例句。`, 'https://ciju.diuci.com/chengyu/', '成语 典故 出处 故事'],
-  ['名言警句', `${(mingyan.items || []).length} 条公版名言，按主题分类，配白话释义。`, 'https://ciju.diuci.com/mingyan/', '名言 警句 摘抄 写作'],
+  ['歇后语大全', `${publishedXh.length} 条适合中小学读者的民间歇后语，按谐音、人物、生活、寓意分类，附简注。`, 'https://ciju.diuci.com/xiehouyu/', '歇后语 民间 俗语'],
+  ['成语典故', `${publishedCy.length} 个审校合格的常用成语：出处原文、典故故事、现代用法与例句，串起人物、事件与典籍。`, 'https://ciju.diuci.com/chengyu/', '成语 典故 出处 故事'],
+  ['名言警句', `${publishedMy.length} 条公版名句，按主题分类，逐条配白话释义。`, 'https://ciju.diuci.com/mingyan/', '名言 警句 摘抄 写作'],
+  ['谚语与惯用语', `${publishedYy.length} 条经审校的公版谚语和常用惯用语，逐条附白话释义。`, 'https://ciju.diuci.com/yanyu/', '谚语 惯用语 俗语 歇后语'],
   ['对联库', `${(duilian.items || []).length} 副传统名联与练习联，按类别与难度整理。`, 'https://ciju.diuci.com/duilian/', '对联 春联 名联'],
   ['每日好句 · 仿写小练', '每天一句公版好句，照着句式写一句，可本地保存与复制。', 'https://ciju.diuci.com/daily/', '每日好句 仿写 积累 写作']
 ]) add('ciju', title, desc, url, key)
@@ -228,11 +256,15 @@ for (const [kind, list] of [['wuyan', verse.wuyan], ['qiyan', verse.qiyan]]) for
   add('handle', line.word, line.source, handleLookup(line.word), kind === 'wuyan' ? '汉兜 五言 诗句' : '汉兜 七言 诗句', true)
 }
 add('handle', '汉兜', '根据拼音、声母和韵母猜成语、五言和七言诗句。', handleLookup('汉兜'), '汉兜 成语 猜字', true)
-const playXiehouyuCount = (xiehouyu.items || []).length
+const playXiehouyuCount = publishedXh.length
 const playDuilianCount = (duilian.items || []).length
-const playChengyuCount = (chengyu.items || []).length
-add('play', '遗失月冕：甲骨突围', '发射甲骨字弹，守住月冕庭院。', 'https://play.diuci.com/lost-moon/', '游戏 月冕 甲骨 字弹')
-add('play', '游戏乐园', '玩语文的游戏卡片中心：月冕、飞花令、成语接龙、歇后语配对、对联拼配、拆字合体、诗词接句、成语找错字、偏旁拼字九款游戏。', 'https://play.diuci.com/', '游戏 乐园 卡片')
+const playChengyuCount = publishedCy.length
+add('play', '遗失月冕：甲骨突围', '发射甲骨字弹，守住月冕庭院。', 'https://moon.diuci.com/', '游戏 月冕 甲骨 字弹')
+add('play', '游戏乐园', '玩语文的游戏卡片中心：飞花令、成语接龙、歇后语配对、对联拼配、拆字合体、诗词接句、成语找错字、偏旁拼字 8 款小游戏。', 'https://play.diuci.com/', '游戏 乐园 卡片')
+  try {
+    const quiz = readJson('leitai-site/src/data/quiz.json')
+    add('play', '知识擂台', `故事馆 ${quiz.length} 道中国历史与传统文化题：每日五题固定一组，十题挑战限时连对加分，答后看解析与原故事。`, 'https://leitai.diuci.com/', '游戏 知识 擂台 答题 竞赛 故事馆 历史 传统文化 每日 五题 十题')
+  } catch {}
 add('play', '飞花令', '每日令字限时默写：60 秒内写出含令字的诗句，须出自站内诗文库，同一句不能重复。', 'https://play.diuci.com/feihua/', '游戏 飞花令 古诗词 默写 令字 每日')
 add('play', '成语接龙', `从 ${playChengyuCount}+ 条成语库里首尾相接，计时与连击挑战，答后看释义。`, 'https://play.diuci.com/chengyu/', '游戏 成语接龙 成语 连击 计时')
 add('play', '歇后语配对', `${playXiehouyuCount} 条歇后语四选一，前句配后句，答后显示简注。`, 'https://play.diuci.com/xiehouyu/', '游戏 歇后语 配对 四选一')
@@ -304,7 +336,7 @@ const SOURCE_FILES = [
   'chinese-language-k12/data/duilian.json', 'chinese-character-riddle/data/riddles.json', 'chinese-character-riddle/data/lamps.json',
   'chinese-oracle-bone-script/data/characters.json', 'chinese-oracle-bone-script/data/stories.json', 'lian-site/src/data/corpus.json',
   'handle-site/src/data/verse-pool.json',
-  'play-site/src/data/games/chaizi.json', 'play-site/src/data/games/jieju.json', 'play-site/src/data/games/cuozi.json', 'play-site/src/data/games/pianpang.json',
+  'play-site/src/data/games/chaizi.json', 'play-site/src/data/games/jieju.json', 'play-site/src/data/games/cuozi.json', 'play-site/src/data/games/pianpang.json', 'leitai-site/src/data/quiz.json',
 ]
 const sourceDigest = crypto.createHash('sha256')
 for (const rel of SOURCE_FILES) {
@@ -317,4 +349,6 @@ const sourcesHash = sourceDigest.digest('hex')
 const meta = { version: 2, count: items.length, hash, bytes: Buffer.byteLength(json), gzip: gz.length, shardBase: '/search/shards/', siteNames: labels, sourcesHash, sites: Object.fromEntries(Object.keys(labels).map(id => [id, shards[id].count])), shards }
 fs.writeFileSync(path.join(ROOT, 'search-index.meta.json'), JSON.stringify(meta, null, 2) + '\n')
 console.log(`[search] ${items.length} 条，${Buffer.byteLength(json)} 字节，gzip ${gz.length} 字节；${Object.keys(shards).length} 个站点分片`)
+
+
 

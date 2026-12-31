@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "count": 17637,
-  "hash": "dd5da6bc5007fb06739d93e0aa9dee4e27f77e20150f5b2a8159ef55036aa7f0",
-  "bytes": 5780082,
-  "gzip": 1126465,
+  "count": 24356,
+  "hash": "8730f76fde123bb82297e7fd26e2c68efecbd0a8b4153d1293b9b65ccabd459e",
+  "bytes": 6311607,
+  "gzip": 1234874,
   "shardBase": "/search/shards/",
   "siteNames": {
     "home": "首页",
@@ -15,65 +15,65 @@
     "handle": "汉兜",
     "play": "游戏乐园"
   },
-  "sourcesHash": "5c9d5ca2cf998bd9871148c7bf5cc506723fb80c0bd4de3f3776fa373a1d56b5",
+  "sourcesHash": "16aaf70d7014a44ab43b5678230c370bc3ed42c7e18983890a6eee207f7b144c",
   "sites": {
     "home": 31,
-    "k12": 3463,
-    "ciju": 10417,
-    "jiagu": 413,
+    "k12": 3472,
+    "ciju": 17093,
+    "jiagu": 446,
     "lian": 1192,
     "zimi": 1304,
     "handle": 807,
-    "play": 10
+    "play": 11
   },
   "shards": {
     "home": {
       "count": 31,
-      "bytes": 7982,
-      "gzip": 2421,
-      "hash": "a521b2baafe237dd"
+      "bytes": 8030,
+      "gzip": 2450,
+      "hash": "75f6c46f19590561"
     },
     "k12": {
-      "count": 3463,
-      "bytes": 984065,
-      "gzip": 154291,
-      "hash": "ae3a7cee433e1b4b"
+      "count": 3472,
+      "bytes": 986431,
+      "gzip": 154559,
+      "hash": "8931fb3a1e71e339"
     },
     "ciju": {
-      "count": 10417,
-      "bytes": 3849580,
-      "gzip": 860014,
-      "hash": "4729d9df0d8c5de3"
+      "count": 17093,
+      "bytes": 4369304,
+      "gzip": 965191,
+      "hash": "f4ea328024db2ed8"
     },
     "jiagu": {
-      "count": 413,
-      "bytes": 95668,
-      "gzip": 14080,
-      "hash": "5e66247c00054683"
+      "count": 446,
+      "bytes": 104334,
+      "gzip": 16029,
+      "hash": "cad30bca38b5d8bf"
     },
     "lian": {
       "count": 1192,
-      "bytes": 344851,
-      "gzip": 40834,
-      "hash": "df5f1ce78841ae34"
+      "bytes": 344856,
+      "gzip": 40846,
+      "hash": "8ca0c1398a496ca9"
     },
     "zimi": {
       "count": 1304,
-      "bytes": 290579,
-      "gzip": 21302,
-      "hash": "e38791e822637460"
+      "bytes": 290882,
+      "gzip": 21490,
+      "hash": "b29be40b61c55756"
     },
     "handle": {
       "count": 807,
       "bytes": 204740,
-      "gzip": 33465,
-      "hash": "97bc295c1135f30f"
+      "gzip": 33491,
+      "hash": "1676d2c5cbd211a8"
     },
     "play": {
-      "count": 10,
-      "bytes": 2642,
-      "gzip": 1120,
-      "hash": "bff6bc19cf2cc243"
+      "count": 11,
+      "bytes": 3055,
+      "gzip": 1301,
+      "hash": "8f2c856f26e8272d"
     }
   }
 }
