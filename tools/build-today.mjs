@@ -12,6 +12,8 @@ const poems = read('chinese-language-k12/data/poems.json').poems
 const riddles = read('chinese-character-riddle/data/riddles.json').riddles
 const lamps = read('chinese-character-riddle/data/lamps.json').items || []
 const countOf = (rel, key) => { const d = read(rel); return Array.isArray(d) ? d.length : Array.isArray(d[key]) ? d[key].length : (d.count || 0) }
+let quizCount = 0
+try { quizCount = read('leitai-site/src/data/manifest.json').counts?.quiz || 0 } catch {}
 const publishedCount = (rel, key) => (read(rel)[key] || []).filter(x => !x.status || x.status === 'published').length
 const stats = {
   poems: poems.length,
@@ -28,6 +30,7 @@ const stats = {
   riddles: riddles.length,
   lamps: lamps.length,
   games: 10,
+  quiz: quizCount,
   cijuVerified: (() => { const d = read('chinese-language-k12/data/ciju-rights.json'); return (d.tiers && d.tiers.verified_public) || 0 })(),
   cijuNewQuotes: (() => { const d = read('chinese-language-k12/data/ciju-rights.json'); return d.newPublicQuotes || 0 })(),
   cijuOffArchive: (() => { const d = read('chinese-language-k12/data/ciju-rights.json'); return ((d.tiers && d.tiers.removed) || 0) + ((d.tiers && d.tiers.orphan) || 0) })(),
