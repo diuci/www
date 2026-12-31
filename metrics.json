@@ -43,8 +43,8 @@
     "search": {
       "index": 24460,
       "shards": 8,
-      "bytes": 6330840,
-      "gzip": 1236718,
+      "bytes": 6330855,
+      "gzip": 1236734,
       "bySite": {
         "home": 31,
         "k12": 3464,
