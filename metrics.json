@@ -10,12 +10,12 @@
       "extra": 887
     },
     "ciju": {
-      "public": 6334,
+      "public": 6337,
       "verifiedPublic": 5917,
       "newQuotes": 420,
       "offArchive": 1993
     },
-    "xiehouyu": 1391,
+    "xiehouyu": 1500,
     "chengyu": 298,
     "mingyan": 1000,
     "yanyu": 376,
@@ -41,14 +41,14 @@
     },
     "games": 10,
     "search": {
-      "index": 24356,
+      "index": 24460,
       "shards": 8,
-      "bytes": 6311607,
-      "gzip": 1234874,
+      "bytes": 6330840,
+      "gzip": 1236718,
       "bySite": {
         "home": 31,
-        "k12": 3472,
-        "ciju": 17093,
+        "k12": 3464,
+        "ciju": 17205,
         "jiagu": 446,
         "lian": 1192,
         "zimi": 1304,

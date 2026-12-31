@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "count": 24356,
-  "hash": "8730f76fde123bb82297e7fd26e2c68efecbd0a8b4153d1293b9b65ccabd459e",
-  "bytes": 6311607,
-  "gzip": 1234874,
+  "count": 24460,
+  "hash": "60e084b67cc9c39a468a78472979d5778d542b7360fa494309ba279768b858f3",
+  "bytes": 6330840,
+  "gzip": 1236718,
   "shardBase": "/search/shards/",
   "siteNames": {
     "home": "首页",
@@ -15,11 +15,11 @@
     "handle": "汉兜",
     "play": "游戏乐园"
   },
-  "sourcesHash": "16aaf70d7014a44ab43b5678230c370bc3ed42c7e18983890a6eee207f7b144c",
+  "sourcesHash": "ba15f849bdcbab92dc0180a02fe2ae80f3b26637b889afdee16a17505339d4e7",
   "sites": {
     "home": 31,
-    "k12": 3472,
-    "ciju": 17093,
+    "k12": 3464,
+    "ciju": 17205,
     "jiagu": 446,
     "lian": 1192,
     "zimi": 1304,
@@ -29,21 +29,21 @@
   "shards": {
     "home": {
       "count": 31,
-      "bytes": 8030,
-      "gzip": 2450,
-      "hash": "75f6c46f19590561"
+      "bytes": 8042,
+      "gzip": 2461,
+      "hash": "53622cab77c6e38f"
     },
     "k12": {
-      "count": 3472,
-      "bytes": 986431,
-      "gzip": 154559,
-      "hash": "8931fb3a1e71e339"
+      "count": 3464,
+      "bytes": 984335,
+      "gzip": 154339,
+      "hash": "e71032d142210e30"
     },
     "ciju": {
-      "count": 17093,
-      "bytes": 4369304,
-      "gzip": 965191,
-      "hash": "f4ea328024db2ed8"
+      "count": 17205,
+      "bytes": 4390677,
+      "gzip": 967598,
+      "hash": "e20f5cbdfafec8c7"
     },
     "jiagu": {
       "count": 446,
@@ -71,9 +71,9 @@
     },
     "play": {
       "count": 11,
-      "bytes": 3055,
-      "gzip": 1301,
-      "hash": "8f2c856f26e8272d"
+      "bytes": 2999,
+      "gzip": 1282,
+      "hash": "bfcdc0e803ed1ead"
     }
   }
 }
