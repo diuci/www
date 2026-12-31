@@ -15,7 +15,7 @@
       "newQuotes": 420,
       "offArchive": 1993
     },
-    "xiehouyu": 1500,
+    "xiehouyu": 1426,
     "chengyu": 298,
     "mingyan": 1000,
     "yanyu": 376,
@@ -41,14 +41,14 @@
     },
     "games": 10,
     "search": {
-      "index": 24460,
+      "index": 24386,
       "shards": 8,
-      "bytes": 6330855,
-      "gzip": 1236734,
+      "bytes": 6317086,
+      "gzip": 1235305,
       "bySite": {
         "home": 31,
         "k12": 3464,
-        "ciju": 17205,
+        "ciju": 17131,
         "jiagu": 446,
         "lian": 1192,
         "zimi": 1304,
